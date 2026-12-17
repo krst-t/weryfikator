@@ -1,0 +1,121 @@
+import { useMemo } from 'react'
+import { useGame } from '../game/state'
+import type { Attachment, FolderId } from '../game/types'
+import { USER_NAME } from './user'
+
+/**
+ * Symulowany dysk: foldery użytkownika i pliki. Na początku jest prawie pusty; zdjęcia ze zgłoszeń
+ * gracz zapisuje sam z przeglądarki („Zapisz obraz jako…” w Edge), do wybranego folderu.
+ * Ścieżka pliku w grze to '<folder>/<nazwa>', np. 'downloads/zalane_centrum.jpg'.
+ */
+
+export type { FolderId }
+
+export const FOLDERS: Record<FolderId, { name: string; dir: string }> = {
+  desktop: { name: 'Pulpit', dir: 'Desktop' },
+  downloads: { name: 'Pobrane', dir: 'Downloads' },
+  documents: { name: 'Dokumenty', dir: 'Documents' },
+  pictures: { name: 'Obrazy', dir: 'Pictures' },
+  music: { name: 'Muzyka', dir: 'Music' },
+  videos: { name: 'Wideo', dir: 'Videos' },
+}
+export const FOLDER_IDS = Object.keys(FOLDERS) as FolderId[]
+
+type FileBase = { path: string; name: string; folder: FolderId; bytes: number; created: Date; modified: Date }
+export type FsFile =
+  | (FileBase & { type: 'image'; image: Attachment })
+  | (FileBase & { type: 'text'; text: string })
+
+export const TYPE_NAMES: Record<FsFile['type'], { name: string; ext: string; app: string }> = {
+  image: { name: 'Plik JPG', ext: '.jpg', app: 'Zdjęcia' },
+  text: { name: 'Dokument tekstowy', ext: '.txt', app: 'Notatnik' },
+}
+
+/** Pełna ścieżka w stylu Windows, np. C:\Users\Stażysta\Downloads */
+export const windowsDir = (folder: FolderId) => `C:\\Users\\${USER_NAME}\\${FOLDERS[folder].dir}`
+export const windowsPath = (f: FsFile) => `${windowsDir(f.folder)}\\${f.name}`
+
+const NOTES = `Szkolenie dla stażystów – notatki
+
+Narzędzia są na pasku ulubionych w Edge.
+
+1. Zdjęcie: w Edge kliknij je prawym przyciskiem → „Zapisz obraz jako…”, potem
+   sprawdź w Google Lens albo TinEye, gdzie i kiedy pojawiło się w sieci wcześniej.
+   TinEye sortuje wyniki od najstarszego – to często prowadzi do źródła.
+2. Metadane pliku: prawy przycisk na pliku → Właściwości → karta Szczegóły.
+   Data wykonania zdjęcia to NIE to samo co data pobrania pliku!
+3. Miejsce: porównaj zdjęcie z widokiem ulicy w Mapach Google (Street View).
+4. Strona: kto ją prowadzi? Zakładka „O nas”, wiek domeny (WHOIS),
+   dawne wersje strony (Wayback Machine). Świeża domena bez historii = czerwona flaga.
+5. Autor wpisu: kliknij jego nazwę i obejrzyj profil. Od kiedy ma konto? Co publikuje?
+6. Szukaj źródła: komunikat urzędu, uchwała, oficjalny cennik, dane publiczne
+   (dane.gov.pl: np. stany wód IMGW, dane GUS).
+7. Komentarze pod artykułem i wpisy na forach to nie dowód.
+8. Nie każda zaskakująca informacja jest fałszywa.
+`
+
+const STATIC: FsFile[] = [
+  {
+    type: 'text',
+    path: 'documents/Notatki ze szkolenia.txt',
+    name: 'Notatki ze szkolenia.txt',
+    folder: 'documents',
+    bytes: new Blob([NOTES]).size,
+    created: new Date(2026, 11, 10, 9, 14),
+    modified: new Date(2026, 11, 10, 11, 52),
+    text: NOTES,
+  },
+]
+
+/** Wszystkie pliki na dysku w tej chwili gry. */
+export function useFiles(): FsFile[] {
+  const { saved } = useGame()
+  return useMemo(
+    () => [
+      ...STATIC,
+      ...saved.map(
+        (s): FsFile => ({
+          type: 'image',
+          path: `${s.folder}/${s.name}`,
+          name: s.name,
+          folder: s.folder,
+          bytes: s.image.meta.bytes,
+          created: new Date(s.at),
+          modified: new Date(s.at),
+          image: s.image,
+        }),
+      ),
+    ],
+    [saved],
+  )
+}
+
+/** Nazwa pliku zapisanego z internetu: bez znaków zakazanych w Windows, z rozszerzeniem .jpg. */
+export const INVALID_NAME = /[\\/:*?"<>|]/
+export const withExtension = (name: string) => (/\.jpe?g$/i.test(name.trim()) ? name.trim() : `${name.trim()}.jpg`)
+
+export function useFile(path: string | undefined): FsFile | undefined {
+  const files = useFiles()
+  return path ? files.find((f) => f.path === path) : undefined
+}
+
+/** liczby jak w Windows: „2 455”, także czterocyfrowe */
+const nf = (n: number, digits = 0) =>
+  n.toLocaleString('pl-PL', { maximumFractionDigits: digits, minimumFractionDigits: digits, useGrouping: 'always' })
+
+/** Rozmiar w kolumnie Eksploratora: „2 455 KB”. */
+export const sizeKb = (bytes: number) => `${nf(Math.max(1, Math.ceil(bytes / 1024)))} KB`
+
+/** Rozmiar we Właściwościach: „2,39 MB (2 513 408 bajtów)”. */
+export function sizeLong(bytes: number) {
+  const unit = bytes >= 1024 * 1024 ? { n: bytes / 1024 / 1024, u: 'MB' } : bytes >= 1024 ? { n: bytes / 1024, u: 'KB' } : { n: bytes, u: 'bajtów' }
+  return `${nf(unit.n, unit.u === 'bajtów' ? 0 : 2)} ${unit.u} (${nf(bytes)} bajtów)`
+}
+
+/** Data w kolumnie Eksploratora: „17.12.2026 18:49”. */
+export const dateShort = (d: Date) =>
+  `${d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' })} ${d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}`
+
+/** Data we Właściwościach: „17 grudnia 2026, 18:49:12”. */
+export const dateLong = (d: Date) =>
+  `${d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}, ${d.toLocaleTimeString('pl-PL')}`

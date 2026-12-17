@@ -1,0 +1,17 @@
+.np { height: 100%; display: flex; flex-direction: column; background: #fff; font-size: 13px; }
+.np-menu { flex: none; height: 34px; padding: 0 6px; display: flex; align-items: center; gap: 2px; background: #f3f3f3; }
+.np-menu span { padding: 4px 10px; border-radius: 4px; }
+.np-menu span:hover { background: #e6e6e6; }
+.np textarea {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 10px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  font: 15px/1.45 Consolas, 'Cascadia Mono', monospace;
+  user-select: text;
+}
+.np-status { flex: none; height: 26px; padding: 0 12px; display: flex; align-items: center; gap: 0; background: #f3f3f3; color: #444; font-size: 12px; }
+.np-status span { padding: 0 14px; border-left: 1px solid #ddd; }
+.np-status span:first-child { flex: 1; padding-left: 0; border-left: 0; }

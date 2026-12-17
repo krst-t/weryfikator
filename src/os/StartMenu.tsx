@@ -13,12 +13,13 @@ import { USER_NAME } from './user'
 type Props = {
   onOpenApp: (id: AppId) => void
   onLock: () => void
+  onSignOut: () => void
   onRestart: () => void
   onShutdown: () => void
 }
 
 /** Menu Start Windows 11: wyszukiwanie, Przypięte, Polecane, konto i zasilanie. */
-export function StartMenu({ onOpenApp, onLock, onRestart, onShutdown }: Props) {
+export function StartMenu({ onOpenApp, onLock, onSignOut, onRestart, onShutdown }: Props) {
   const [flyout, setFlyout] = useState<'none' | 'power' | 'user'>('none')
 
   return (
@@ -68,7 +69,7 @@ export function StartMenu({ onOpenApp, onLock, onRestart, onShutdown }: Props) {
         {flyout === 'user' && (
           <div className="sm-flyout acrylic sm-flyout-user">
             <button onClick={onLock}>Zablokuj</button>
-            <button onClick={onLock}>Wyloguj</button>
+            <button onClick={onSignOut}>Wyloguj</button>
           </div>
         )}
         {flyout === 'power' && (

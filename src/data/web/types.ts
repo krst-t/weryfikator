@@ -1,0 +1,161 @@
+import type { ArtId } from '../../game/types'
+
+/**
+ * Symulowany internet: wyniki wyszukiwania Google, strony serwisów i wyniki Google Lens.
+ * Adresy zapisujemy bez https://, np. 'www.kamieniec.gov.pl/komunikaty/bon'.
+ */
+
+/** Wynik w wyszukiwarce Google. */
+export type SearchResult = {
+  url: string
+  title: string
+  snippet: string
+  /** np. '15 kwi 2019' albo '2 dni temu' */
+  date?: string
+  /**
+   * Początki słów (bez polskich znaków, małymi literami), po których wynik się znajduje,
+   * np. 'powod' pasuje do „powódź”, „powodzi”, „powodzią”.
+   */
+  keywords: string[]
+  /** dowód, który można przeciągnąć prosto z listy wyników */
+  evidence?: string
+}
+
+/** Fragment treści strony. `evidence` = ten fragment da się przeciągnąć jako dowód. */
+export type WebBlock = { evidence?: string } & (
+  | { t: 'h1' | 'h2' | 'p' | 'lead' | 'meta' | 'note'; text: string }
+  /** `file` = nazwa, pod którą obraz zapisze się z menu „Zapisz obraz jako…” */
+  | { t: 'img'; art: ArtId; file: string; caption?: string }
+  /** `url` = profil autora (kliknięcie nazwy otwiera profil) */
+  | { t: 'comment'; author: string; text: string; when: string; url?: string }
+  /** nagłówek wpisu w serwisie społecznościowym: autor (link do profilu) i podpis, np. „9 godz. · Publiczny” */
+  | { t: 'author'; name: string; url?: string; text: string }
+  | { t: 'links'; title: string; items: { label: string; url: string; date?: string }[] }
+  /** formularz wyłudzający dane: wygląda jak prawdziwy, ale nic nie wysyła */
+  | { t: 'form'; title: string; fields: string[]; button: string }
+)
+
+export type WebPage = {
+  url: string
+  /** tytuł karty */
+  title: string
+  blocks: WebBlock[]
+}
+
+/** Wygląd serwisu (nagłówek, kolory, czcionka), wspólny dla jego podstron. */
+export type Site = {
+  host: string
+  name: string
+  color: string
+  /** serif = portal informacyjny, sans = urząd, forum, serwis */
+  font: 'serif' | 'sans'
+  /** podpis pod nazwą, np. „Oficjalny serwis miasta” */
+  tagline?: string
+  nav?: { label: string; url: string }[]
+}
+
+/** Strona, na której Google Lens znalazł ten sam obraz. */
+export type LensMatch = {
+  url: string
+  site: string
+  title: string
+  /** data publikacji strony */
+  date?: string
+  evidence?: string
+}
+
+/** Wpis w bazie WHOIS (whois.com). `evidence`: pola, które są dowodem w sprawie. */
+export type WhoisRecord = {
+  /** domena bez www, np. 'kamieniec-info24.pl' */
+  domain: string
+  registrar: string
+  /** daty jak w polskim rejestrze: '12.12.2026' */
+  created: string
+  updated: string
+  expires: string
+  /** abonent; dla osób prywatnych rejestr pokazuje tylko informację, że dane są ukryte */
+  registrant: string
+  nameservers: string[]
+  evidence?: Partial<Record<'created' | 'registrant', string>>
+}
+
+/** Kopia strony w Wayback Machine. `at`: '2026-12-02 08:14'. */
+export type Snapshot = { at: string; title: string; blocks: WebBlock[] }
+
+/** Adres zapisany w Wayback Machine. `evidence` = podsumowanie („Zapisano 1 raz…”) jest dowodem. */
+export type ArchivedUrl = { url: string; snapshots: Snapshot[]; evidence?: string }
+
+/** Wynik TinEye: strona z tym samym obrazem i data, kiedy TinEye znalazł go tam pierwszy raz. */
+export type TinEyeMatch = {
+  url: string
+  site: string
+  title: string
+  /** '15.04.2019' */
+  firstSeen: string
+  /** rozmiar obrazu na tej stronie, np. '4032 × 3024' */
+  size: string
+  evidence?: string
+}
+
+/** Profil w serwisie społecznościowym (Facebook, X) z informacjami o koncie. */
+export type Profile = {
+  url: string
+  platform: 'Facebook' | 'X'
+  name: string
+  handle?: string
+  /** pierwsza litera albo inicjały; brak = konto bez zdjęcia profilowego */
+  avatar?: string
+  bio?: string
+  /** np. 'Dołączył(a): listopad 2026' itd. */
+  facts: string[]
+  stats: { label: string; value: string }[]
+  /** „Informacje o profilu” / „Przejrzystość”: historia konta */
+  about: { text: string; evidence?: string }[]
+  posts: { text: string; when: string; stats?: string }[]
+}
+
+/** Miejsce w Mapach Google. Współrzędne x, y: procent szerokości i wysokości mapy miasta. */
+export type Place = {
+  id: string
+  name: string
+  kind: string
+  address: string
+  x: number
+  y: number
+  keywords: string[]
+  description?: string
+  /** Street View: ilustracja i data zdjęcia */
+  street?: { art: ArtId; date: string }
+}
+
+/** Zbiór danych w portalu dane.gov.pl. */
+export type Dataset = {
+  id: string
+  title: string
+  publisher: string
+  /** '17.12.2026' */
+  updated: string
+  description: string
+  keywords: string[]
+  columns: string[]
+  rows: string[][]
+  note?: string
+  /** wiersze tabeli będące dowodem: indeks wiersza → id dowodu */
+  evidence?: Record<number, string>
+}
+
+/** Wszystko, co dana sprawa (albo tło miasta) dodaje do internetu. */
+export type WebContent = {
+  sites?: Site[]
+  results?: SearchResult[]
+  pages?: WebPage[]
+  /** wyniki Google Lens; klucz = ilustracja (ten sam obraz pod różnymi nazwami plików) */
+  lens?: Partial<Record<ArtId, LensMatch[]>>
+  /** wyniki TinEye; klucz jak w `lens` */
+  tineye?: Partial<Record<ArtId, TinEyeMatch[]>>
+  whois?: WhoisRecord[]
+  archive?: ArchivedUrl[]
+  profiles?: Profile[]
+  places?: Place[]
+  datasets?: Dataset[]
+}

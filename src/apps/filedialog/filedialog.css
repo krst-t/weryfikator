@@ -1,0 +1,41 @@
+/* klasyczne okno „Otwórz” / „Zapisz jako” */
+.fd {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  background: #f3f3f3;
+  color: #1a1a1a;
+  font: 13px 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+.fd-path { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #d6d6d6; border-radius: 4px; background: #fff; }
+.fd-body { flex: 1; min-height: 0; display: flex; gap: 8px; }
+.fd-nav { flex: none; width: 150px; display: flex; flex-direction: column; gap: 1px; padding: 4px; border-radius: 4px; background: #fff; overflow: auto; }
+.fd-nav button { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 0; border-radius: 4px; background: transparent; text-align: left; font: inherit; }
+.fd-nav button:hover { background: #ebebeb; }
+.fd-nav button.active { background: #dbe9f7; }
+.fd-files { flex: 1; min-width: 0; overflow: auto; border-radius: 4px; background: #fff; }
+.fd-row { display: grid; grid-template-columns: minmax(0, 1fr) 128px 120px 78px; align-items: center; height: 30px; padding: 0 6px; border: 1px solid transparent; }
+.fd-row > span { padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fd-row:not(.fd-head):hover { background: #f0f6fd; border-color: #e1edfa; }
+.fd-row.selected { background: #cce4f7 !important; border-color: #99c9ef !important; }
+.fd-head { position: sticky; top: 0; z-index: 1; height: 28px; border-bottom: 1px solid #eee; background: #fff; color: #5b5b5b; font-size: 12px; }
+.fd-name { display: flex; align-items: center; gap: 8px; }
+.fd-size { text-align: right; }
+.fd-empty { margin: 24px 12px; text-align: center; color: #6b6b6b; }
+.fd-foot { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 8px 10px; align-items: center; }
+.fd-foot label { grid-column: 1; text-align: right; }
+.fd-foot input, .fd-foot select { grid-column: 2; height: 26px; padding: 0 6px; border: 1px solid #a9a9a9; border-radius: 3px; background: #fff; font: inherit; }
+.fd-foot input:focus { border-color: #0067c0; outline: 0; }
+.fd-buttons { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 8px; }
+.fd-foot button, .fd-alert button { min-width: 84px; height: 28px; border: 1px solid #adadad; border-radius: 4px; background: #fdfdfd; font: inherit; }
+.fd-foot button:hover:not(:disabled), .fd-alert button:hover:not(:disabled) { background: #e5f1fb; border-color: #0067c0; }
+.fd-foot button.primary, .fd-alert button.primary { border-color: #0067c0; background: #0067c0; color: #fff; }
+.fd-foot button.primary:hover:not(:disabled), .fd-alert button.primary:hover:not(:disabled) { background: #005aa8; color: #fff; }
+.fd-foot button:disabled { opacity: 0.5; }
+.fd-alert { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.18); }
+.fd-alert > div { max-width: 380px; padding: 18px 20px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 8px; border: 1px solid #8a8a8a; border-radius: 6px; background: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
+.fd-alert p { flex: 1 0 100%; margin: 0; }

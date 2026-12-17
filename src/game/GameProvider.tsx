@@ -1,0 +1,96 @@
+import { useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react'
+import { CASE_BY_ID } from '../data/cases'
+import { useSystem } from '../os/system/state'
+import {
+  BOSS,
+  GameContext,
+  GameUnreadContext,
+  gameReducer,
+  isTyping,
+  newGame,
+  verdictLabel,
+  type ChatMessage,
+  type GameApi,
+  type GameState,
+  type SavedFile,
+} from './state'
+import type { Verdict } from './types'
+
+/** co tyle ms przesuwa się zegar gry */
+const TICK = 500
+
+type Props = {
+  /** ekran zablokowany: zegar gry stoi, szefowa nie pisze */
+  paused: boolean
+  /** okno komunikatora jest na wierzchu, więc wiadomości nie wyskakują jako powiadomienia */
+  chatVisible: boolean
+  children: ReactNode
+}
+
+/** Treść powiadomienia o nowej wiadomości od szefowej. */
+function preview(m: ChatMessage, s: GameState): string {
+  switch (m.kind) {
+    case 'text':
+      return m.text
+    case 'case':
+      return `Nowe zgłoszenie: ${CASE_BY_ID[m.caseId].title}. ${CASE_BY_ID[m.caseId].brief}`
+    case 'feedback': {
+      const r = s.progress[m.caseId].result!
+      return r.correct
+        ? `Dobra robota, to ${verdictLabel(r.verdict).toLowerCase()}! +${r.points.total} pkt`
+        : `Niestety, to nie ${verdictLabel(r.verdict).toLowerCase()}. Zobacz wyjaśnienie.`
+    }
+    case 'summary':
+      return 'Koniec zmiany! Zobacz podsumowanie.'
+    case 'verdict':
+      return ''
+  }
+}
+
+/** Rozgrywka jednej zmiany: sprawy, dowody, werdykty, punkty i zegar wirusowości. */
+export function GameProvider({ paused, chatVisible, children }: Props) {
+  const [state, dispatch] = useReducer(gameReducer, null, newGame)
+  const { notify } = useSystem()
+
+  useEffect(() => {
+    if (paused) return
+    let last = performance.now()
+    const t = setInterval(() => {
+      const now = performance.now()
+      dispatch({ type: 'tick', dt: now - last, now: Date.now() })
+      last = now
+    }, TICK)
+    return () => clearInterval(t)
+  }, [paused])
+
+  // nowe wiadomości od szefowej wyskakują jako powiadomienia, chyba że gracz ma komunikator przed sobą
+  const notified = useRef(0)
+  useEffect(() => {
+    const fresh = state.messages.filter((m) => m.id > notified.current && m.from === 'boss')
+    notified.current = state.messages.at(-1)?.id ?? 0
+    if (chatVisible) return
+    for (const m of fresh) {
+      notify({ app: 'messenger', appName: 'Komunikator redakcji', title: `${BOSS.name} (${BOSS.role})`, body: preview(m, state) })
+    }
+  }, [state, chatVisible, notify])
+
+  const actions = useMemo(
+    () => ({
+      discover: (evidence: string) => dispatch({ type: 'discover', evidence }),
+      attach: (evidence: string) => dispatch({ type: 'attach', evidence }),
+      detach: (evidence: string) => dispatch({ type: 'detach', evidence }),
+      submit: (verdict: Verdict) => dispatch({ type: 'submit', verdict, now: Date.now() }),
+      read: () => dispatch({ type: 'read' }),
+      saveFile: (file: Omit<SavedFile, 'at'>) => dispatch({ type: 'save', file: { ...file, at: Date.now() } }),
+    }),
+    [],
+  )
+
+  const api = useMemo<GameApi>(() => ({ ...state, ...actions, typing: isTyping(state) }), [state, actions])
+
+  return (
+    <GameContext.Provider value={api}>
+      <GameUnreadContext.Provider value={state.unread}>{children}</GameUnreadContext.Provider>
+    </GameContext.Provider>
+  )
+}

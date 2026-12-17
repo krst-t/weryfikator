@@ -1,0 +1,154 @@
+.window-layer {
+  position: absolute;
+  inset: 0 0 48px 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10; /* własny kontekst: z-index okien nie miesza się z paskiem zadań */
+}
+
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 8px;
+  background: #f3f3f3;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  outline: none;
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+  transition: transform 0.18s cubic-bezier(0.1, 0.9, 0.2, 1), opacity 0.14s;
+  animation: window-in 0.18s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+@keyframes window-in { from { opacity: 0; transform: scale(0.94); } }
+.window.active {
+  border-color: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.32), 0 2px 16px rgba(0, 0, 0, 0.16);
+}
+.window.snapped { border-radius: 0; }
+
+/* podgląd miejsca, do którego przyciągnie się przeciągane okno */
+.snap-preview {
+  position: absolute;
+  padding: 8px;
+  animation: snap-in 0.16s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+.snap-preview div {
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  background: rgba(225, 235, 248, 0.5);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+@keyframes snap-in { from { opacity: 0; transform: scale(0.92); } }
+/* zminimalizowane okno zostaje w drzewie, żeby aplikacja nie traciła stanu */
+.window.minimized {
+  opacity: 0;
+  transform: translateY(120px) scale(0.7);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.18s ease-in, opacity 0.18s, visibility 0s 0.18s;
+}
+
+.win-titlebar {
+  flex: none;
+  height: 32px;
+  padding-left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  touch-action: none;
+}
+.win-titlebar svg { flex: none; }
+.win-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.window:not(.active) .win-title,
+.window:not(.active) .win-ctl:not(:hover) { color: #8a8a8a; }
+.win-controls {
+  align-self: stretch;
+  display: flex;
+}
+.win-ctl {
+  width: 46px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+.win-ctl:hover { background: rgba(0, 0, 0, 0.06); }
+.win-ctl:active { background: rgba(0, 0, 0, 0.04); }
+.win-close { border-top-right-radius: 7px; }
+.win-close:hover { background: #c42b1c; color: #fff; }
+.win-close:active { background: #c83c31; color: #fff; }
+.window.snapped .win-close { border-radius: 0; }
+
+/* układy przyciągania pod przyciskiem maksymalizacji */
+.snap-flyout {
+  position: fixed;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background: #f7f7f7;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1; /* nad treścią okna */
+  animation: ctx-in 0.12s ease-out;
+}
+.snap-layout { position: relative; }
+.snap-layout button {
+  position: absolute;
+  padding: 0;
+  border: 2px solid #f7f7f7;
+  border-radius: 6px;
+  background: #d0d0d0;
+}
+.snap-layout:hover button { background: #bcd7ef; }
+.snap-layout button:hover { background: #0067c0; }
+
+.win-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-radius: 0 0 7px 7px;
+  background: #fff;
+}
+.window.snapped .win-body { border-radius: 0; }
+
+/* uchwyty zmiany rozmiaru: wąskie pasy na krawędziach i większe rogi */
+.win-resize { position: absolute; touch-action: none; }
+.win-resize-n { top: -3px; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+.win-resize-s { bottom: -3px; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+.win-resize-e { right: -3px; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+.win-resize-w { left: -3px; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+.win-resize-ne { top: -3px; right: -3px; width: 11px; height: 11px; cursor: nesw-resize; }
+.win-resize-sw { bottom: -3px; left: -3px; width: 11px; height: 11px; cursor: nesw-resize; }
+.win-resize-nw { top: -3px; left: -3px; width: 11px; height: 11px; cursor: nwse-resize; }
+.win-resize-se { bottom: -3px; right: -3px; width: 11px; height: 11px; cursor: nwse-resize; }
+
+.folder-empty {
+  margin: 24px 0;
+  color: #5d5d5d;
+  text-align: center;
+}
+
+/* okno aplikacji, która nie ma jeszcze zawartości */
+.app-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #5d5d5d;
+  font-size: 14px;
+}
+.app-placeholder p { margin: 0; }

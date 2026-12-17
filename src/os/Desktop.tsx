@@ -1,19 +1,27 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type Dispatch } from 'react'
 import type { AppId } from './apps'
-import { ContextMenu } from './ContextMenu'
+import { useGameUnread } from '../game/state'
+import { EDGE_OPEN_URL, OsContext, type EdgeOpenUrlDetail, type OsApi } from './os'
+import { ContextMenu, type MenuAnchor, type MenuItem } from './ContextMenu'
 import { DesktopIcons } from './DesktopIcons'
+import { DESKTOP_MENU, startButtonMenu, taskbarAppMenu, taskbarMenu } from './menus'
 import { StartMenu } from './StartMenu'
 import { useSystem, type SysNotification } from './system/state'
-import { Taskbar, type Panel } from './Taskbar'
+import { Taskbar, type Panel, type TaskbarMenuTarget } from './Taskbar'
 import { NotificationCenter } from './tray/NotificationCenter'
 import { QuickSettings } from './tray/QuickSettings'
 import { Toast } from './tray/Toast'
 import { Wallpaper } from './Wallpaper'
+import { createsWindow, groupWindows, taskbarClickAction, workArea, type WindowsAction, type WindowsState } from './windows/state'
+import { WindowLayer } from './windows/WindowLayer'
 import './desktop.css'
 import './tray/tray.css'
 
 type Props = {
+  windows: WindowsState
+  dispatchWindows: Dispatch<WindowsAction>
   onLock: () => void
+  onSignOut: () => void
   onRestart: () => void
   onShutdown: () => void
 }
@@ -23,15 +31,17 @@ const devUiRaw = import.meta.env.DEV ? new URLSearchParams(location.search).get(
 const devUi = devUiRaw === 'wifi' ? 'quick' : devUiRaw
 const DEV_PANELS: Panel[] = ['start', 'quick', 'calendar', 'hidden']
 
-/**
- * Ekran gry: pulpit Windows 11. Okna aplikacji jeszcze nie istnieją:
- * otwarcie aplikacji pokazuje tylko kursor „zajęty”, tak jak przy uruchamianiu w Windows.
- */
-export function Desktop({ onLock, onRestart, onShutdown }: Props) {
+type Menu = { target: 'desktop' | TaskbarMenuTarget; anchor: MenuAnchor }
+
+/** Ekran gry: pulpit Windows 11 z oknami aplikacji. */
+export function Desktop({ windows, dispatchWindows, onLock, onSignOut, onRestart, onShutdown }: Props) {
   const sys = useSystem()
-  const { notify, set, welcomed } = sys
+  const { set } = sys
+  const unread = useGameUnread()
   const [panel, setPanel] = useState<Panel | null>(DEV_PANELS.includes(devUi as Panel) ? (devUi as Panel) : null)
-  const [ctx, setCtx] = useState<{ x: number; y: number } | null>(devUi === 'ctx' ? { x: 420, y: 220 } : null)
+  const [ctx, setCtx] = useState<Menu | null>(
+    devUi === 'ctx' ? { target: 'desktop', anchor: { from: 'cursor', x: 420, y: 220 } } : null,
+  )
   const [busy, setBusy] = useState(false)
 
   const closeAll = useCallback(() => {
@@ -47,30 +57,73 @@ export function Desktop({ onLock, onRestart, onShutdown }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [closeAll])
 
-  // pierwsza wiadomość od szefowej, chwilę po zalogowaniu
+  // kursor „zajęty” przez chwilę po uruchomieniu aplikacji
   useEffect(() => {
-    if (welcomed) return
-    const t = setTimeout(() => {
-      set({ welcomed: true })
-      notify({
-        app: 'messenger',
-        appName: 'Komunikator redakcji',
-        title: 'Marta Zielińska (szefowa działu)',
-        body: 'Cześć, witaj na pierwszej zmianie! Daj znać, jak się rozgościsz. Mam dla Ciebie pierwsze zgłoszenie.',
-      })
-    }, 4000)
+    if (!busy) return
+    const t = setTimeout(() => setBusy(false), 600)
     return () => clearTimeout(t)
-  }, [welcomed, notify, set])
+  }, [busy])
 
-  const openApp = (_id: AppId) => {
-    // TODO: tu będą otwierane okna aplikacji (src/apps/)
+  const runWindowAction = (action: WindowsAction) => {
     closeAll()
-    setBusy(true)
-    setTimeout(() => setBusy(false), 1200)
+    if (createsWindow(windows, action)) setBusy(true)
+    dispatchWindows(action)
+  }
+
+  const openApp = (app: AppId) => runWindowAction({ type: 'open', app, area: workArea() })
+
+  const focusDesktop = () => {
+    closeAll()
+    dispatchWindows({ type: 'blur' })
+  }
+
+  const showDesktop = () => runWindowAction({ type: 'showDesktop' })
+
+  const os: OsApi = {
+    openApp: (app, params) => runWindowAction({ type: 'open', app, area: workArea(), params }),
+    openUrl: (url) => {
+      const edge = windows.wins.filter((w) => w.app === 'edge').sort((a, b) => b.z - a.z)[0]
+      if (!edge) return runWindowAction({ type: 'open', app: 'edge', area: workArea(), params: { url } })
+      runWindowAction({ type: 'focus', id: edge.id })
+      window.dispatchEvent(new CustomEvent<EdgeOpenUrlDetail>(EDGE_OPEN_URL, { detail: { id: edge.id, url } }))
+    },
+  }
+
+  const menuItems = (target: Menu['target']): MenuItem[] => {
+    if (target === 'desktop') return DESKTOP_MENU
+    if (target === 'bar') return taskbarMenu(openApp)
+    if (target === 'start') {
+      return startButtonMenu({
+        openApp,
+        openSearch: () => setPanel('start'),
+        showDesktop,
+        onLock,
+        onSignOut,
+        onRestart,
+        onShutdown,
+      })
+    }
+    const { app } = target
+    const pinned = sys.taskbarPinned.includes(app)
+    const group = groupWindows(windows, app)
+    return taskbarAppMenu(app, {
+      pinned,
+      windowCount: group.length,
+      openApp,
+      togglePin: () =>
+        set({ taskbarPinned: pinned ? sys.taskbarPinned.filter((id) => id !== app) : [...sys.taskbarPinned, app] }),
+      closeWindows: () => group.forEach((w) => dispatchWindows({ type: 'close', id: w.id })),
+    })
+  }
+
+  const openMenu = (target: Menu['target'], anchor: MenuAnchor) => {
+    setPanel(null)
+    setCtx({ target, anchor })
   }
 
   const activateNotification = (n: SysNotification) => {
-    if (n.app !== 'system') openApp(n.app)
+    // powiadomienie pokazuje okno, które już jest, zamiast otwierać kolejne
+    if (n.app !== 'system') runWindowAction({ type: 'show', app: n.app, area: workArea() })
     else closeAll()
   }
 
@@ -84,24 +137,44 @@ export function Desktop({ onLock, onRestart, onShutdown }: Props) {
       className={`desktop${busy ? ' busy' : ''}`}
       onMouseDown={closeAll}
       onContextMenu={(e) => {
+        // panele i pasek zadań obsługują prawy przycisk same
+        if (e.isDefaultPrevented()) return
         e.preventDefault()
-        setPanel(null)
-        setCtx({ x: e.clientX, y: e.clientY })
+        openMenu('desktop', { from: 'cursor', x: e.clientX, y: e.clientY })
       }}
     >
       <Wallpaper />
-      <DesktopIcons onOpen={openApp} onBackgroundMouseDown={closeAll} />
+      <DesktopIcons onOpen={openApp} onBackgroundMouseDown={focusDesktop} />
 
-      {/* tu w kolejnym etapie: warstwa okien aplikacji */}
+      <OsContext.Provider value={os}>
+        <WindowLayer state={windows} dispatch={dispatchWindows} />
+      </OsContext.Provider>
 
-      {ctx && <ContextMenu x={ctx.x} y={ctx.y} onClose={() => setCtx(null)} />}
-      {panel === 'start' && <StartMenu onOpenApp={openApp} onLock={onLock} onRestart={onRestart} onShutdown={onShutdown} />}
+      {ctx && (
+        <ContextMenu
+          key={JSON.stringify(ctx)}
+          items={menuItems(ctx.target)}
+          anchor={ctx.anchor}
+          onClose={() => setCtx(null)}
+        />
+      )}
+      {panel === 'start' && <StartMenu onOpenApp={openApp} onLock={onLock} onSignOut={onSignOut} onRestart={onRestart} onShutdown={onShutdown} />}
       {panel === 'quick' && <QuickSettings onOpenSettings={() => openApp('settings')} initialPage={devUiRaw === 'wifi' ? 'wifi' : 'main'} />}
       {panel === 'calendar' && <NotificationCenter onActivate={activateNotification} />}
       {/* dymek nie przykrywa otwartego panelu; powiadomienie i tak trafia do centrum */}
       {panel === null && <Toast onActivate={activateNotification} />}
 
-      <Taskbar panel={panel} onTogglePanel={togglePanel} onClosePanels={closeAll} onOpenApp={openApp} runningApps={[]} />
+      <Taskbar
+        panel={panel}
+        onTogglePanel={togglePanel}
+        onClosePanels={closeAll}
+        onOpenApp={openApp}
+        onAppClick={(app) => runWindowAction(taskbarClickAction(windows, app, workArea()))}
+        onShowDesktop={showDesktop}
+        onMenu={(target, x) => openMenu(target, { from: 'taskbar', x })}
+        windows={windows}
+        badges={{ messenger: unread }}
+      />
     </div>
   )
 }

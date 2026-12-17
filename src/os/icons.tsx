@@ -190,6 +190,16 @@ export function PhotosIcon({ size = 24 }: P) {
   )
 }
 
+export function TaskManagerIcon({ size = 24 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>
+      <rect x="4" y="7" width="40" height="34" rx="5" fill="#0f6cbd" />
+      <rect x="8" y="11" width="32" height="26" rx="2" fill="#eaf4fc" />
+      <path d="M10 27h6l4-10 6 16 4-9 2 3h6" stroke="#0f6cbd" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function UserAvatar({ size = 32 }: P) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>
@@ -258,6 +268,21 @@ export const BackGlyph = ({ size = 16, color = 'currentColor' }: L) =>
 
 export const CloseGlyph = ({ size = 16, color = 'currentColor' }: L) =>
   line(size, color, <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />)
+
+export const PinGlyph = ({ size = 16, color = 'currentColor' }: L) =>
+  line(size, color, <path d="M9.5 2l4.5 4.5-1.5.7-2.6 2.6-.4 3L4 7.3l3-.4L9.2 4zM6.5 9.5L2 14" />)
+
+export const UnpinGlyph = ({ size = 16, color = 'currentColor' }: L) =>
+  line(size, color, <><path d="M9.5 2l4.5 4.5-1.5.7-2.6 2.6-.4 3L4 7.3l3-.4L9.2 4zM6.5 9.5L2 14" /><path d="M1.5 1.5l13 13" /></>)
+
+export const MinimizeGlyph = ({ size = 16, color = 'currentColor' }: L) =>
+  line(size, color, <path d="M2.5 8h11" />)
+
+export const MaximizeGlyph = ({ size = 16, color = 'currentColor' }: L) =>
+  line(size, color, <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" />)
+
+export const RestoreDownGlyph = ({ size = 16, color = 'currentColor' }: L) =>
+  line(size, color, <><rect x="2" y="5" width="9" height="9" rx="1.5" /><path d="M5 2.5h6a2.5 2.5 0 0 1 2.5 2.5v6" /></>)
 
 export const ChevronDownGlyph = ({ size = 16, color = 'currentColor' }: L) =>
   line(size, color, <path d="M4 6l4 4 4-4" />)

@@ -1,76 +1,99 @@
 import { useLayoutEffect, useRef, useState, type ComponentType } from 'react'
-import {
-  BrushGlyph,
-  ChevronRightGlyph,
-  DisplayGlyph,
-  MoreOptionsGlyph,
-  NewGlyph,
-  RefreshGlyph,
-  SortGlyph,
-  TerminalGlyph,
-  ViewGlyph,
-} from './icons'
+import { ChevronRightGlyph } from './icons'
+import { TASKBAR_HEIGHT } from './windows/state'
 
-type Item =
+export type MenuItem =
   | { sep: true }
-  | { label: string; Icon?: ComponentType<{ size?: number }>; sub?: boolean; shortcut?: string }
+  | {
+      label: string
+      Icon?: ComponentType<{ size?: number }>
+      shortcut?: string
+      /** brak akcji: pozycja tylko zamyka menu */
+      onClick?: () => void
+      /** pozycja z podmenu; pusta lista = sama strzałka (podmenu jeszcze nie istnieje) */
+      sub?: MenuItem[]
+    }
 
-/** Menu kontekstowe pulpitu Windows 11 (prawy przycisk na tle). */
-const DESKTOP_ITEMS: Item[] = [
-  { label: 'Widok', Icon: ViewGlyph, sub: true },
-  { label: 'Sortuj według', Icon: SortGlyph, sub: true },
-  { label: 'Odśwież', Icon: RefreshGlyph },
-  { sep: true },
-  { label: 'Nowy', Icon: NewGlyph, sub: true },
-  { sep: true },
-  { label: 'Ustawienia ekranu', Icon: DisplayGlyph },
-  { label: 'Personalizuj', Icon: BrushGlyph },
-  { sep: true },
-  { label: 'Otwórz w terminalu', Icon: TerminalGlyph },
-  { sep: true },
-  { label: 'Pokaż więcej opcji', Icon: MoreOptionsGlyph, shortcut: 'Shift+F10' },
-]
+/** Skąd wyrasta menu: spod kursora, znad paska zadań (wyśrodkowane na x) albo z boku pozycji nadrzędnej. */
+export type MenuAnchor =
+  | { from: 'cursor'; x: number; y: number }
+  | { from: 'taskbar'; x: number }
+  | { from: 'parent'; left: number; right: number; y: number }
 
-export function ContextMenu({ x, y, onClose }: { x: number; y: number; onClose: () => void }) {
+const GAP = 8
+
+function place(a: MenuAnchor, w: number, h: number) {
+  const screenW = window.innerWidth
+  const bottom = window.innerHeight - TASKBAR_HEIGHT
+  switch (a.from) {
+    // menu „odbija” od krawędzi ekranu
+    case 'cursor':
+      return { left: a.x + w > screenW ? a.x - w : a.x, top: a.y + h > bottom - 4 ? Math.max(4, a.y - h) : a.y }
+    case 'taskbar':
+      return { left: Math.max(GAP, Math.min(a.x - w / 2, screenW - w - GAP)), top: Math.max(GAP, bottom - GAP - h) }
+    case 'parent':
+      return { left: a.right + w > screenW ? a.left - w : a.right, top: Math.max(GAP, Math.min(a.y, bottom - GAP - h)) }
+  }
+}
+
+type Props = { items: MenuItem[]; anchor: MenuAnchor; onClose: () => void }
+
+/** Menu kontekstowe Windows 11 (prawy przycisk), z podmenu otwieranym po najechaniu. */
+export function ContextMenu({ items, anchor, onClose }: Props) {
   const ref = useRef<HTMLDivElement>(null)
-  const [pos, setPos] = useState({ left: x, top: y })
+  const [pos, setPos] = useState({ left: 0, top: 0 })
+  const [sub, setSub] = useState<{ items: MenuItem[]; index: number; anchor: MenuAnchor } | null>(null)
+  const hasIcons = items.some((it) => 'label' in it && it.Icon)
 
-  // nie wychodź poza ekran (jak w Windows: menu „odbija” od krawędzi)
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    const { width, height } = el.getBoundingClientRect()
-    const maxY = window.innerHeight - 48 - 4
-    setPos({
-      left: x + width > window.innerWidth ? x - width : x,
-      top: y + height > maxY ? Math.max(4, y - height) : y,
-    })
-  }, [x, y])
+    const next = place(anchor, el.offsetWidth, el.offsetHeight)
+    setPos((cur) => (cur.left === next.left && cur.top === next.top ? cur : next))
+  }, [anchor, items])
+
+  const openSub = (el: HTMLElement, index: number, subItems?: MenuItem[]) => {
+    if (!subItems?.length) return setSub(null)
+    const r = el.getBoundingClientRect()
+    setSub({ items: subItems, index, anchor: { from: 'parent', left: r.left, right: r.right, y: r.top - 5 } })
+  }
 
   return (
-    <div
-      ref={ref}
-      className="ctx-menu acrylic"
-      style={pos}
-      onMouseDown={(e) => e.stopPropagation()}
-      onContextMenu={(e) => e.preventDefault()}
-    >
-      {DESKTOP_ITEMS.map((it, i) =>
-        'sep' in it ? (
-          <div key={i} className="ctx-sep" />
-        ) : (
-          <button key={i} className="ctx-item" onClick={it.sub ? undefined : onClose}>
-            <span className="ctx-icon">{it.Icon && <it.Icon size={16} />}</span>
-            <span className="ctx-label">{it.label}</span>
-            {it.shortcut && <span className="ctx-shortcut">{it.shortcut}</span>}
-            {it.sub && (
-              <span className="ctx-chevron">
-                <ChevronRightGlyph size={12} />
-              </span>
-            )}
-          </button>
-        ),
-      )}
-    </div>
+    <>
+      <div
+        ref={ref}
+        className={`ctx-menu acrylic${anchor.from === 'cursor' ? '' : ' compact'}`}
+        style={pos}
+        onMouseDown={(e) => e.stopPropagation()}
+        onContextMenu={(e) => e.preventDefault()}
+      >
+        {items.map((it, i) =>
+          'sep' in it ? (
+            <div key={i} className="ctx-sep" />
+          ) : (
+            <button
+              key={i}
+              className={`ctx-item${sub?.index === i ? ' open' : ''}`}
+              onPointerEnter={(e) => openSub(e.currentTarget, i, it.sub)}
+              onClick={(e) => {
+                if (it.sub) return openSub(e.currentTarget, i, it.sub)
+                onClose()
+                it.onClick?.()
+              }}
+            >
+              {hasIcons && <span className="ctx-icon">{it.Icon && <it.Icon size={16} />}</span>}
+              <span className="ctx-label">{it.label}</span>
+              {it.shortcut && <span className="ctx-shortcut">{it.shortcut}</span>}
+              {it.sub && (
+                <span className="ctx-chevron">
+                  <ChevronRightGlyph size={12} />
+                </span>
+              )}
+            </button>
+          ),
+        )}
+      </div>
+      {sub && <ContextMenu key={sub.index} items={sub.items} anchor={sub.anchor} onClose={onClose} />}
+    </>
   )
 }

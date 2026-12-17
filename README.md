@@ -16,6 +16,9 @@ W trybie deweloperskim można od razu otworzyć wybrany ekran:
 
 - `?screen=menu|boot|lock|desktop`
 - `?screen=desktop&ui=start|quick|wifi|calendar|hidden|ctx` otwiera od razu: menu Start, szybkie ustawienia, listę sieci Wi-Fi, centrum powiadomień z kalendarzem, ukryte ikony albo menu kontekstowe
+- `?screen=desktop&app=edge,explorer` otwiera od razu okna podanych aplikacji (id z `src/os/apps.ts`)
+- `?cases=powodz-kamieniec,bon-energetyczny` ustala sprawy zmiany (id z `src/data/cases/`) zamiast je losować
+- `?screen=desktop&app=edge&url=kamieniec24.pl` otwiera Edge od razu pod podanym adresem
 
 ## Struktura
 
@@ -28,17 +31,30 @@ src/
     LockScreen         ekran blokady → logowanie → „Witamy”
   os/                  symulowany Windows 11
     Desktop            pulpit, czyli ekran gry
+    os.ts              usługi systemu dla aplikacji (otwieranie adresu w Edge, otwieranie okien)
+    fs.ts              symulowany dysk: foldery użytkownika, pliki zapisane przez gracza (stan w game/state.ts, `saved`)
     DesktopIcons       ikony pulpitu, zaznaczanie, prostokąt zaznaczenia
     Taskbar            pasek zadań z zegarem i zasobnikiem
     StartMenu          menu Start z menu konta i zasilania
-    ContextMenu        menu prawego przycisku na pulpicie
+    ContextMenu        menu prawego przycisku (z podmenu)
+    menus.ts           pozycje menu: pulpit, pasek zadań, ikony aplikacji, przycisk Start
+    windows/           menedżer okien: stan (reducer), ramka okna, przyciąganie, warstwa okien
     system/            stan systemu: Wi-Fi/internet, Bluetooth, głośność, jasność, bateria, powiadomienia
     tray/              zasobnik: szybkie ustawienia + lista sieci, centrum powiadomień + kalendarz, ukryte ikony, toast
     Wallpaper          tapeta (SVG)
     apps.ts            rejestr aplikacji: gdzie są przypięte i które służą rozgrywce
     icons.tsx          ikony SVG
-  apps/                (puste) okna aplikacji: Edge, Komunikator redakcji, Eksplorator plików
-  game/                logika gry: typy spraw, konfiguracja
-  data/cases/          pula spraw (dane, nie kod)
+  apps/                zawartość okien (AppContent)
+    messenger/         Komunikator redakcji: rozmowy, zgłoszony materiał, panel sprawy z dowodami i werdyktem
+    edge/              Microsoft Edge: karty, pasek adresu i ulubionych, Google, Google Lens, TinEye, WHOIS, Wayback Machine,
+                       Mapy Google, dane.gov.pl, profile (Facebook, X), strony serwisów, strony błędów; trasy adresów w url.ts
+    explorer/          Eksplorator plików i okno Właściwości pliku (karta Szczegóły = metadane)
+    filedialog/        okno „Otwórz” / „Zapisz jako” (FileDialog); „Zapisywanie jako” otwiera się z menu obrazu w Edge
+    photos/, notepad/  Zdjęcia (podgląd obrazu) i Notatnik
+  game/                logika gry: typy spraw, konfiguracja, stan zmiany (state.ts, GameProvider), dowody do przeciągania (EvidenceChip, EvidenceMark)
+  data/cases/          pula spraw, każda w osobnym pliku (dane, nie kod)
+  data/web/            symulowany internet: wyniki Google, strony, wyniki Lens/TinEye, WHOIS, kopie w archiwum, profile,
+                       miejsca na mapie, zbiory danych (common.ts i city.ts = tło miasta, reszta = pliki spraw)
+  data/art.tsx         ilustracje do zgłoszeń (SVG)
   styles/global.css
 ```

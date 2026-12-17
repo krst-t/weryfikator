@@ -44,8 +44,8 @@ export type SystemState = {
   notifications: SysNotification[]
   unread: number
   toast: SysNotification | null
-  /** czy szefowa wysłała już powitanie w tej sesji */
-  welcomed: boolean
+  /** aplikacje przypięte do paska zadań */
+  taskbarPinned: AppId[]
 }
 
 export type SystemApi = SystemState & {

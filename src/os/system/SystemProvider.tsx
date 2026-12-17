@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { TASKBAR_PINNED } from '../apps'
 import { SystemContext, type SystemApi, type SystemState, type SysNotification } from './state'
 
 const INITIAL: SystemState = {
@@ -17,7 +18,7 @@ const INITIAL: SystemState = {
   notifications: [],
   unread: 0,
   toast: null,
-  welcomed: false,
+  taskbarPinned: TASKBAR_PINNED,
 }
 
 /**
