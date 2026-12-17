@@ -1,0 +1,56 @@
+:root {
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+
+input {
+  user-select: text;
+}
+
+/* jasność ekranu i nocne światło (szybkie ustawienia) */
+.screen-filter {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.3s;
+}
+
+/* ustawienie systemowe „ogranicz ruch” wyłącza animacje wejścia */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  /* wskaźnik ładowania musi się kręcić, bo informuje, że coś trwa */
+  .win-spinner span {
+    animation-duration: 5.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

@@ -1,0 +1,168 @@
+/* ---------- rozruch ---------- */
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  cursor: none;
+}
+.boot-logo {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+}
+.boot-spinner {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- wskaźnik ładowania Windows ---------- */
+.win-spinner {
+  position: relative;
+}
+.win-spinner span {
+  position: absolute;
+  inset: 0;
+  animation: win-orbit 5.5s infinite;
+  opacity: 0;
+}
+.win-spinner span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  background: var(--dot, #fff);
+}
+@keyframes win-orbit {
+  0% { transform: rotate(225deg); opacity: 1; animation-timing-function: ease-out; }
+  7% { transform: rotate(345deg); animation-timing-function: linear; }
+  30% { transform: rotate(455deg); animation-timing-function: ease-in-out; }
+  39% { transform: rotate(690deg); animation-timing-function: linear; }
+  70% { transform: rotate(815deg); opacity: 1; animation-timing-function: ease-out; }
+  75% { transform: rotate(945deg); animation-timing-function: ease-out; }
+  76% { transform: rotate(945deg); opacity: 0; }
+  100% { transform: rotate(945deg); opacity: 0; }
+}
+
+/* ---------- ekran blokady / logowania ---------- */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  color: #fff;
+  overflow: hidden;
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+}
+.lock-bg {
+  position: absolute;
+  inset: 0;
+  transition: filter 0.45s ease, transform 0.45s ease;
+}
+.lock-bg .wallpaper { width: 100%; height: 100%; display: block; }
+.stage-login .lock-bg,
+.stage-welcome .lock-bg {
+  filter: blur(40px) brightness(0.72) saturate(1.2);
+  transform: scale(1.08);
+}
+
+.lock-front {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+  animation: fade-in 0.6s ease-out;
+}
+.lock-clock {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+.lock-time {
+  font-size: clamp(80px, 10vw, 140px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.lock-date {
+  margin-top: 8px;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 500;
+}
+.lock-status {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.login-front {
+  position: absolute;
+  inset: 0;
+  animation: login-in 0.35s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+.login-center {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.login-name {
+  margin: 18px 0 22px;
+  font-size: 28px;
+  font-weight: 600;
+}
+.login-btn {
+  min-width: 130px;
+  padding: 7px 20px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 14px;
+  cursor: default;
+}
+.login-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.login-btn:active { background: rgba(255, 255, 255, 0.12); }
+.login-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.login-welcome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 22px;
+  height: 34px;
+}
+.login-corner {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  display: flex;
+  gap: 6px;
+}
+.login-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+}
+.login-icon:hover { background: rgba(255, 255, 255, 0.15); }
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes login-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
