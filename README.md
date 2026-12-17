@@ -58,3 +58,17 @@ src/
   data/art.tsx         ilustracje do zgłoszeń (SVG)
   styles/global.css
 ```
+
+## Wdrożenie na Cloudflare Workers
+
+Konfiguracja jest w `wrangler.jsonc` (statyczne pliki z `dist/`, fallback SPA).
+
+**Z GitHuba (Workers Builds):** Cloudflare Dashboard → Workers & Pages → Create → Import a repository → wybierz repo. Ustawienia:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
+
+Nazwa projektu w dashboardzie musi być taka sama jak `name` w `wrangler.jsonc` (`weryfikator`).
+
+**Ręcznie:** `npx wrangler login`, potem `npm run deploy`.

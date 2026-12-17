@@ -11,6 +11,11 @@ Pierwotny plan i rozmowa, w której powstał, są w [PLAN_GRY_rozmowa.md](PLAN_G
 | Sprawy | mniej na jedną rozgrywkę (6), losowane z dużej puli (cel: 40 lub więcej), żeby rozgrywki się nie powtarzały |
 | Realizm | narzędzia, strony i system mają **prawdziwe nazwy i wygląd**, żeby po grze łatwo było używać ich naprawdę |
 | Redakcja i sprawy | fikcyjne (Sprawdzam.net, osoby i wydarzenia) |
+| Miejsce spraw | Kamieniec Nadrzeczny i cała Polska; prawdziwe instytucje tylko jako neutralne źródła |
+| Tematy | codzienne i lokalne, oszustwa, podejrzane sklepy i reklamy, SMS-y i e-maile z linkami, zdrowie i nauka, polityka i społeczeństwo |
+| Dowody | duża pula z wieloma mylącymi; trzy poziomy: trafny +30, słaby 0, błędny −30 i spadek zaufania |
+
+Lista 50 nowych spraw (do akceptacji), haczyki i narzędzia do dodania: [PLAN_SPRAWY.md](PLAN_SPRAWY.md).
 
 ## Aplikacje
 
