@@ -71,6 +71,8 @@ export type CaseProgress = {
   clips: Clip[]
   /** id wycinków dołączonych do werdyktu, w kolejności */
   attached: number[]
+  /** adresy stron, na których gracz wysłał formularz (bez wpisanych danych); szefowa mówi o tym po werdykcie */
+  formsSent: string[]
   result?: CaseResult
 }
 
@@ -124,6 +126,7 @@ export type GameAction =
   | { type: 'attach' | 'detach' | 'removeClip'; clip: number }
   | { type: 'submit'; verdict: Verdict; now: number }
   | { type: 'read' }
+  | { type: 'form'; url: string }
 
 /** samouczek po pierwszym wycinku w zmianie */
 export const CLIP_HINT = 'Masz wycinek w teczce. Dołącz go do werdyktu przyciskiem „Dołącz” albo przeciągnij go do dowodów werdyktu.'
@@ -332,7 +335,7 @@ function runEvent(s: GameState, ev: GameEvent, now: number): GameState {
       const current = s.current + 1
       const id = s.shift[current]
       if (!id) return say({ ...s, current, finished: true }, { from: 'boss', kind: 'summary' }, now)
-      const progress = { ...s.progress, [id]: { startedAt: s.clock, found: [], clips: [], attached: [] } }
+      const progress = { ...s.progress, [id]: { startedAt: s.clock, found: [], clips: [], attached: [], formsSent: [] } }
       return say({ ...s, current, progress }, { from: 'boss', kind: 'case', caseId: id }, now)
     }
   }
@@ -409,6 +412,8 @@ export function gameReducer(s: GameState, a: GameAction): GameState {
     }
     case 'read':
       return s.unread ? { ...s, unread: 0 } : s
+    case 'form':
+      return withLive(s, (p) => (p.formsSent.includes(a.url) ? p : { ...p, formsSent: [...p.formsSent, a.url] }))
     case 'save':
       return {
         ...s,
@@ -432,6 +437,8 @@ export type GameApi = GameState & {
   submit: (verdict: Verdict) => void
   read: () => void
   saveFile: (file: Omit<SavedFile, 'at'>) => void
+  /** gracz wysłał formularz na stronie (zapisujemy tylko adres, nigdy wpisanych danych) */
+  sendForm: (url: string) => void
 }
 
 export const GameContext = createContext<GameApi | null>(null)

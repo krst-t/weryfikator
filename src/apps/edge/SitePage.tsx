@@ -5,6 +5,7 @@ import { useWeb } from '../../game/web'
 import type { WebBlock, WebPage } from '../../data/web/types'
 import type { ArtId } from '../../game/types'
 import { Anchor } from '../../game/Anchor'
+import { useGame } from '../../game/state'
 import { Link } from './Link'
 import { useEdgeNav } from './nav'
 
@@ -78,7 +79,7 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
     case 'links':
       return <Links title={b.title} items={b.items} />
     case 'form':
-      return <PhishingForm title={b.title} fields={b.fields} button={b.button} />
+      return <PhishingForm title={b.title} fields={b.fields} button={b.button} thanks={b.thanks} pageUrl={pageUrl} />
   }
 }
 
@@ -113,14 +114,28 @@ function PageImage({ art, file, caption, pageUrl }: { art: ArtId; file: string; 
   )
 }
 
-/** Formularz oszustów: nic nie wysyła, a po kliknięciu wyjaśnia, co by się stało naprawdę. */
-function PhishingForm({ title, fields, button }: { title: string; fields: string[]; button: string }) {
+/**
+ * Formularz na stronie. Działa jak prawdziwy: można wpisać cokolwiek i wysłać. Strona odpowiada tak,
+ * jak odpowiedziałaby strona oszustów, bez żadnych ostrzeżeń, bo ostrzeżenie zdradzałoby werdykt.
+ * Wpisane dane zostają w polach i nigdzie nie trafiają; gra zapisuje tylko fakt wysłania (game.sendForm).
+ */
+function PhishingForm({ title, fields, button, thanks, pageUrl }: { title: string; fields: string[]; button: string; thanks?: string; pageUrl: string }) {
+  const { sendForm } = useGame()
   const [sent, setSent] = useState(false)
+  if (sent) {
+    return (
+      <div className="site-form">
+        <h2>{title}</h2>
+        <p className="site-form-thanks">{thanks ?? 'Dziękujemy. Wniosek został wysłany.'}</p>
+      </div>
+    )
+  }
   return (
     <form
       className="site-form"
       onSubmit={(e) => {
         e.preventDefault()
+        sendForm(pageUrl)
         setSent(true)
       }}
     >
@@ -128,16 +143,10 @@ function PhishingForm({ title, fields, button }: { title: string; fields: string
       {fields.map((f) => (
         <label key={f}>
           {f}
-          <input readOnly placeholder={f} tabIndex={-1} />
+          <input name={f} autoComplete="off" spellCheck={false} />
         </label>
       ))}
       <button>{button}</button>
-      {sent && (
-        <p className="site-form-warning">
-          Stop! W prawdziwym internecie właśnie oddałbyś oszustom dane swojej karty. Nigdy nie podawaj numeru karty ani kodu CVV na
-          stronie, której nie sprawdziłeś.
-        </p>
-      )}
     </form>
   )
 }

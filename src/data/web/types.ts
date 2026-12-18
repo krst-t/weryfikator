@@ -31,8 +31,12 @@ export type WebBlock = { anchor?: string } & (
   /** nagłówek wpisu w serwisie społecznościowym: autor (link do profilu) i podpis, np. „9 godz. · Publiczny” */
   | { t: 'author'; name: string; url?: string; text: string }
   | { t: 'links'; title: string; items: { label: string; url: string; date?: string }[] }
-  /** formularz wyłudzający dane: wygląda jak prawdziwy, ale nic nie wysyła */
-  | { t: 'form'; title: string; fields: string[]; button: string }
+  /**
+   * formularz wyłudzający dane: wygląda i działa jak prawdziwy, ale wpisanych danych nigdzie nie wysyła ani nie zapisuje.
+   * Gra zapamiętuje tylko, że gracz go wysłał; mówi o tym szefowa dopiero po werdykcie.
+   * `thanks` = to, co strona pokazuje po wysłaniu (jak prawdziwa strona oszustów, bez ostrzeżeń).
+   */
+  | { t: 'form'; title: string; fields: string[]; button: string; thanks?: string }
 )
 
 export type WebPage = {

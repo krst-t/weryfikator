@@ -285,6 +285,12 @@ function Feedback({ caseId, time }: { caseId: string; time: number }) {
           </tbody>
         </table>
         {r.reputation !== 0 && <p className="msgr-rep">Zaufanie czytelników: {r.reputation} pkt proc.</p>}
+        {game.progress[caseId].formsSent.map((url) => (
+          <p key={url} className="msgr-form-sent">
+            <b>Uwaga:</b> wysłałeś formularz na stronie {url}. Jeśli wpisałeś w nim prawdziwe dane, przesłałeś je oszustom. Na stronie, której nie
+            sprawdziłeś, nie podawaj danych osobowych, numeru karty ani kodu CVV.
+          </p>
+        ))}
       </div>
     </Bubble>
   )

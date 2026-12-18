@@ -88,6 +88,7 @@ export function GameProvider({ paused, chatVisible, children }: Props) {
       submit: (verdict: Verdict) => dispatch({ type: 'submit', verdict, now: Date.now() }),
       read: () => dispatch({ type: 'read' }),
       saveFile: (file: Omit<SavedFile, 'at'>) => dispatch({ type: 'save', file: { ...file, at: Date.now() } }),
+      sendForm: (url: string) => dispatch({ type: 'form', url }),
     }),
     [],
   )

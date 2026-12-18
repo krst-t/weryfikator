@@ -5,7 +5,7 @@ const state = (): GameState => ({
   clock: 10_000,
   shift: ['powodz-kamieniec', 'koty-w-tramwajach'],
   current: 0,
-  progress: { 'powodz-kamieniec': { startedAt: 7000, found: [], clips: [], attached: [] } },
+  progress: { 'powodz-kamieniec': { startedAt: 7000, found: [], clips: [], attached: [], formsSent: [] } },
   messages: [],
   queue: [],
   score: 0,
@@ -36,5 +36,16 @@ describe('samouczek wycinania', () => {
     const s = gameReducer({ ...state(), current: -1 }, clip)
     expect(s.clipHintSent).toBe(false)
     expect(s.queue).toHaveLength(0)
+  })
+})
+
+describe('formularz na stronie', () => {
+  it('zapisuje tylko adres strony, raz, i tylko w sprawie w toku', () => {
+    const form: GameAction = { type: 'form', url: 'kamieniec-info24.pl/bon-energetyczny' }
+    let s = gameReducer(state(), form)
+    s = gameReducer(s, form)
+    expect(s.progress['powodz-kamieniec'].formsSent).toEqual(['kamieniec-info24.pl/bon-energetyczny'])
+    const before = { ...state(), current: -1 }
+    expect(gameReducer(before, form)).toBe(before)
   })
 })

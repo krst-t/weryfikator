@@ -47,6 +47,7 @@ export const bon: WebContent = {
           title: 'Wniosek o bon energetyczny',
           fields: ['Imię i nazwisko', 'PESEL', 'Numer karty płatniczej', 'Data ważności karty', 'Kod CVV'],
           button: 'Wyślij wniosek',
+          thanks: 'Dziękujemy! Wniosek został przyjęty. Przelew 1500 zł otrzymasz w ciągu 3 dni roboczych.',
           anchor: 'strona:kamieniec-info24.pl/bon-energetyczny:formularz',
         },
         { t: 'comment', author: 'Halina', when: '2 dni temu', text: 'dostałam przelew, polecam!', anchor: 'strona:kamieniec-info24.pl/bon-energetyczny:komentarz-halina' },

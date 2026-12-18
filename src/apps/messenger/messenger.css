@@ -407,3 +407,5 @@
   .msgr { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 45%); }
   .case-panel { border-left: 0; border-top: 1px solid var(--m-line); }
 }
+
+.msgr-form-sent { margin: 8px 0 0; padding: 8px 10px; border-radius: 6px; background: #fdecea; color: #8e1f15; font-size: 13px; }
