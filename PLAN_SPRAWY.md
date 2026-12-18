@@ -709,7 +709,7 @@ Czego uczy: zjawisko jest prawdziwe, ale wniosek jeszcze nie. Różnica między 
 
 0. **Zrobione:** Narzędzie Wycinanie, teczka sprawy, niewidoczne kotwice, ocena każdego wycinka w odpowiedzi szefowej.
 1. **Zrobione (gałąź `etap-1-mechanika`): Mechanika:** uzasadnienia, trzy poziomy, punkty z sekcji 1, werdykt „Oszustwo”, teza sprawy, zasady losowania zmiany, trzy warstwy internetu (tło, sprawa w toku z nawiązującymi, wyniki-wypełniacze z 404), kotwice „brak” i „obszar obrazu”, test sprawdzający, czy każdy dowód da się znaleźć. Poprawa 4 obecnych spraw. **Rozpisane krok po kroku w [PLAN_MECHANIKI.md](PLAN_MECHANIKI.md)**, do wykonania przed dodawaniem nowych spraw.
-2. **Sprawy bez nowych narzędzi** (w toku: w grze są sprawy próbne 39, 37, 51, paczka 1: 40, 41, 44, 45, 47 i paczka 2: 36, 42, 48, 49, 50; zostają 16, 17, 20, 26, 27, 34, 38, 52): 16, 17, 20, 26, 27, 34, 36–42, 44, 45, 47–52.
+2. **Zrobione (gałąź `etap-1-mechanika`): Sprawy bez nowych narzędzi** (wszystkie 21 spraw są w grze; razem z 4 obecnymi pula ma 25 spraw): 16, 17, 20, 26, 27, 34, 36–42, 44, 45, 47–52.
 3. **Poczta, telefon, CERT i VirusTotal** oraz sprawy 1, 2, 4–6, 8–10 (z dekoderem QR i bazą wycieków). Tu dochodzi kotwica warunkowa (pasek adresu, nagłówki).
 4. **Sklepy i pieniądze:** Trustpilot, rejestry firm, wykaz VAT, historia cen, biblioteka reklam, sprawy 3, 7, 11–13, 15, 18, 19. Tu dochodzi para wycinków (sprawa 3).
 5. **Zdrowie, liczby i wideo:** pozostałe narzędzia i sprawy 14, 21–25, 28–33, 35, 43, 46.

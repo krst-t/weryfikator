@@ -5,6 +5,14 @@ import { bon } from './bon'
 import { burmistrz } from './burmistrz'
 import { dzik } from './dzik'
 import { bomba } from './bomba'
+import { glosowka } from './glosowka'
+import { kawalerka } from './kawalerka'
+import { koszyk } from './koszyk'
+import { matura } from './matura'
+import { meteoryt } from './meteoryt'
+import { ptaki } from './ptaki'
+import { wybory } from './wybory'
+import { zbiorka } from './zbiorka'
 import { bus } from './bus'
 import { kino } from './kino'
 import { piec } from './piec'
@@ -52,6 +60,14 @@ export const CASE_WEB: Record<string, WebContent> = {
   'kino-wisla': kino,
   'bomba-na-budowie': bomba,
   'doplata-do-pieca': piec,
+  'bony-koszyk': koszyk,
+  'zbiorka-operacja': zbiorka,
+  'kawalerka-1100': kawalerka,
+  'ptaki-5g': ptaki,
+  'glosowka-pielegniarki': glosowka,
+  'wybory-dwa-dni': wybory,
+  'matura-matematyka': matura,
+  meteoryt,
 }
 
 /** Cała treść, także ukryta: do wyglądu serwisów i rozpoznawania znanych adresów. */

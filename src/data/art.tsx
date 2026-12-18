@@ -204,6 +204,188 @@ const SCENES: Record<ArtId, () => ReactElement> = {
       </text>
     </>
   ),
+  // grafika fałszywego konkursu „Koszyk Polska”; niebieski znaczek jest namalowany na obrazku (sprawa 16)
+  'koszyk-konkurs': () => (
+    <>
+      <rect width="400" height="250" fill="#fff3e0" />
+      <circle cx="70" cy="70" r="44" fill="#e65100" />
+      <text x="70" y="78" fill="#fff" fontSize="22" fontWeight="800" textAnchor="middle" fontFamily="Segoe UI, sans-serif">KP</text>
+      <text x="130" y="62" fill="#3e2723" fontSize="20" fontWeight="800" fontFamily="Segoe UI, sans-serif">Koszyk Polska</text>
+      <circle cx="292" cy="55" r="11" fill="#1d9bf0" />
+      <path d="M286 55 l4 4 l8 -8" stroke="#fff" strokeWidth="3" fill="none" />
+      <text x="130" y="86" fill="#6d4c41" fontSize="12" fontFamily="Segoe UI, sans-serif">Oficjalny profil sieci sklepów</text>
+      <rect x="24" y="126" width="352" height="96" rx="10" fill="#e65100" />
+      <text fill="#fff" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        <tspan x="200" y="160" fontSize="22" fontWeight="800">ROZDAJEMY 50 BONÓW</tspan>
+        <tspan x="200" y="188" fontSize="22" fontWeight="800">PO 1000 ZŁ!!</tspan>
+        <tspan x="200" y="210" fontSize="12">Udostępnij i napisz w komentarzu „CHCE”</tspan>
+      </text>
+    </>
+  ),
+  // rysunek do zbiórki (nie przedstawia prawdziwego dziecka) (sprawa 17)
+  zbiorka: () => (
+    <>
+      <rect width="400" height="250" fill="#e3f2fd" />
+      <rect x="40" y="150" width="320" height="60" rx="8" fill="#fff" stroke="#90caf9" strokeWidth="3" />
+      <rect x="40" y="120" width="70" height="40" rx="10" fill="#fff" stroke="#90caf9" strokeWidth="3" />
+      <circle cx="80" cy="128" r="22" fill="#ffccbc" />
+      <path d="M58 120 q22 -24 44 0" fill="#8d6e63" />
+      <rect x="100" y="140" width="220" height="30" rx="10" fill="#bbdefb" />
+      <rect x="320" y="40" width="6" height="120" fill="#b0bec5" />
+      <rect x="300" y="40" width="40" height="54" rx="6" fill="#e1f5fe" stroke="#90a4ae" />
+      <path d="M320 94 q-60 30 -150 50" stroke="#90a4ae" strokeWidth="2" fill="none" />
+      <text x="200" y="236" fill="#0d47a1" fontSize="14" fontWeight="700" textAnchor="middle" fontFamily="Segoe UI, sans-serif">Pomóż Kubusiowi! Zostało 4 dni!</text>
+    </>
+  ),
+  // nieczytelne zdjęcie „dokumentu medycznego” (sprawa 17)
+  'dokument-medyczny': () => (
+    <>
+      <defs>
+        <filter id="art-blur-doc"><feGaussianBlur stdDeviation="2.4" /></filter>
+      </defs>
+      <rect width="400" height="250" fill="#8d8d8d" />
+      <g transform="rotate(-8 200 125)" filter="url(#art-blur-doc)">
+        <rect x="90" y="20" width="220" height="210" fill="#fafafa" />
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+          <rect key={i} x="110" y={48 + i * 17} width={i % 3 ? 170 : 120} height="6" fill="#9e9e9e" />
+        ))}
+        <rect x="110" y="30" width="90" height="10" fill="#616161" />
+      </g>
+    </>
+  ),
+  // „kawalerka” z ogłoszenia: zdjęcie pokoju hotelowego (sprawa 20)
+  kawalerka: () => (
+    <>
+      <rect width="400" height="250" fill="#f5efe6" />
+      <rect x="250" y="30" width="120" height="110" fill="#bde0fe" stroke="#fff" strokeWidth="8" />
+      <path d="M250 85 h120 M310 30 v110" stroke="#fff" strokeWidth="4" />
+      <rect x="20" y="150" width="200" height="60" rx="6" fill="#fff" />
+      <rect x="20" y="130" width="200" height="30" rx="6" fill="#d7ccc8" />
+      <rect x="40" y="138" width="50" height="18" rx="6" fill="#fff" />
+      <rect x="150" y="138" width="50" height="18" rx="6" fill="#fff" />
+      <rect x="0" y="210" width="400" height="40" fill="#c8a97e" />
+      <rect x="250" y="160" width="100" height="50" fill="#8d6e63" />
+      <circle cx="300" cy="150" r="10" fill="#fff59d" />
+      <path d="M300 160 v6" stroke="#5d4037" strokeWidth="3" />
+      <rect x="30" y="40" width="80" height="60" fill="#90a4ae" stroke="#5d4037" strokeWidth="4" />
+    </>
+  ),
+  // Street View: hala magazynowa pod adresem z ogłoszenia (sprawa 20)
+  'hala-magazyn': () => (
+    <>
+      <rect width="400" height="250" fill="#a7c7e7" />
+      <path d="M30 90 l170 -40 l170 40 v110 h-340 z" fill="#b0b7bd" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <path key={i} d={`M${50 + i * 40} 90 v110`} stroke="#9aa1a7" strokeWidth="3" />
+      ))}
+      <rect x="150" y="130" width="100" height="70" fill="#707a82" />
+      <path d="M150 140 h100 M150 152 h100 M150 164 h100 M150 176 h100 M150 188 h100" stroke="#5f686f" strokeWidth="2" />
+      <rect x="60" y="110" width="60" height="18" fill="#fff" />
+      <text x="90" y="123" fill="#444" fontSize="9" textAnchor="middle" fontFamily="Segoe UI, sans-serif">MAGAZYN</text>
+      <rect x="0" y="200" width="400" height="50" fill="#5e5e5e" />
+      <path d="M20 228 h50 M120 228 h50 M220 228 h50 M320 228 h50" stroke="#e8e8e8" strokeWidth="3" />
+    </>
+  ),
+  // skan dowodu osobistego od „właściciela” (sprawa 20); dane nieczytelne
+  'dowod-skan': () => (
+    <>
+      <defs>
+        <filter id="art-blur-id"><feGaussianBlur stdDeviation="1.6" /></filter>
+      </defs>
+      <rect width="400" height="250" fill="#dcdcdc" />
+      <g filter="url(#art-blur-id)">
+        <rect x="60" y="40" width="280" height="170" rx="12" fill="#f3e5f5" stroke="#ce93d8" strokeWidth="2" />
+        <rect x="80" y="70" width="80" height="100" fill="#b0bec5" />
+        <circle cx="120" cy="105" r="22" fill="#78909c" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <rect key={i} x="180" y={78 + i * 20} width={i % 2 ? 110 : 140} height="7" fill="#9e9e9e" />
+        ))}
+      </g>
+      <text x="200" y="30" fill="#555" fontSize="11" textAnchor="middle" fontFamily="Segoe UI, sans-serif">skan_dowodu.jpg</text>
+    </>
+  ),
+  // martwe ptaki na ulicy, maszt w tle (sprawa 26)
+  'ptaki-maszt': () => (
+    <>
+      <rect width="400" height="250" fill="#cfd8dc" />
+      <rect x="290" y="20" width="10" height="150" fill="#78909c" />
+      <path d="M280 40 h30 M282 60 h26" stroke="#78909c" strokeWidth="4" />
+      <rect x="276" y="32" width="8" height="18" fill="#90a4ae" />
+      <rect x="306" y="32" width="8" height="18" fill="#90a4ae" />
+      <rect x="0" y="120" width="140" height="70" fill="#a1887f" />
+      <rect x="0" y="170" width="400" height="80" fill="#9e9e9e" />
+      {[[60, 200], [120, 215], [180, 205], [230, 225], [300, 210], [90, 232], [340, 230], [160, 236]].map(([x, y], i) => (
+        <g key={i} transform={`rotate(${i * 40} ${x} ${y})`}>
+          <ellipse cx={x} cy={y} rx="9" ry="5" fill="#263238" />
+          <circle cx={x + 8} cy={y - 2} r="3" fill="#263238" />
+        </g>
+      ))}
+    </>
+  ),
+  // grafika o „dwudniowych” wyborach z emblematem komisji (sprawa 34); partia zmyślona
+  'grafika-wybory': () => (
+    <>
+      <rect width="400" height="250" fill="#ffffff" />
+      <rect width="400" height="8" fill="#d32f2f" />
+      <circle cx="46" cy="52" r="26" fill="none" stroke="#b71c1c" strokeWidth="3" />
+      <path d="M34 52 l8 8 l16 -18" stroke="#b71c1c" strokeWidth="4" fill="none" />
+      <text x="84" y="46" fill="#b71c1c" fontSize="13" fontWeight="700" fontFamily="Segoe UI, sans-serif">Państwowa Komisja Wyborcza</text>
+      <text x="84" y="64" fill="#777" fontSize="10" fontFamily="Segoe UI, sans-serif">KOMUNIKAT</text>
+      <text fill="#222" fontFamily="Segoe UI, sans-serif">
+        <tspan x="24" y="114" fontSize="16" fontWeight="700">Wybory do Sejmu 2027: zmiana zasad</tspan>
+        <tspan x="24" y="144" fontSize="13">Z powodu wysokiej frekwencji wyborcy</tspan>
+        <tspan x="24" y="162" fontSize="13">Wspólnego Kierunku głosują w poniedziałek,</tspan>
+        <tspan x="24" y="180" fontSize="13">dzień po pozostałych wyborcach.</tspan>
+      </text>
+      <rect y="242" width="400" height="8" fill="#d32f2f" />
+    </>
+  ),
+  // grafika „matura z matematyki znika” (sprawa 38)
+  'grafika-matura': () => (
+    <>
+      <rect width="400" height="250" fill="#1a237e" />
+      <text fill="#fff" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        <tspan x="200" y="62" fontSize="16" fontWeight="700">OFICJALNIE!</tspan>
+        <tspan x="200" y="108" fontSize="26" fontWeight="800">MATEMATYKA</tspan>
+        <tspan x="200" y="142" fontSize="26" fontWeight="800">JUŻ NIEOBOWIĄZKOWA</tspan>
+        <tspan x="200" y="182" fontSize="14">od matury 2027 🎉</tspan>
+      </text>
+      <text x="200" y="230" fill="#9fa8da" fontSize="10" textAnchor="middle" fontFamily="Segoe UI, sans-serif">udostępnij klasie</text>
+    </>
+  ),
+  // klatka z kamery samochodowej: błysk nad lasem, data i godzina w rogu (sprawa 52)
+  bolid: () => (
+    <>
+      <defs>
+        <radialGradient id="art-flash">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.3" stopColor="#e1f5fe" />
+          <stop offset="1" stopColor="#0d1b2a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="400" height="250" fill="#0d1b2a" />
+      <circle cx="250" cy="70" r="90" fill="url(#art-flash)" />
+      <path d="M150 20 L250 70" stroke="#e1f5fe" strokeWidth="3" opacity="0.8" />
+      <path d="M0 170 q30 -40 60 -10 q30 -50 70 -5 q40 -60 80 0 q30 -40 70 -5 q40 -50 120 5 v100 h-400 z" fill="#061016" />
+      <rect y="200" width="400" height="50" fill="#1b1b1b" />
+      <path d="M200 250 L190 200 M210 250 L215 200" stroke="#f5f5f5" strokeWidth="2" />
+      <rect x="8" y="8" width="164" height="18" fill="#000" opacity="0.6" />
+      <text x="14" y="21" fill="#ffeb3b" fontSize="11" fontFamily="Consolas, monospace">17.12.2026 01:42:13</text>
+      <text x="320" y="21" fill="#ffeb3b" fontSize="11" fontFamily="Consolas, monospace">58 km/h</text>
+    </>
+  ),
+  // „meteoryt znaleziony w polu”: zwykły kamień ozdobny (sprawa 52)
+  kamien: () => (
+    <>
+      <rect width="400" height="250" fill="#8d6e63" />
+      <path d="M0 120 q100 -10 200 0 t200 0 v130 h-400 z" fill="#6d4c41" />
+      <path d="M140 170 q10 -60 70 -60 q60 0 60 50 q0 40 -70 40 q-60 0 -60 -30 z" fill="#37474f" />
+      <path d="M170 140 q20 -10 40 0 M200 170 q20 -6 40 4" stroke="#546e7a" strokeWidth="3" fill="none" />
+      <ellipse cx="300" cy="196" rx="30" ry="8" fill="#5d4037" />
+      <rect x="290" y="150" width="20" height="46" fill="#ffcc80" />
+      <text x="300" y="176" fill="#5d4037" fontSize="9" textAnchor="middle" fontFamily="Segoe UI, sans-serif">5 cm</text>
+    </>
+  ),
   // zrzut ekranu z dziennika elektronicznego (sprawa „Jutro nie ma lekcji”)
   'zrzut-dziennik': () => (
     <>

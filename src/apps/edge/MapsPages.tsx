@@ -60,7 +60,7 @@ function MapsSearch({ initial }: { initial: string }) {
 
 function PlaceCard({ place }: { place: Place }) {
   return (
-    <div className="mp-card">
+    <Anchor anchor={place.anchor} className="mp-card">
       {place.street && (
         <Link url={placeUrl(place.id, true)} className="mp-card-photo">
           <Art id={place.street.art} alt={place.name} />
@@ -78,7 +78,7 @@ function PlaceCard({ place }: { place: Place }) {
       ) : (
         <p className="mp-muted">Brak zdjęć Street View w tym miejscu.</p>
       )}
-    </div>
+    </Anchor>
   )
 }
 

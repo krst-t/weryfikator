@@ -6,6 +6,14 @@ import { powodzKamieniec } from './powodz-kamieniec'
 import { burmistrzZrzut } from './burmistrz-zrzut'
 import { dzikWGalerii } from './dzik-w-galerii'
 import { bialyBus } from './bialy-bus'
+import { bonyKoszyk } from './bony-koszyk'
+import { glosowkaPielegniarki } from './glosowka-pielegniarki'
+import { kawalerka1100 } from './kawalerka-1100'
+import { maturaMatematyka } from './matura-matematyka'
+import { meteorytPodKamiencem } from './meteoryt'
+import { ptaki5g } from './ptaki-5g'
+import { wyboryDwaDni } from './wybory-dwa-dni'
+import { zbiorkaOperacja } from './zbiorka-operacja'
 import { bombaNaBudowie } from './bomba-na-budowie'
 import { doplataDoPieca } from './doplata-do-pieca'
 import { kinoWisla } from './kino-wisla'
@@ -42,6 +50,15 @@ export const CASES: Case[] = [
   kinoWisla,
   bombaNaBudowie,
   doplataDoPieca,
+  // etap 2, paczka 3 (PLAN_SPRAWY.md: 16, 17, 20, 26, 27, 34, 38, 52)
+  bonyKoszyk,
+  zbiorkaOperacja,
+  kawalerka1100,
+  ptaki5g,
+  glosowkaPielegniarki,
+  wyboryDwaDni,
+  maturaMatematyka,
+  meteorytPodKamiencem,
 ]
 
 export const CASE_BY_ID: Record<string, Case> = Object.fromEntries(CASES.map((c) => [c.id, c]))

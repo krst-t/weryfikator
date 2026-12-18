@@ -69,6 +69,17 @@ export type ArtId = 'flood' | 'cat-tram' | 'rynkowa' | 'rynek' | 'zrzut-dziennik
   | 'ewakuacja'
   | 'torowa'
   | 'ulotka-piec'
+  | 'koszyk-konkurs'
+  | 'zbiorka'
+  | 'dokument-medyczny'
+  | 'kawalerka'
+  | 'hala-magazyn'
+  | 'dowod-skan'
+  | 'ptaki-maszt'
+  | 'grafika-wybory'
+  | 'grafika-matura'
+  | 'bolid'
+  | 'kamien'
 
 /** Metadane zdjęcia (EXIF), widoczne we Właściwościach pliku na karcie Szczegóły. */
 export type ImageMeta = {

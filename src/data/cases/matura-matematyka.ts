@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const maturaMatematyka: Case = {
+  id: 'matura-matematyka',
+  title: 'Matura z matematyki znika od 2027 roku',
+  brief:
+    'Uczniowie przesyłają sobie grafikę, że matura z matematyki nie będzie już obowiązkowa. Nauczyciele dostają pytania od rodziców. Sprawdź, czy to oficjalne.',
+  claim: 'Sprawdź, czy od 2027 roku matura z matematyki przestaje być obowiązkowa.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Kacper Wróbel',
+    posted: '3 godz.',
+    url: 'www.facebook.com/groups/zst-3ti/posts/512',
+    text: 'OFICJALNIE!!! Nie ma już matmy na maturze od 2027, ktoś to potwierdzi?? 🎉🎉',
+    image: {
+      file: 'matura_grafika.jpg',
+      art: 'grafika-matura',
+      alt: 'Grafika: Oficjalnie! Matematyka już nieobowiązkowa',
+      meta: { width: 960, height: 600, bytes: 64_220 },
+    },
+    reactions: 410,
+    comments: 156,
+  },
+  difficulty: 1,
+  tags: ['mem-jako-fakt', 'szkola'],
+  correctVerdict: 'falsz',
+  evidence: [
+    {
+      id: 'matura-cke',
+      tool: 'google-search',
+      label: 'Informator CKE od 2027 roku: matematyka jest przedmiotem obowiązkowym',
+      grade: 'trafny',
+      reason: 'Oficjalne zasady egzaminu mówią wprost co innego niż grafika.',
+      anchors: ['strona:cke.gov.pl/egzamin-maturalny/informator-2027:obowiazkowe', 'google:cke.gov.pl/egzamin-maturalny/informator-2027'],
+    },
+    {
+      id: 'matura-ministerstwo',
+      tool: 'google-search',
+      label: 'Ministerstwo: nie ma takiego projektu',
+      grade: 'trafny',
+      reason: 'Instytucja, która mogłaby zmienić przepisy, zaprzecza i odnosi się do grafiki.',
+      anchors: ['strona:gov.pl/web/edukacja/matura-z-matematyki-pozostaje-obowiazkowa:tresc', 'google:gov.pl/web/edukacja/matura-z-matematyki-pozostaje-obowiazkowa'],
+    },
+    {
+      id: 'matura-mem',
+      tool: 'tineye',
+      label: 'Grafikę pierwszy opublikował profil z memami, z dopiskiem „marzenia”',
+      grade: 'trafny',
+      reason: 'Autor sam podpisał ją jako żart, a ktoś dalej usunął ten podpis.',
+      anchors: ['strona:x.com/memy_licealne/status/1866110204561022:marzenia', 'tineye:x.com/memy_licealne/status/1866110204561022'],
+    },
+    {
+      id: 'matura-bez-numeru',
+      tool: 'google-lens',
+      label: 'Grafika nie podaje numeru ani daty żadnego przepisu',
+      grade: 'slaby',
+      reason: 'Brak źródła budzi wątpliwości, ale sam nie dowodzi, że to nieprawda.',
+      anchors: ['obraz:grafika-matura:calosc'],
+    },
+    {
+      id: 'matura-petycja',
+      tool: 'google-search',
+      label: 'Petycję o zniesienie obowiązkowej matematyki podpisało 40 tys. osób',
+      grade: 'bledny',
+      reason: 'Petycja to prośba, a nie decyzja.',
+      anchors: ['strona:naszepetycje.pl/znies-obowiazkowa-matematyke:podpisy'],
+    },
+    {
+      id: 'matura-ekspert',
+      tool: 'google-search',
+      label: 'Ekspert w wywiadzie popiera zmianę',
+      grade: 'bledny',
+      reason: 'To opinia jednej osoby, a nie zmiana przepisów.',
+      anchors: ['strona:edukacja-dzis.pl/2026/11/wywiad-matematyka-na-maturze:opinia'],
+    },
+  ],
+  explanation:
+    'To fałsz: według informatora CKE matematyka od 2027 roku nadal jest obowiązkowa, a ministerstwo zaprzecza. Grafika to mem z profilu, który podpisał ją „marzenia”; ktoś udostępnił ją dalej bez tego dopisku.',
+  tip: 'Napis „OFICJALNIE” na grafice to nie dowód. Zasady egzaminów sprawdzaj w informatorze CKE, a obrazek w TinEye: zobaczysz, kto opublikował go pierwszy.',
+  timeLimitSec: 300,
+  virality: { shares: 2200, perMinute: 150 },
+}

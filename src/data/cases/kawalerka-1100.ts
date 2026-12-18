@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const kawalerka1100: Case = {
+  id: 'kawalerka-1100',
+  title: 'Kawalerka za 1100 zł',
+  brief:
+    'Czytelniczka pyta w grupie, czy wpłacić 1500 zł zaliczki za kawalerkę, której nie widziała. Cena wygląda zbyt dobrze. Sprawdź to ogłoszenie, zanim ktoś straci pieniądze.',
+  claim: 'Sprawdź, czy kawalerkę przy ul. Fabrycznej 18 naprawdę można wynająć za 1100 zł.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Ola Szymańska',
+    posted: '5 godz.',
+    url: 'www.facebook.com/groups/mieszkania-kamieniec/posts/7731',
+    text: 'Znalazłam kawalerkę na Fabrycznej za 1100 zł! Właściciel jest w Norwegii i prosi o 1500 zł zaliczki, zanim przyśle klucze. Warto?',
+    image: {
+      file: 'kawalerka_1.jpg',
+      art: 'kawalerka',
+      alt: 'Jasny pokój z łóżkiem i oknem',
+      meta: { width: 1200, height: 750, bytes: 188_400 },
+    },
+    reactions: 64,
+    comments: 38,
+  },
+  difficulty: 2,
+  tags: ['najem', 'zdjecie'],
+  correctVerdict: 'oszustwo',
+  evidence: [
+    {
+      id: 'kawalerka-hotel',
+      tool: 'tineye',
+      label: 'TinEye: zdjęcia „kawalerki” pochodzą z oferty hotelu w Porto',
+      grade: 'trafny',
+      reason: 'Ogłoszenie ilustrują cudze zdjęcia, więc tego mieszkania nikt nie widział.',
+      anchors: ['tineye:casa-ribeira-porto.pt/pt/quartos', 'lens:casa-ribeira-porto.pt/pt/quartos'],
+    },
+    {
+      id: 'kawalerka-streetview',
+      tool: 'google-maps',
+      label: 'Street View: pod numerem 18 stoi hala magazynowa, a nie kamienica z 1930 roku',
+      grade: 'trafny',
+      reason: 'Zdjęcie ma rok, a w tym czasie nie powstaje stara kamienica: mieszkania pod tym adresem nie ma.',
+      anchors: ['streetview:fabryczna-18:zdjecie'],
+    },
+    {
+      id: 'kawalerka-ceny',
+      tool: 'google-search',
+      label: 'Podobne kawalerki w tej okolicy kosztują 2000–2300 zł',
+      grade: 'trafny',
+      reason: 'Cena o połowę niższa od rynkowej to przynęta.',
+      anchors: ['strona:ogloszenia-kamieniec.pl/mieszkania/wynajem:ceny'],
+    },
+    {
+      id: 'kawalerka-wideo',
+      tool: 'google-search',
+      label: '„Właściciel” nie chce rozmowy wideo',
+      grade: 'slaby',
+      reason: 'To podejrzane, ale ktoś naprawdę może mieć słabe łącze.',
+      anchors: ['strona:facebook.com/groups/mieszkania-kamieniec/posts/7731:wideo'],
+    },
+    {
+      id: 'kawalerka-dowod',
+      tool: 'google-search',
+      label: 'Przysłał skan dowodu osobistego',
+      grade: 'bledny',
+      reason: 'Oszuści często wysyłają dowód skradziony innej ofierze, więc skan niczego nie potwierdza.',
+      anchors: ['strona:facebook.com/groups/mieszkania-kamieniec/posts/7731:skan-dowodu'],
+    },
+    {
+      id: 'kawalerka-ulica',
+      tool: 'google-maps',
+      label: 'Ulica Fabryczna istnieje na mapie',
+      grade: 'bledny',
+      reason: 'Ulica tak, mieszkanie nie: istniejący adres nie dowodzi, że jest tam lokal na wynajem.',
+      anchors: ['mapy:fabryczna-18:karta'],
+    },
+  ],
+  explanation:
+    'To oszustwo: zdjęcia pochodzą z hotelu w Porto, a pod podanym adresem stoi hala magazynowa. Cena jest o połowę niższa od rynkowej, a „właściciel” chce zaliczki, zanim ktokolwiek zobaczy mieszkanie.',
+  tip: 'Nie płać zaliczki za mieszkanie, którego nie widziałeś. Sprawdź zdjęcia w TinEye, adres w Street View i porównaj cenę z innymi ogłoszeniami.',
+  timeLimitSec: 360,
+  virality: { shares: 120, perMinute: 15 },
+}

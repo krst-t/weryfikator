@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const ptaki5g: Case = {
+  id: 'ptaki-5g',
+  title: 'Ptaki spadły po włączeniu masztu 5G',
+  brief:
+    'Strona „Stop 5G Kamieniec” pokazuje martwe ptaki pod masztem i ludzie zaczynają się bać. Sprawdź, skąd jest zdjęcie i co naprawdę działa na tym maszcie.',
+  claim: 'Sprawdź, czy w Kamieńcu ptaki padły po włączeniu masztu 5G.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Stop 5G Kamieniec',
+    posted: '8 godz.',
+    url: 'www.facebook.com/stop5gkamieniec/posts/880',
+    text: 'Po włączeniu masztu 5G ptaki spadają z nieba!!! Tego nie pokażą w telewizji. Udostępnij, zanim nas zablokują!',
+    image: {
+      file: 'ptaki_maszt.jpg',
+      art: 'ptaki-maszt',
+      alt: 'Martwe ptaki na ulicy, w tle maszt telefonii komórkowej',
+      meta: { width: 960, height: 600, bytes: 97_330 },
+    },
+    reactions: 1900,
+    comments: 540,
+  },
+  difficulty: 1,
+  tags: ['zdjecie-z-zagranicy', 'technologia'],
+  correctVerdict: 'falsz',
+  evidence: [
+    {
+      id: 'ptaki-tineye',
+      tool: 'tineye',
+      label: 'TinEye: zdjęcie zrobiono za granicą w Nowy Rok 2021, po pokazie fajerwerków',
+      grade: 'trafny',
+      reason: 'Zdjęcie jest sprzed lat i z innego kraju, a ptaki spłoszyły fajerwerki.',
+      anchors: ['tineye:dagblad-zuid.nl/2021/01/01/dode-vogels-na-vuurwerk', 'lens:dagblad-zuid.nl/2021/01/01/dode-vogels-na-vuurwerk'],
+    },
+    {
+      id: 'ptaki-uke',
+      tool: 'google-search',
+      label: 'Mapa nadajników UKE: maszt ma tylko nadajniki LTE, 5G tam nie działa',
+      grade: 'trafny',
+      reason: 'Na tym maszcie nie ma 5G, więc teza nie ma nawet punktu wyjścia.',
+      anchors: ['strona:mapanadajnikow.uke.gov.pl/stacja/kamieniec-sloneczna-40:technologie'],
+    },
+    {
+      id: 'ptaki-weterynarz',
+      tool: 'google-search',
+      label: 'Powiatowy weterynarz nie miał zgłoszeń o martwych ptakach',
+      grade: 'trafny',
+      reason: 'Gdyby ptaki padały masowo, inspektorat dostałby zgłoszenia.',
+      anchors: ['strona:piw.kamieniec.pl/komunikaty/ptaki:tresc', 'google:piw.kamieniec.pl/komunikaty/ptaki'],
+    },
+    {
+      id: 'ptaki-jedno-zdjecie',
+      tool: 'google-search',
+      label: 'Post ma jedno zdjęcie i nie podaje ulicy ani daty',
+      grade: 'slaby',
+      reason: 'Brak szczegółów budzi wątpliwości, ale sam niczego nie dowodzi.',
+      anchors: ['strona:facebook.com/stop5gkamieniec/posts/880:tresc'],
+    },
+    {
+      id: 'ptaki-maszt',
+      tool: 'google-search',
+      label: 'Przy ul. Słonecznej naprawdę stoi maszt',
+      grade: 'bledny',
+      reason: 'Istnienie masztu nie dowodzi, że ma on wpływ na ptaki.',
+      anchors: ['strona:mapanadajnikow.uke.gov.pl/stacja/kamieniec-sloneczna-40:maszt'],
+    },
+    {
+      id: 'ptaki-petycja',
+      tool: 'google-search',
+      label: 'Petycję przeciw masztowi podpisało 900 osób',
+      grade: 'bledny',
+      reason: 'To opinia mieszkańców, a nie dowód na szkodliwość masztu.',
+      anchors: ['strona:naszepetycje.pl/stop-maszt-sloneczna:podpisy'],
+    },
+  ],
+  explanation:
+    'To fałsz: zdjęcie zrobiono za granicą w Nowy Rok 2021, gdy ptaki spłoszyły fajerwerki. Na maszcie przy Słonecznej nie ma nadajników 5G, a weterynarz nie dostał żadnego zgłoszenia.',
+  tip: 'Gdy post łączy dwa zdarzenia („włączyli maszt, padły ptaki”), sprawdź każde osobno: skąd jest zdjęcie i czy to pierwsze w ogóle się wydarzyło.',
+  timeLimitSec: 300,
+  virality: { shares: 2600, perMinute: 160 },
+}

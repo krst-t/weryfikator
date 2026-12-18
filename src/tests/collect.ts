@@ -38,7 +38,10 @@ export function anchorsIn(content: WebContent[]): Set<string> {
     Object.values(c.tineye ?? {}).forEach((list) => list?.forEach((m) => add(m.anchor)))
     c.datasets?.forEach((d) => Object.values(d.anchors ?? {}).forEach(add))
     c.absences?.forEach((a) => add(a.anchor))
-    c.places?.forEach((p) => add(p.street?.anchor))
+    c.places?.forEach((p) => {
+      add(p.anchor)
+      add(p.street?.anchor)
+    })
     c.images?.forEach((i) => Object.values(i.anchors ?? {}).forEach(add))
   }
   for (const art of artsIn(content)) ART_ANCHORS[art]?.forEach((a) => add(a.anchor))

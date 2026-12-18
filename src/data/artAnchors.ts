@@ -14,6 +14,10 @@ export const ART_ANCHORS: Partial<Record<ArtId, { anchor: string; box: ArtBox }[
   puma: [{ anchor: 'obraz:puma:zdjecie', box: [0, 0, 400, 250] }],
   'bus-szkola': [{ anchor: 'obraz:bus-szkola:bus', box: [66, 146, 228, 92] }],
   'ulotka-piec': [{ anchor: 'obraz:ulotka-piec:adres', box: [20, 186, 360, 44] }],
+  'koszyk-konkurs': [{ anchor: 'obraz:koszyk-konkurs:znaczek', box: [276, 40, 32, 30] }],
+  // cała grafika: nie ma na niej numeru przepisu
+  'grafika-matura': [{ anchor: 'obraz:grafika-matura:calosc', box: [0, 0, 400, 250] }],
+  bolid: [{ anchor: 'obraz:bolid:godzina', box: [8, 8, 164, 18] }],
   'zrzut-dziennik': [{ anchor: 'obraz:zrzut-dziennik:komunikat', box: [14, 48, 372, 186] }],
   'zrzut-artykul': [{ anchor: 'obraz:zrzut-artykul:podpis', box: [150, 200, 130, 20] }],
   'zrzut-wpis': [{ anchor: 'obraz:zrzut-wpis:herb', box: [12, 12, 52, 64] }],

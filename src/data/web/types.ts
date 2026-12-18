@@ -132,6 +132,8 @@ export type Place = {
   y: number
   keywords: string[]
   description?: string
+  /** kotwica na karcie miejsca (nazwa, adres, opis) */
+  anchor?: string
   /** Street View: ilustracja i data zdjęcia; `anchor` = kotwica na całym widoku ulicy */
   street?: { art: ArtId; date: string; anchor?: string }
 }
