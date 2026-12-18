@@ -61,12 +61,12 @@ const ALL_PAGES = new Set(ALL.flatMap((c) => [...(c.pages ?? []), ...(c.profiles
 /** Strona istnieje w którejś warstwie, ale nie w widocznym internecie (link do niej znika z list linków). */
 export const isHiddenPage = (url: string, web: Web) => ALL_PAGES.has(url) && !web.pageAt(url) && !web.profileAt(url)
 
-/** Zdjęcia ze zgłoszeń (z metadanymi EXIF). */
-const CASE_IMAGES: Attachment[] = CASES.flatMap((c) => c.material.image ?? [])
+/** Zdjęcia ze zgłoszeń i pliki ze stron, które mają własne metadane (EXIF). */
+const CASE_IMAGES: Attachment[] = [...CASES.flatMap((c) => c.material.image ?? []), ...ALL.flatMap((c) => c.images ?? [])]
 
 /**
- * Obraz ze strony w formie pliku do zapisania: jeśli to zdjęcie ze zgłoszenia, ma jego metadane (EXIF),
- * a zwykłe zdjęcie z sieci jest bez nich.
+ * Obraz ze strony w formie pliku do zapisania: zdjęcie ze zgłoszenia albo plik opisany w `images` ma swoje
+ * metadane (EXIF), a zwykłe zdjęcie z sieci jest bez nich.
  */
 export function webImage(file: string, art: ArtId, alt: string): Attachment {
   const fromCase = CASE_IMAGES.find((a) => a.file === file)

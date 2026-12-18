@@ -29,7 +29,7 @@ export const koty: WebContent = {
       title: 'O nas – Głos Absurdu',
       snippet: 'Głos Absurdu to serwis satyryczny. Wszystkie publikowane tu teksty są fikcyjne i powstają dla rozrywki.',
       keywords: ['glos', 'absurd', 'satyr', 'nas', 'redakc'],
-      anchor: 'koty-onas',
+      anchor: 'google:glosabsurdu.pl/o-nas',
     },
     {
       url: 'naszepetycje.pl/nie-dla-zakazu-kotow',
@@ -37,10 +37,33 @@ export const koty: WebContent = {
       date: '20 godz. temu',
       snippet: '2 tys. osób podpisało. Domagamy się natychmiastowego wycofania skandalicznego zakazu…',
       keywords: ['kot', 'tramwaj', 'zakaz', 'petyc', 'podpis', 'kamien'],
-      anchor: 'koty-petycja',
+      anchor: 'google:naszepetycje.pl/nie-dla-zakazu-kotow',
+    },
+    {
+      url: 'www.mpk-kamieniec.pl/regulamin-zwierzeta',
+      title: 'Przewóz zwierząt – regulamin przewozu MPK Kamieniec Nadrzeczny',
+      date: '3 sty 2025',
+      snippet: 'Małe zwierzęta domowe, w tym koty, przewozimy bezpłatnie w transporterach. Psy na smyczy i w kagańcu, z biletem ulgowym.',
+      keywords: ['kot', 'tramwaj', 'zwierz', 'pies', 'psy', 'regulamin', 'przewoz', 'mpk', 'autobus', 'komunikac', 'zakaz'],
+      anchor: 'google:mpk-kamieniec.pl/regulamin-zwierzeta',
     },
   ],
   pages: [
+    {
+      url: 'www.mpk-kamieniec.pl/regulamin-zwierzeta',
+      title: 'Przewóz zwierząt – MPK Kamieniec Nadrzeczny',
+      blocks: [
+        { t: 'meta', text: 'Regulamin przewozu · obowiązuje od 3 stycznia 2025' },
+        { t: 'h1', text: 'Przewóz zwierząt w tramwajach i autobusach' },
+        {
+          t: 'p',
+          text: '§ 12. Małe zwierzęta domowe, w tym koty, pasażer może przewozić bezpłatnie w transporterze, który trzyma na kolanach albo przy sobie.',
+          anchor: 'strona:mpk-kamieniec.pl/regulamin-zwierzeta:koty',
+        },
+        { t: 'p', text: '§ 13. Psa można przewozić na smyczy i w kagańcu. Za psa płaci się jak za bilet ulgowy.' },
+        { t: 'note', text: 'Pytania o regulamin: biuro obsługi klienta MPK, ul. Torowa 12.' },
+      ],
+    },
     {
       url: 'glosabsurdu.pl/2021/06/kot-kontroler-biletow',
       title: 'Kot zatrudniony jako kontroler biletów – Głos Absurdu',
@@ -84,7 +107,7 @@ export const koty: WebContent = {
       title: 'O nas – Głos Absurdu',
       blocks: [
         { t: 'h1', text: 'O nas' },
-        { t: 'p', text: 'Głos Absurdu to serwis satyryczny. Wszystkie publikowane tu teksty są fikcyjne i powstają dla rozrywki.', anchor: 'koty-onas' },
+        { t: 'p', text: 'Głos Absurdu to serwis satyryczny. Wszystkie publikowane tu teksty są fikcyjne i powstają dla rozrywki.', anchor: 'strona:glosabsurdu.pl/o-nas:satyra' },
         { t: 'p', text: 'Podobieństwo do prawdziwych osób i wydarzeń jest zamierzone, ale nie należy go brać dosłownie.' },
       ],
     },
@@ -93,7 +116,7 @@ export const koty: WebContent = {
       title: 'Petycja: Nie dla zakazu kotów w tramwajach!',
       blocks: [
         { t: 'h1', text: 'Nie dla zakazu kotów w tramwajach!' },
-        { t: 'meta', text: '2 tys. podpisów · cel: 5 tys.', anchor: 'koty-petycja' },
+        { t: 'meta', text: '2 tys. podpisów · cel: 5 tys.', anchor: 'strona:naszepetycje.pl/nie-dla-zakazu-kotow:podpisy' },
         { t: 'p', text: 'Domagamy się natychmiastowego wycofania skandalicznego zakazu wprowadzania kotów do tramwajów w Kamieńcu Nadrzecznym!' },
         { t: 'note', text: 'Autorka petycji podaje jako źródło artykuł z serwisu glosabsurdu.pl.' },
       ],
@@ -119,6 +142,7 @@ export const koty: WebContent = {
         title: 'Kot zatrudniony jako kontroler biletów – Głos Absurdu',
         firstSeen: '04.06.2021',
         size: '1920 × 1280',
+        anchor: 'tineye:glosabsurdu.pl/2021/06/kot-kontroler-biletow',
       },
       { url: 'glosabsurdu.pl/kamieniec-zakaz-kotow', site: 'glosabsurdu.pl', title: 'Kamieniec zakazuje kotów w tramwajach – Głos Absurdu', firstSeen: '16.12.2026', size: '1920 × 1280' },
       { url: 'naszepetycje.pl/nie-dla-zakazu-kotow', site: 'naszepetycje.pl', title: 'Petycja: Nie dla zakazu kotów w tramwajach!', firstSeen: '16.12.2026', size: '800 × 533' },
@@ -133,7 +157,7 @@ export const koty: WebContent = {
       expires: '04.03.2027',
       registrant: 'Wydawnictwo Głos Absurdu sp. z o.o. (wydawca serwisu satyrycznego)',
       nameservers: ['ns1.regionhost.pl', 'ns2.regionhost.pl'],
-      anchors: { created: 'koty-whois', registrant: 'koty-whois' },
+      anchors: { created: 'whois:glosabsurdu.pl:created', registrant: 'whois:glosabsurdu.pl:registrant' },
     },
     {
       domain: 'naszepetycje.pl',

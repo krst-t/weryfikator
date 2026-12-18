@@ -21,7 +21,7 @@ describe('sprawy', () => {
   })
 
   // zasada 4 z PLAN_SPRAWY.md: 3–4 trafne, 1–2 słabe, co najmniej 2 błędne dowody
-  it.skip('każda sprawa ma 3–4 trafne, 1–2 słabe i co najmniej 2 błędne dowody', () => {
+  it('każda sprawa ma 3–4 trafne, 1–2 słabe i co najmniej 2 błędne dowody', () => {
     for (const c of CASES) {
       const n = (g: string) => c.evidence.filter((e) => e.grade === g).length
       expect(n('trafny'), `${c.id}: trafne`).toBeGreaterThanOrEqual(3)

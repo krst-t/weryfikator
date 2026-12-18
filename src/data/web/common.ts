@@ -83,7 +83,7 @@ export const common: WebContent = {
         { t: 'h1', text: 'Kamieniec Nadrzeczny' },
         { t: 'p', text: 'Kamieniec Nadrzeczny – miasto nad rzeką Wierną, siedziba powiatu kamienieckiego. Liczy ok. 48 tys. mieszkańców.' },
         { t: 'h2', text: 'Historia' },
-        { t: 'p', text: 'Prawa miejskie miasto otrzymało w 1342 roku. Stare Miasto z rynkiem i kamienicami leży w dolinie rzeki, dlatego bywało zalewane podczas wiosennych roztopów, ostatnio w kwietniu 2019 roku.' },
+        { t: 'p', text: 'Prawa miejskie miasto otrzymało w 1342 roku. Stare Miasto z rynkiem i kamienicami leży w dolinie rzeki, dlatego w przeszłości bywało zalewane podczas wiosennych roztopów.' },
         { t: 'h2', text: 'Transport' },
         { t: 'p', text: 'Komunikację miejską obsługują dwie linie tramwajowe i czternaście linii autobusowych.' },
       ],
@@ -91,15 +91,18 @@ export const common: WebContent = {
     {
       url: 'www.kamieniec.gov.pl',
       title: 'Urząd Miasta Kamieniec Nadrzeczny',
+      // strona główna nie może podpowiadać rozwiązań spraw: tylko zwykłe sprawy urzędowe
       blocks: [
         { t: 'h1', text: 'Witamy w serwisie Urzędu Miasta' },
+        { t: 'p', text: 'Urząd czynny od poniedziałku do piątku w godzinach 7:30–15:30. Kasa urzędu do 15:00.' },
         {
           t: 'links',
-          title: 'Najnowsze komunikaty',
+          title: 'Sprawy urzędowe',
           items: [
-            { label: 'Uwaga na fałszywe strony o „bonie energetycznym”', url: 'www.kamieniec.gov.pl/komunikaty/falszywy-bon', date: '3 dni temu' },
-            { label: 'Uchwała w sprawie cen biletów komunikacji miejskiej od 1 stycznia', url: 'www.kamieniec.gov.pl/uchwaly/bilety-2027', date: '28.11.2026' },
-            { label: 'Sytuacja hydrologiczna: stan rzeki Wierna w normie', url: 'www.kamieniec.gov.pl/komunikaty/sytuacja-hydrologiczna', date: 'wczoraj' },
+            { label: 'Dowód osobisty – jak złożyć wniosek', url: 'www.kamieniec.gov.pl/sprawy/dowod-osobisty' },
+            { label: 'Urząd Stanu Cywilnego', url: 'www.kamieniec.gov.pl/sprawy/usc-godziny' },
+            { label: 'Odbiór odpadów wielkogabarytowych', url: 'www.kamieniec.gov.pl/sprawy/odpady-harmonogram' },
+            { label: 'Wszystkie komunikaty urzędu', url: 'www.kamieniec.gov.pl/komunikaty' },
           ],
         },
       ],
@@ -107,15 +110,24 @@ export const common: WebContent = {
     {
       url: 'www.kamieniec.gov.pl/komunikaty',
       title: 'Komunikaty – Urząd Miasta Kamieniec Nadrzeczny',
+      // linki do komunikatów spraw, których treść jest ukryta, same znikają z listy (SitePage)
       blocks: [
         { t: 'h1', text: 'Komunikaty' },
         {
           t: 'links',
           title: 'Grudzień 2026',
           items: [
-            { label: 'Uwaga na fałszywe strony o „bonie energetycznym”', url: 'www.kamieniec.gov.pl/komunikaty/falszywy-bon', date: '14.12.2026' },
             { label: 'Sytuacja hydrologiczna: stan rzeki Wierna w normie', url: 'www.kamieniec.gov.pl/komunikaty/sytuacja-hydrologiczna', date: '16.12.2026' },
-            { label: 'Uchwała w sprawie cen biletów komunikacji miejskiej od 1 stycznia', url: 'www.kamieniec.gov.pl/uchwaly/bilety-2027', date: '28.11.2026' },
+            { label: 'Uwaga na fałszywe strony o „bonie energetycznym”', url: 'www.kamieniec.gov.pl/komunikaty/falszywy-bon', date: '14.12.2026' },
+            { label: 'Godziny pracy urzędu w okresie świątecznym', url: 'www.kamieniec.gov.pl/komunikaty/godziny-swieta', date: '10.12.2026' },
+          ],
+        },
+        {
+          t: 'links',
+          title: 'Listopad 2026',
+          items: [
+            { label: 'Uchwała w sprawie cen biletów komunikacji miejskiej od 1 stycznia', url: 'www.kamieniec.gov.pl/uchwaly/bilety-2027', date: '26.11.2026' },
+            { label: 'Zmiana organizacji ruchu na ul. Ogrodowej', url: 'www.kamieniec.gov.pl/komunikaty/ogrodowa-ruch', date: '18.11.2026' },
           ],
         },
       ],
@@ -123,20 +135,17 @@ export const common: WebContent = {
     {
       url: 'kamieniec24.pl',
       title: 'Kamieniec24 – wiadomości z regionu',
+      // strona główna portalu: zwykłe wiadomości, bez tematów spraw
       blocks: [
         { t: 'h1', text: 'Najnowsze' },
         {
           t: 'links',
           title: 'Dziś i wczoraj',
           items: [
-            { label: 'Bilety drożeją od stycznia. Jednorazowy za 5,20 zł', url: 'kamieniec24.pl/2026/11/29/bilety-drozeja', date: '29.11.2026' },
-            { label: 'Pogoda: sucho i słonecznie, Wierna płynie spokojnie', url: 'kamieniec24.pl/2026/12/16/pogoda', date: 'wczoraj' },
+            { label: 'Jarmark świąteczny na rynku potrwa do 23 grudnia', url: 'kamieniec24.pl/2026/12/16/jarmark-swiateczny', date: 'wczoraj' },
+            { label: 'Koszykarki KS Kamieniec wygrały szósty mecz z rzędu', url: 'kamieniec24.pl/2026/12/15/koszykowka', date: '15.12.2026' },
+            { label: 'Biblioteka zaprasza na ferie zimowe z książką', url: 'kamieniec24.pl/2026/12/14/ferie-biblioteka', date: '14.12.2026' },
           ],
-        },
-        {
-          t: 'links',
-          title: 'Z archiwum',
-          items: [{ label: 'Woda zalała centrum Kamieńca. Wierna przekroczyła stan alarmowy', url: 'kamieniec24.pl/2019/04/15/powodz-zalala-centrum', date: '15.04.2019' }],
         },
       ],
     },

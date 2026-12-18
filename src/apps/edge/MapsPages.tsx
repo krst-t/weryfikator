@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
 import { useWeb } from '../../game/web'
+import { Anchor } from '../../game/Anchor'
 import type { Place } from '../../data/web/types'
 import { SearchGlyph } from '../../os/icons'
 import { Link } from './Link'
@@ -143,7 +144,7 @@ function CityMap({ pins, selected }: { pins: Place[]; selected?: string }) {
 /** Street View: zdjęcie ulicy z datą wykonania. Porównaj je ze zgłoszonym zdjęciem. */
 function StreetView({ place }: { place: Place }) {
   return (
-    <div className="svc mp-street">
+    <Anchor anchor={place.street!.anchor} className="svc mp-street">
       <Art id={place.street!.art} alt={`Street View: ${place.name}`} />
       <div className="mp-street-box">
         <Link url={placeUrl(place.id)} className="mp-street-back">
@@ -156,6 +157,6 @@ function StreetView({ place }: { place: Place }) {
         </div>
       </div>
       <span className="mp-attrib">Google Street View</span>
-    </div>
+    </Anchor>
   )
 }

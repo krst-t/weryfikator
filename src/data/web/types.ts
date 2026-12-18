@@ -1,4 +1,4 @@
-import type { ArtId } from '../../game/types'
+import type { ArtId, Attachment } from '../../game/types'
 
 /**
  * Symulowany internet: wyniki wyszukiwania Google, strony serwisów i wyniki Google Lens.
@@ -124,8 +124,8 @@ export type Place = {
   y: number
   keywords: string[]
   description?: string
-  /** Street View: ilustracja i data zdjęcia */
-  street?: { art: ArtId; date: string }
+  /** Street View: ilustracja i data zdjęcia; `anchor` = kotwica na całym widoku ulicy */
+  street?: { art: ArtId; date: string; anchor?: string }
 }
 
 /** Zbiór danych w portalu dane.gov.pl. */
@@ -169,4 +169,6 @@ export type WebContent = {
   datasets?: Dataset[]
   /** kotwice „brak” przy komunikatach o braku wyników */
   absences?: Absence[]
+  /** pliki obrazów ze stron z metadanymi (EXIF), np. oryginał zdjęcia w artykule; reszta obrazów z sieci jest bez metadanych */
+  images?: Attachment[]
 }

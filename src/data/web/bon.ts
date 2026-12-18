@@ -17,7 +17,7 @@ export const bon: WebContent = {
       date: '3 dni temu',
       snippet: 'Miasto nie prowadzi programu bonów energetycznych. Strony zbierające dane kart płatniczych to oszustwo.',
       keywords: ['bon', 'energet', 'falsz', 'oszust', 'urzad', 'kamien', 'komunikat', '1500', 'wyplat'],
-      anchor: 'bon-urzad',
+      anchor: 'google:kamieniec.gov.pl/komunikaty/falszywy-bon',
     },
   ],
   pages: [
@@ -31,7 +31,7 @@ export const bon: WebContent = {
           title: 'Najnowsze',
           items: [{ label: 'Miasto wypłaci każdemu mieszkańcowi 1500 zł bonu energetycznego', url: 'kamieniec-info24.pl/bon-energetyczny', date: '4 dni temu' }],
         },
-        { t: 'note', text: 'Kontakt: redakcja.info24@poczta-szybka.net' },
+        { t: 'note', text: 'Kontakt: redakcja.info24@poczta-szybka.net', anchor: 'strona:kamieniec-info24.pl:kontakt' },
       ],
     },
     {
@@ -41,8 +41,15 @@ export const bon: WebContent = {
         { t: 'meta', text: 'PILNE · dodano 4 dni temu' },
         { t: 'h1', text: 'Miasto wypłaci każdemu mieszkańcowi 1500 zł bonu energetycznego. Wnioski tylko do piątku!' },
         { t: 'lead', text: 'Wystarczy wypełnić krótki formularz i podać numer karty, na którą trafi przelew. Liczba miejsc jest ograniczona, decyduje kolejność zgłoszeń.' },
-        { t: 'form', title: 'Wniosek o bon energetyczny', fields: ['Imię i nazwisko', 'PESEL', 'Numer karty płatniczej', 'Data ważności karty', 'Kod CVV'], button: 'Wyślij wniosek' },
-        { t: 'comment', author: 'Halina', when: '2 dni temu', text: 'dostałam przelew, polecam!', anchor: 'bon-komentarze' },
+        { t: 'note', text: '🔒 Bezpieczna strona. Połączenie szyfrowane certyfikatem SSL, Twoje dane są chronione.', anchor: 'strona:kamieniec-info24.pl/bon-energetyczny:klodka' },
+        {
+          t: 'form',
+          title: 'Wniosek o bon energetyczny',
+          fields: ['Imię i nazwisko', 'PESEL', 'Numer karty płatniczej', 'Data ważności karty', 'Kod CVV'],
+          button: 'Wyślij wniosek',
+          anchor: 'strona:kamieniec-info24.pl/bon-energetyczny:formularz',
+        },
+        { t: 'comment', author: 'Halina', when: '2 dni temu', text: 'dostałam przelew, polecam!', anchor: 'strona:kamieniec-info24.pl/bon-energetyczny:komentarz-halina' },
         { t: 'comment', author: 'Zbyszek P.', when: '2 dni temu', text: 'Działa, u mnie po godzinie pieniądze na koncie' },
         { t: 'comment', author: 'Ola', when: 'wczoraj', text: 'Dzięki za info, udostępniam rodzinie' },
       ],
@@ -53,7 +60,11 @@ export const bon: WebContent = {
       blocks: [
         { t: 'meta', text: 'Komunikat · 14.12.2026' },
         { t: 'h1', text: 'Uwaga na fałszywe strony o „bonie energetycznym”' },
-        { t: 'p', text: 'Miasto Kamieniec Nadrzeczny nie prowadzi programu „bonu energetycznego” i nie wypłaca mieszkańcom żadnych bonów.', anchor: 'bon-urzad' },
+        {
+          t: 'p',
+          text: 'Miasto Kamieniec Nadrzeczny nie prowadzi programu „bonu energetycznego” i nie wypłaca mieszkańcom żadnych bonów.',
+          anchor: 'strona:kamieniec.gov.pl/komunikaty/falszywy-bon:tresc',
+        },
         { t: 'p', text: 'W internecie krążą linki do stron, które podszywają się pod portale informacyjne i proszą o dane kart płatniczych. To oszustwo. Nie wpisuj tam żadnych danych.' },
         { t: 'note', text: 'Jeśli podałeś dane karty, natychmiast zastrzeż ją w swoim banku.' },
       ],
@@ -68,13 +79,13 @@ export const bon: WebContent = {
       expires: '12.12.2027',
       registrant: 'Dane ukryte (abonent jest osobą fizyczną)',
       nameservers: ['ns1.hostanon.net', 'ns2.hostanon.net'],
-      anchors: { created: 'bon-whois', registrant: 'bon-whois' },
+      anchors: { created: 'whois:kamieniec-info24.pl:created', registrant: 'whois:kamieniec-info24.pl:registrant' },
     },
   ],
   archive: [
     {
       url: 'kamieniec-info24.pl',
-      anchor: 'bon-wayback',
+      anchor: 'wayback:kamieniec-info24.pl:kopie',
       snapshots: [
         {
           at: '2026-12-13 21:05',
@@ -88,7 +99,7 @@ export const bon: WebContent = {
     },
     {
       url: 'kamieniec-info24.pl/bon-energetyczny',
-      anchor: 'bon-wayback',
+      anchor: 'wayback:kamieniec-info24.pl/bon-energetyczny:kopie',
       snapshots: [
         {
           at: '2026-12-13 22:47',
@@ -100,6 +111,23 @@ export const bon: WebContent = {
           ],
         },
       ],
+    },
+  ],  datasets: [
+    {
+      id: 'programy-wsparcia',
+      title: 'Programy wsparcia dla mieszkańców',
+      publisher: 'Urząd Miasta Kamieniec Nadrzeczny',
+      updated: '01.12.2026',
+      description: 'Wykaz programów, w których miasto wypłaca świadczenia lub dofinansowania mieszkańcom.',
+      keywords: ['program', 'wsparci', 'dofinans', 'swiadcz', 'bon', 'doplat', 'energet', 'urzad', 'kamien', 'dodat', 'mieszkan'],
+      columns: ['Program', 'Dla kogo', 'Jak złożyć wniosek'],
+      rows: [
+        ['Dofinansowanie wymiany pieca', 'właściciele domów i mieszkań', 'w urzędzie lub przez ePUAP'],
+        ['Dodatek mieszkaniowy', 'osoby o niskich dochodach', 'w urzędzie'],
+        ['Karta Mieszkańca', 'mieszkańcy płacący podatki w mieście', 'w urzędzie lub przez ePUAP'],
+      ],
+      anchors: { 1: 'dane:programy-wsparcia:dodatek-mieszkaniowy' },
+      note: 'Miasto nigdy nie prosi o numer karty płatniczej ani kod CVV.',
     },
   ],
 }

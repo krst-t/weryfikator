@@ -90,7 +90,7 @@ export type Attachment = {
   art: ArtId
   alt: string
   meta: ImageMeta
-  /** kotwice przy polach metadanych, np. { taken: 'powodz-exif' } */
+  /** kotwice przy polach metadanych, np. { taken: 'exif:ulica_rynkowa_2019.jpg:taken' } */
   anchors?: Partial<Record<keyof ImageMeta, string>>
 }
 
