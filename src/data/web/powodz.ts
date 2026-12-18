@@ -2,6 +2,8 @@ import type { WebContent } from './types'
 
 /** Sprawa „Powódź w Kamieńcu Nadrzecznym”: zdjęcie z 2019 roku udostępniane jako wczorajsze. */
 export const powodz: WebContent = {
+  // alertów RCB nie ma w wyszukiwarce: cisza to nie dowód, ale można ją wyciąć
+  absences: [{ anchor: 'google:brak:alert-rcb-powodz', tool: 'google', keywords: ['alert', 'rcb'] }],
   results: [
     {
       url: 'kamieniec24.pl/2019/04/15/powodz-zalala-centrum',

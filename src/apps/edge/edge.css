@@ -295,6 +295,7 @@
 .g-result-snippet { margin: 0; color: #4d5156; line-height: 1.58; }
 .g-result-date { color: #70757a; }
 .g-empty { line-height: 1.6; }
+.g-empty-msg { margin: 0 0 12px; font-size: 16px; }
 .g-empty ul { margin: 0; }
 
 /* ---------- Google Lens ---------- */

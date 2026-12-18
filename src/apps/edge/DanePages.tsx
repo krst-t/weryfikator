@@ -45,7 +45,8 @@ function DaneSearch({ initial }: { initial: string }) {
 }
 
 function Results({ q }: { q: string }) {
-  const list = useWeb().searchDatasets(q)
+  const web = useWeb()
+  const list = web.searchDatasets(q)
   return (
     <>
       <p className="dg-count">
@@ -57,7 +58,11 @@ function Results({ q }: { q: string }) {
           'Najnowsze zbiory danych'
         )}
       </p>
-      {list.length === 0 && <p>Nie znaleziono zbiorów danych. Spróbuj innych słów.</p>}
+      {list.length === 0 && (
+        <Anchor anchor={web.absenceFor('dane', q)} className="dg-empty">
+          Brak wyników dla: <b>{q}</b>. Spróbuj innych słów.
+        </Anchor>
+      )}
       {list.map((d) => (
         <article key={d.id} className="dg-item">
           <Link url={datasetUrl(d.id)} className="dg-title">

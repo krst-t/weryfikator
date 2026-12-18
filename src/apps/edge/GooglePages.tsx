@@ -107,9 +107,9 @@ export function GoogleResults({ q }: { q: string }) {
         ) : (
           <>
             <div className="g-empty">
-              <p className="g-empty-msg">
+              <Anchor anchor={web.absenceFor('google', q)} className="g-empty-msg">
                 Brak wyników dla: <b>{q}</b>
-              </p>
+              </Anchor>
               {filler.length === 0 && (
                 <>
                   <p>Sugestie:</p>

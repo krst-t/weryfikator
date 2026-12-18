@@ -7,7 +7,7 @@ import { common } from './common'
 import { filler } from './filler'
 import { koty } from './koty'
 import { powodz } from './powodz'
-import type { ArchivedUrl, Dataset, LensMatch, Place, Profile, SearchResult, Site, TinEyeMatch, WebContent, WebPage, WhoisRecord } from './types'
+import type { AbsenceTool, ArchivedUrl, Dataset, LensMatch, Place, Profile, SearchResult, Site, TinEyeMatch, WebContent, WebPage, WhoisRecord } from './types'
 
 /**
  * Symulowany internet ma trzy warstwy (PLAN_SPRAWY.md, sekcja 2):
@@ -150,6 +150,8 @@ export type Web = {
   searchPlaces: (query: string) => Place[]
   searchDatasets: (query: string) => Dataset[]
   allPlaces: () => Place[]
+  /** kotwica komunikatu „Brak wyników dla: …” w danym narzędziu dla tego zapytania (undefined = zwykły komunikat) */
+  absenceFor: (tool: AbsenceTool, query: string) => string | undefined
 }
 
 /** Lista bez powtórzeń: element o tym samym kluczu z późniejszej warstwy zastępuje wcześniejszy. */
@@ -175,6 +177,7 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
   const profiles = new Map(layered(pick((c) => c.profiles), (p) => p.url).map((p) => [p.url, p]))
   const places = layered(pick((c) => c.places), (p) => p.id)
   const datasets = layered(pick((c) => c.datasets), (d) => d.id)
+  const absences = content.flatMap((c) => c.absences ?? [])
   /** wyniki z kilku warstw dla tego samego obrazu łączą się w jedną listę */
   function byArt<T>(f: (c: WebContent) => Partial<Record<ArtId, T[]>> | undefined) {
     const out: Partial<Record<ArtId, T[]>> = {}
@@ -214,6 +217,7 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
     searchPlaces: (q) => rank(q, places),
     searchDatasets: (q) => (q.trim() ? rank(q, datasets) : datasets),
     allPlaces: () => places,
+    absenceFor: (tool, q) => absences.find((a) => a.tool === tool && queryMatches(q, a.keywords))?.anchor,
   }
 }
 

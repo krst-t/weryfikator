@@ -144,6 +144,15 @@ export type Dataset = {
   anchors?: Record<number, string>
 }
 
+/** Narzędzie z komunikatem „Brak wyników dla: …”. Inne narzędzia dochodzą razem ze sprawami, które ich potrzebują. */
+export type AbsenceTool = 'google' | 'dane'
+
+/**
+ * Kotwica „brak”: gdy zapytanie pasuje do `keywords` (jak wynik wyszukiwania: początki słów po `fold`),
+ * a narzędzie nie ma wyników, komunikat o braku wyników jest tą kotwicą.
+ */
+export type Absence = { anchor: string; tool: AbsenceTool; keywords: string[] }
+
 /** Wszystko, co dana sprawa (albo tło miasta) dodaje do internetu. */
 export type WebContent = {
   sites?: Site[]
@@ -158,4 +167,6 @@ export type WebContent = {
   profiles?: Profile[]
   places?: Place[]
   datasets?: Dataset[]
+  /** kotwice „brak” przy komunikatach o braku wyników */
+  absences?: Absence[]
 }

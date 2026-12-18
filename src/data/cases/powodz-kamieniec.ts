@@ -43,6 +43,14 @@ export const powodzKamieniec: Case = {
     { id: 'powodz-lens', tool: 'google-lens', label: 'To samo zdjęcie w artykule lokalnego portalu z 15.04.2019', grade: 'trafny', reason: 'Zdjęcie było w sieci już w 2019 roku, więc nie pokazuje ostatniej nocy.' },
     { id: 'powodz-exif', tool: 'file-properties', label: 'Data wykonania zdjęcia: 14.04.2019, 18:30', grade: 'trafny', reason: 'Data w pliku pokazuje, że zdjęcie zrobiono w 2019 roku.' },
     { id: 'powodz-news', tool: 'google-search', label: 'Brak informacji o powodzi w mediach i komunikatach służb z ostatniej doby', grade: 'trafny', reason: 'Urząd pisze, że rzeka jest w normie i nie ma podtopień.' },
+    {
+      id: 'powodz-rcb',
+      tool: 'google-search',
+      label: 'Brak wyników wyszukiwania dla alertu RCB o powodzi',
+      grade: 'slaby',
+      reason: 'Brak wyników niczego nie przesądza, ale pasuje do tego, że nikt nie ostrzegał przed powodzią.',
+      anchors: ['google:brak:alert-rcb-powodz'],
+    },
     { id: 'powodz-forum', tool: 'google-search', label: 'Wpis na forum: „u nas też leje, pewnie prawda”', grade: 'bledny', reason: 'Wpis na forum to domysł, a nie źródło.' },
   ],
   explanation:
