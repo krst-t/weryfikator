@@ -2,7 +2,13 @@
  * Model danych spraw (zgłoszeń do weryfikacji). Sprawy leżą w src/data/cases/ jako dane, nie kod.
  */
 
-export type Verdict = 'prawda' | 'falsz' | 'manipulacja' | 'satyra' | 'niepotwierdzone'
+export type Verdict = 'prawda' | 'falsz' | 'manipulacja' | 'oszustwo' | 'satyra' | 'niepotwierdzone'
+
+/**
+ * Ocena dowodu w sprawie (PLAN_SPRAWY.md, sekcja 1): trafny rozstrzyga albo mocno wspiera werdykt,
+ * słaby jest prawdziwy i na temat, ale sam niczego nie dowodzi, błędny prowadzi do złego wniosku.
+ */
+export type Grade = 'trafny' | 'slaby' | 'bledny'
 
 /** Narzędzie, którym gracz może zdobyć dowód. */
 export type ToolId =
@@ -22,8 +28,10 @@ export type Evidence = {
   tool: ToolId
   /** opis dowodu; gracz widzi go dopiero w odpowiedzi szefowej po werdykcie */
   label: string
-  /** czy dowód rzeczywiście wspiera poprawny werdykt (fałszywe tropy = false) */
-  relevant: boolean
+  /** trafny, słaby albo błędny (fałszywy trop) */
+  grade: Grade
+  /** jedno zdanie: dlaczego dowód jest trafny, słaby albo błędny; gracz widzi je po werdykcie */
+  reason: string
   /**
    * Kotwice w treści (atrybut `anchor` stron, wyników, pól WHOIS i metadanych), których wycinek
    * jest tym dowodem; wystarczy trafić w jedną. Domyślnie [id].
@@ -121,6 +129,8 @@ export type Case = {
   title: string
   /** wiadomość od szefowej w komunikatorze */
   brief: string
+  /** teza: jedno zdanie, które gracz ocenia werdyktem, np. „Sprawdź, czy ewakuacja naprawdę trwa” */
+  claim: string
   material: Material
   difficulty: Difficulty
   /** tematy pomagające losować różnorodny zestaw (np. 'zdjecie', 'domena', 'boty') */
@@ -135,4 +145,8 @@ export type Case = {
   timeLimitSec: number
   /** udostępnienia w chwili zgłoszenia i ich przyrost na minutę */
   virality: { shares: number; perMinute: number }
+  /** sprawy, do których ta nawiązuje: ich treść w internecie jest widoczna razem z tą sprawą */
+  related?: string[]
+  /** sprawy, których nie losujemy na tej samej zmianie co ta */
+  excludeWith?: string[]
 }

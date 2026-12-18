@@ -34,7 +34,7 @@ function preview(m: ChatMessage, s: GameState): string {
     case 'text':
       return m.text
     case 'case':
-      return `Nowe zgłoszenie: ${CASE_BY_ID[m.caseId].title}. ${CASE_BY_ID[m.caseId].brief}`
+      return `Nowe zgłoszenie: ${CASE_BY_ID[m.caseId].title}. ${CASE_BY_ID[m.caseId].claim}`
     case 'feedback': {
       const r = s.progress[m.caseId].result!
       return r.correct

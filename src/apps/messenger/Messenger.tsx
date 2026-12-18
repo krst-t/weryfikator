@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { CASE_BY_ID } from '../../data/cases'
 import { ClipCard } from '../../game/ClipCard'
-import { BOSS, useGame, verdictLabel, type ChatMessage } from '../../game/state'
+import { BOSS, GRADE_LABELS, gradeCounts, useGame, verdictLabel, type ChatMessage } from '../../game/state'
 import { fmtTime } from '../../os/useClock'
 import { USER_NAME } from '../../os/user'
 import { CasePanel } from './CasePanel'
@@ -185,6 +185,7 @@ function BossMessage({ m }: { m: ChatMessage }) {
             Zgłoszenie {n} z {game.shift.length}: {c.title}
           </div>
           <p>{c.brief}</p>
+          <p className="msgr-claim">{c.claim}</p>
           <MaterialCard c={c} />
         </Bubble>
       )
@@ -234,7 +235,7 @@ function Feedback({ caseId, time }: { caseId: string; time: number }) {
           <div className="clip-list">
             {r.sent.map((s) => {
               const e = s.evidence ? c.evidence.find((x) => x.id === s.evidence) : undefined
-              const kind = !e || s.repeat ? 'none' : e.relevant ? 'good' : 'bad'
+              const kind = !e || s.repeat ? 'none' : e.grade === 'trafny' ? 'good' : e.grade === 'slaby' ? 'weak' : 'bad'
               return (
                 <ClipCard key={s.clip.id} clip={s.clip} className={`judged ${kind}`}>
                   <p className="clip-judge">
@@ -244,7 +245,8 @@ function Feedback({ caseId, time }: { caseId: string; time: number }) {
                       'Ten sam dowód co w innym wycinku, liczy się raz.'
                     ) : (
                       <>
-                        <b>{e.relevant ? 'Trafny dowód' : 'Fałszywy trop'}:</b> {e.label}
+                        <b>{GRADE_LABELS[e.grade]}:</b> {e.label}
+                        <span className="clip-reason">{e.reason}</span>
                       </>
                     )}
                   </p>
@@ -292,6 +294,7 @@ function Summary({ time }: { time: number }) {
   const game = useGame()
   const results = game.shift.map((id) => game.progress[id]?.result).filter((r) => r !== undefined)
   const correct = results.filter((r) => r.correct).length
+  const grades = gradeCounts(results.flatMap((r) => r.sent))
   return (
     <Bubble mine={false} author={BOSS.name} time={time}>
       <div className="msgr-summary">
@@ -310,6 +313,9 @@ function Summary({ time }: { time: number }) {
             <b>{game.reputation}%</b>zaufanie czytelników
           </div>
         </div>
+        <p className="msgr-muted">
+          Dowody: trafne {grades.trafny}, słabe {grades.slaby}, fałszywe tropy {grades.bledny}.
+        </p>
         <p>
           {correct === game.shift.length
             ? 'Bezbłędnie. Jeszcze kilka takich zmian i przestaniesz być stażystą.'

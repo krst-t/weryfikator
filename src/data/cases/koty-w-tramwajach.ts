@@ -5,6 +5,7 @@ export const kotyWTramwajach: Case = {
   title: 'Zakaz kotów w tramwajach',
   brief:
     'Pani w komentarzach pisze, że to skandal, i zbiera podpisy pod petycją. Sprawdź, skąd jest ten tekst.',
+  claim: 'Sprawdź, czy Kamieniec zakazuje kotów w tramwajach.',
   material: {
     kind: 'article',
     site: 'Głos Absurdu',
@@ -36,9 +37,9 @@ export const kotyWTramwajach: Case = {
   tags: ['satyra'],
   correctVerdict: 'satyra',
   evidence: [
-    { id: 'koty-onas', tool: 'google-search', label: 'Zakładka „O nas”: Głos Absurdu to serwis satyryczny', relevant: true },
-    { id: 'koty-whois', tool: 'whois', label: 'Domena działa od 2014 roku, właścicielem jest wydawnictwo satyryczne', relevant: true },
-    { id: 'koty-petycja', tool: 'google-search', label: 'Petycja „Nie dla zakazu kotów” ma 2 tys. podpisów', relevant: false },
+    { id: 'koty-onas', tool: 'google-search', label: 'Zakładka „O nas”: Głos Absurdu to serwis satyryczny', grade: 'trafny', reason: 'Serwis sam pisze, że publikuje żarty.' },
+    { id: 'koty-whois', tool: 'whois', label: 'Domena działa od 2014 roku, właścicielem jest wydawnictwo satyryczne', grade: 'trafny', reason: 'Właścicielem domeny jest wydawnictwo satyryczne.' },
+    { id: 'koty-petycja', tool: 'google-search', label: 'Petycja „Nie dla zakazu kotów” ma 2 tys. podpisów', grade: 'bledny', reason: 'Petycja pokazuje tylko, że ktoś wziął żart na serio.' },
   ],
   explanation:
     'Tekst pochodzi z serwisu satyrycznego, który otwarcie pisze o sobie, że publikuje żarty. Problem zaczyna się, gdy ktoś udostępnia go bez tego kontekstu i czytelnicy biorą go na serio.',

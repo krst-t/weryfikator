@@ -1,16 +1,20 @@
 import { createContext, useContext } from 'react'
 import { CASE_BY_ID, CASES, evidenceAt } from '../data/cases'
 import { GAME_CONFIG } from './config'
-import type { Attachment, Case, Clip, FolderId, ToolId, Verdict } from './types'
+import type { Attachment, Case, Clip, FolderId, Grade, ToolId, Verdict } from './types'
 
 export const VERDICTS: { id: Verdict; label: string; hint: string }[] = [
   { id: 'prawda', label: 'Prawda', hint: 'informacja zgadza się z faktami' },
   { id: 'falsz', label: 'Fałsz', hint: 'informacja jest nieprawdziwa' },
   { id: 'manipulacja', label: 'Manipulacja', hint: 'prawdziwy materiał w fałszywym kontekście albo przekręcony' },
+  { id: 'oszustwo', label: 'Oszustwo', hint: 'ktoś chce wyłudzić pieniądze, dane albo kliknięcie' },
   { id: 'satyra', label: 'Satyra', hint: 'żart, który ktoś wziął na serio' },
   { id: 'niepotwierdzone', label: 'Niepotwierdzone', hint: 'brakuje danych, żeby to rozstrzygnąć' },
 ]
 export const verdictLabel = (v: Verdict) => VERDICTS.find((x) => x.id === v)!.label
+
+/** Jak szefowa nazywa dowód danego poziomu w odpowiedzi na werdykt. */
+export const GRADE_LABELS: Record<Grade, string> = { trafny: 'Trafny dowód', slaby: 'Słaby dowód', bledny: 'Fałszywy trop' }
 
 export const TOOL_NAMES: Record<ToolId, string> = {
   'google-search': 'Wyszukiwarka Google',
@@ -39,6 +43,8 @@ export type SentClip = {
   clip: Clip
   /** dowód, który wskazuje; null = wycinek nic nie wnosi do sprawy */
   evidence: string | null
+  /** ocena tego dowodu w sprawie; null = wycinek bez dowodu */
+  grade: Grade | null
   /** ten sam dowód był już w innym wycinku tego werdyktu (liczy się raz) */
   repeat: boolean
 }
@@ -182,27 +188,33 @@ export function judgeClips(c: Case, clips: Clip[]): SentClip[] {
     const e = evidenceAt(c, clip.anchor)
     const repeat = !!e && seen.has(e.id)
     if (e) seen.add(e.id)
-    return { clip, evidence: e?.id ?? null, repeat }
+    return { clip, evidence: e?.id ?? null, grade: e?.grade ?? null, repeat }
   })
 }
 
 /**
  * Punkty za dowody (PLAN_SPRAWY.md, sekcja 1). Jeden trafny i jeden błędny dowód dają razem plus,
- * ale dołączanie wszystkiego na oślep się nie opłaca. Wycinek bez dowodu daje 0.
+ * ale dołączanie wszystkiego na oślep się nie opłaca. Słaby dowód i wycinek bez dowodu dają 0.
  */
-export const EVIDENCE_POINTS = { good: 30, bad: -20, badReputation: -3 }
+export const EVIDENCE_POINTS = { good: 30, weak: 0, bad: -20, badReputation: -3 }
+
+/** Ile dowodów danego poziomu poszło z werdyktem (każdy dowód liczy się raz). */
+export function gradeCounts(sent: SentClip[]): Record<Grade, number> {
+  const out: Record<Grade, number> = { trafny: 0, slaby: 0, bledny: 0 }
+  for (const s of sent) if (s.grade && !s.repeat) out[s.grade]++
+  return out
+}
 
 export function computeResult(c: Case, verdict: Verdict, attached: Clip[], elapsedMs: number): CaseResult {
   const limit = c.timeLimitSec * 1000
   const correct = verdict === c.correctVerdict
   const sent = judgeClips(c, attached)
   const used = new Set(sent.map((s) => s.evidence).filter((id) => id !== null))
-  const good = c.evidence.filter((e) => used.has(e.id) && e.relevant).length
-  const bad = c.evidence.filter((e) => used.has(e.id) && !e.relevant).length
+  const { trafny: good, slaby: weak, bledny: bad } = gradeCounts(sent)
   const overtime = elapsedMs > limit
   const points = {
     verdict: correct ? 100 : 0,
-    evidence: correct ? good * EVIDENCE_POINTS.good + bad * EVIDENCE_POINTS.bad : 0,
+    evidence: correct ? good * EVIDENCE_POINTS.good + weak * EVIDENCE_POINTS.weak + bad * EVIDENCE_POINTS.bad : 0,
     time: correct ? Math.round(50 * Math.max(0, 1 - elapsedMs / limit)) : 0,
     total: 0,
   }
@@ -216,7 +228,7 @@ export function computeResult(c: Case, verdict: Verdict, attached: Clip[], elaps
     points,
     // błędny dowód w artykule podważa zaufanie także wtedy, gdy werdykt jest dobry
     reputation: (correct ? (good === 0 ? -5 : 0) : -15) + (overtime ? -5 : 0) + bad * EVIDENCE_POINTS.badReputation,
-    missed: c.evidence.filter((e) => e.relevant && !used.has(e.id)).map((e) => e.id),
+    missed: c.evidence.filter((e) => e.grade === 'trafny' && !used.has(e.id)).map((e) => e.id),
   }
 }
 

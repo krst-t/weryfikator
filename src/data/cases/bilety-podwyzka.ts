@@ -5,6 +5,7 @@ export const biletyPodwyzka: Case = {
   title: 'Droższe bilety komunikacji miejskiej',
   brief:
     'Ten wpis wywołał burzę w komentarzach. Połowa ludzi pisze, że to fejk. Sprawdź, jak jest naprawdę.',
+  claim: 'Sprawdź, czy od stycznia bilet jednorazowy kosztuje 5,20 zł.',
   material: {
     kind: 'post',
     platform: 'X',
@@ -21,9 +22,9 @@ export const biletyPodwyzka: Case = {
   tags: ['instytucja', 'prawda'],
   correctVerdict: 'prawda',
   evidence: [
-    { id: 'bilety-uchwala', tool: 'google-search', label: 'Uchwała rady miasta z 28 listopada podnosi cenę biletu do 5,20 zł', relevant: true },
-    { id: 'bilety-cennik', tool: 'wayback-machine', label: 'Cennik przewoźnika miejskiego zmieniony 2 grudnia', relevant: true },
-    { id: 'bilety-fejk', tool: 'google-search', label: 'Wpis na grupie: „to fejk, ceny się nie zmieniają”', relevant: false },
+    { id: 'bilety-uchwala', tool: 'google-search', label: 'Uchwała rady miasta z 28 listopada podnosi cenę biletu do 5,20 zł', grade: 'trafny', reason: 'Uchwała to źródło: ustala nową cenę biletu.' },
+    { id: 'bilety-cennik', tool: 'wayback-machine', label: 'Cennik przewoźnika miejskiego zmieniony 2 grudnia', grade: 'trafny', reason: 'Przewoźnik zmienił cennik zgodnie z uchwałą.' },
+    { id: 'bilety-fejk', tool: 'google-search', label: 'Wpis na grupie: „to fejk, ceny się nie zmieniają”', grade: 'bledny', reason: 'Autor wpisu nie podaje żadnego źródła.' },
   ],
   explanation:
     'Podwyżka jest prawdziwa: rada miasta przegłosowała ją w listopadzie, a przewoźnik opublikował nowy cennik. Komentarze o „fejku” nie podawały żadnych źródeł.',
