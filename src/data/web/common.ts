@@ -26,6 +26,25 @@ export const common: WebContent = {
       ],
     },
     {
+      host: 'kamieniec-nadrzeczny.policja.gov.pl',
+      name: 'Komenda Powiatowa Policji w Kamieńcu Nadrzecznym',
+      tagline: 'Policja',
+      color: '#0d3b66',
+      font: 'sans',
+      nav: [
+        { label: 'Aktualności', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty' },
+        { label: 'Zaginieni', url: 'kamieniec-nadrzeczny.policja.gov.pl/zaginieni' },
+      ],
+    },
+    {
+      host: 'sm.kamieniec.pl',
+      name: 'Straż Miejska w Kamieńcu Nadrzecznym',
+      tagline: 'tel. 986',
+      color: '#283593',
+      font: 'sans',
+      nav: [{ label: 'Interwencje', url: 'sm.kamieniec.pl/interwencje' }],
+    },
+    {
       host: 'bip.kamieniec.gov.pl',
       name: 'Biuletyn Informacji Publicznej – Miasto Kamieniec Nadrzeczny',
       tagline: 'BIP',
@@ -71,6 +90,18 @@ export const common: WebContent = {
     },
   ],
   results: [
+    {
+      url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty',
+      title: 'Aktualności – Komenda Powiatowa Policji w Kamieńcu Nadrzecznym',
+      snippet: 'Komunikaty policji: zatrzymania, poszukiwania, odnalezienia, bezpieczeństwo na drogach.',
+      keywords: ['polic', 'komend', 'kpp', 'komunikat', 'kamien', 'zaginion', 'poszukiw', 'zatrzym'],
+    },
+    {
+      url: 'www.kamieniec.gov.pl/kontakt',
+      title: 'Kontakt i kierownictwo – Urząd Miasta Kamieniec Nadrzeczny',
+      snippet: 'Burmistrz, zastępca, sekretarz miasta i naczelnicy wydziałów: telefony i adresy e-mail.',
+      keywords: ['urzad', 'kontakt', 'naczelnik', 'wydzial', 'urzednik', 'kierownictw', 'kamien', 'pracown'],
+    },
     {
       url: 'bip.kamieniec.gov.pl',
       title: 'Biuletyn Informacji Publicznej – Miasto Kamieniec Nadrzeczny',
@@ -136,6 +167,7 @@ export const common: WebContent = {
             { label: 'Urząd Stanu Cywilnego', url: 'www.kamieniec.gov.pl/sprawy/usc-godziny' },
             { label: 'Odbiór odpadów wielkogabarytowych', url: 'www.kamieniec.gov.pl/sprawy/odpady-harmonogram' },
             { label: 'Wszystkie komunikaty urzędu', url: 'www.kamieniec.gov.pl/komunikaty' },
+            { label: 'Kontakt i kierownictwo urzędu', url: 'www.kamieniec.gov.pl/kontakt' },
           ],
         },
       ],
@@ -253,6 +285,45 @@ export const common: WebContent = {
             { label: 'XXIV sesja – 26.11.2026, nagranie', url: 'bip.kamieniec.gov.pl/sesje/xxiv' },
             { label: 'XXIII sesja – 29.10.2026, nagranie', url: 'bip.kamieniec.gov.pl/sesje/xxiii' },
           ],
+        },
+      ],
+    },
+    {
+      url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty',
+      title: 'Aktualności – KPP w Kamieńcu Nadrzecznym',
+      // komunikaty spraw, których treść jest ukryta, same znikają z listy
+      blocks: [
+        { t: 'h1', text: 'Aktualności' },
+        {
+          t: 'links',
+          title: 'Komunikaty',
+          items: [
+            { label: 'Duże zwierzę przy ul. Leśnej – brak innych zgłoszeń', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/zwierze-lesna', date: '17.12.2026' },
+            { label: 'Bezpieczne zakupy przed świętami', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/zakupy-swieta', date: '15.12.2026' },
+            { label: 'Kontrole trzeźwości kierowców w weekend', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/kontrole', date: '11.12.2026' },
+            { label: 'Zaginiona 15-latka odnaleziona', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/2023-03-odnaleziona', date: '16.03.2023' },
+          ],
+        },
+      ],
+    },
+    {
+      url: 'www.kamieniec.gov.pl/kontakt',
+      title: 'Kontakt – Urząd Miasta Kamieniec Nadrzeczny',
+      blocks: [
+        { t: 'h1', text: 'Kontakt i kierownictwo urzędu' },
+        { t: 'p', text: 'Urząd Miasta Kamieniec Nadrzeczny, Rynek 1. Tel. 41 555 10 00, urzad@kamieniec.gov.pl' },
+        {
+          t: 'links',
+          title: 'Kierownictwo i wydziały',
+          items: [
+            { label: 'Burmistrz Miasta – Adam Lis', url: 'www.kamieniec.gov.pl/kontakt/burmistrz' },
+            { label: 'Zastępca Burmistrza – Marta Kowal', url: 'www.kamieniec.gov.pl/kontakt/zastepca' },
+            { label: 'Sekretarz Miasta – Jerzy Pawlak', url: 'www.kamieniec.gov.pl/kontakt/sekretarz' },
+            { label: 'Wydział Gospodarki Komunalnej – naczelnik Anna Dąbek', url: 'www.kamieniec.gov.pl/kontakt/gk' },
+            { label: 'Wydział Dróg i Transportu – naczelnik Robert Szulc', url: 'www.kamieniec.gov.pl/kontakt/drogi' },
+            { label: 'Wydział Finansowy – naczelnik Ewelina Kruk', url: 'www.kamieniec.gov.pl/kontakt/finanse' },
+          ],
+          anchor: 'strona:kamieniec.gov.pl/kontakt:kierownictwo',
         },
       ],
     },

@@ -10,6 +10,8 @@ export type ArtBox = [number, number, number, number]
  */
 export const ART_ANCHORS: Partial<Record<ArtId, { anchor: string; box: ArtBox }[]>> = {
   flood: [{ anchor: 'obraz:flood:samochod', box: [136, 172, 108, 28] }],
+  // całe zdjęcie: nie ma na nim nic do porównania wielkości
+  puma: [{ anchor: 'obraz:puma:zdjecie', box: [0, 0, 400, 250] }],
   'zrzut-dziennik': [{ anchor: 'obraz:zrzut-dziennik:komunikat', box: [14, 48, 372, 186] }],
   'zrzut-artykul': [{ anchor: 'obraz:zrzut-artykul:podpis', box: [150, 200, 130, 20] }],
   'zrzut-wpis': [{ anchor: 'obraz:zrzut-wpis:herb', box: [12, 12, 52, 64] }],

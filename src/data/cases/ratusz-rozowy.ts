@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const ratuszRozowy: Case = {
+  id: 'ratusz-rozowy',
+  title: 'Ratusz zostanie różowy',
+  brief:
+    'Ludzie wściekają się, że ratusz ma być różowy. Wizualizacja pochodzi podobno z oficjalnej strony miasta, ale wpis krąży bez daty. Sprawdź to.',
+  claim: 'Sprawdź, czy miasto naprawdę pomaluje ratusz na różowo.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Jolanta Nowak',
+    posted: '6 godz.',
+    url: 'www.facebook.com/jolanta.nowak.kmn/posts/55310',
+    text: 'Oni chyba oszaleli! Nasz ratusz będzie RÓŻOWY! Kto za to płaci?! 😡',
+    image: {
+      file: 'ratusz_rozowy.jpg',
+      art: 'ratusz-rozowy',
+      alt: 'Wizualizacja: różowy ratusz na rynku',
+      meta: { width: 960, height: 600, bytes: 121_880 },
+    },
+    reactions: 1200,
+    comments: 430,
+  },
+  difficulty: 2,
+  tags: ['prima-aprilis', 'satyra'],
+  correctVerdict: 'satyra',
+  evidence: [
+    {
+      id: 'ratusz-data',
+      tool: 'google-lens',
+      label: 'Artykuł na stronie miasta ma datę 1 kwietnia 2025',
+      grade: 'trafny',
+      reason: 'Data prima aprilis i to sprzed półtora roku: post pokazuje stary żart jako nową wiadomość.',
+      anchors: ['strona:kamieniec.gov.pl/aktualnosci/2025/ratusz-w-nowych-kolorach:data', 'lens:kamieniec.gov.pl/aktualnosci/2025/ratusz-w-nowych-kolorach'],
+    },
+    {
+      id: 'ratusz-dopisek',
+      tool: 'google-search',
+      label: 'Dzień później miasto dopisało: „To był nasz żart na prima aprilis”',
+      grade: 'trafny',
+      reason: 'Autor tekstu sam przyznał, że to żart.',
+      anchors: ['strona:kamieniec.gov.pl/aktualnosci/2025/ratusz-w-nowych-kolorach:dopisek'],
+    },
+    {
+      id: 'ratusz-wayback',
+      tool: 'wayback-machine',
+      label: 'Kopia w Wayback Machine z 3.04.2025 ma już dopisek o żarcie',
+      grade: 'trafny',
+      reason: 'Archiwum pokazuje, że wyjaśnienie było tam od początku, a nie dopisane teraz.',
+      anchors: ['wayback:kamieniec.gov.pl/aktualnosci/2025/ratusz-w-nowych-kolorach:dopisek'],
+    },
+    {
+      id: 'ratusz-blender',
+      tool: 'file-properties',
+      label: 'Wizualizację zrobiono w programie graficznym (Blender)',
+      grade: 'slaby',
+      reason: 'Prawdziwe projekty też powstają w programach graficznych, więc to niczego nie przesądza.',
+      anchors: ['exif:wizualizacja_ratusz.jpg:software'],
+    },
+    {
+      id: 'ratusz-oficjalna-strona',
+      tool: 'whois',
+      label: 'Artykuł jest na oficjalnej stronie urzędu (domena należy do gminy)',
+      grade: 'bledny',
+      reason: 'Jest, i właśnie dlatego żart zadziałał; oficjalne źródło też żartuje na prima aprilis.',
+      anchors: ['whois:kamieniec.gov.pl:registrant'],
+    },
+    {
+      id: 'ratusz-przetarg',
+      tool: 'google-search',
+      label: 'Ratusz naprawdę będzie remontowany',
+      grade: 'bledny',
+      reason: 'Przetarg dotyczy dachu, a nie koloru elewacji.',
+      anchors: ['strona:bip.kamieniec.gov.pl/przetargi/remont-dachu-ratusza:zakres', 'google:bip.kamieniec.gov.pl/przetargi/remont-dachu-ratusza'],
+    },
+  ],
+  explanation:
+    'To satyra: urząd opublikował ten tekst 1 kwietnia 2025 roku jako żart na prima aprilis i następnego dnia to dopisał. Ktoś wrzucił wizualizację bez daty i bez dopisku, więc ludzie wzięli ją na serio.',
+  tip: 'Sprawdź datę publikacji, zwłaszcza gdy pada 1 kwietnia. Szukaj też dopisków i aktualizacji pod tekstem.',
+  timeLimitSec: 360,
+  virality: { shares: 2400, perMinute: 150 },
+}

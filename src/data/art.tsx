@@ -35,32 +35,65 @@ export function Art({ id, alt, box }: ArtProps) {
 const SCENES: Record<ArtId, () => ReactElement> = {
   flood: () => <Street wet />,
   rynkowa: () => <Street wet={false} />,
-  rynek: () => (
+  rynek: () => <Rynek walls="#d9c7a5" tower="#cdb894" />,
+  // wizualizacja z żartu na prima aprilis (sprawa „Ratusz zostanie różowy”)
+  'ratusz-rozowy': () => <Rynek walls="#f4a7c6" tower="#ee8fb6" />,
+  // rozmazane zdjęcie z telefonu: duży kot na skraju lasu (sprawa „Puma pod miastem”)
+  puma: () => (
     <>
-      <rect width="400" height="250" fill="#a9c9e4" />
-      <circle cx="340" cy="40" r="18" fill="#f6e3a1" />
-      {/* ratusz z wieżą */}
-      <rect x="160" y="70" width="80" height="120" fill="#d9c7a5" />
-      <rect x="185" y="20" width="30" height="60" fill="#cdb894" />
-      <path d="M180 22 l20 -18 l20 18 z" fill="#7d4f3a" />
-      <circle cx="200" cy="44" r="8" fill="#f4f1e8" stroke="#6b5b45" strokeWidth="2" />
-      <rect x="188" y="150" width="24" height="40" fill="#5b4636" />
-      {[0, 1].map((r) => [0, 1, 2].map((c) => <rect key={`r${r}${c}`} x={170 + c * 24} y={88 + r * 30} width="12" height="18" fill="#4a5560" />))}
-      {/* kamienice po bokach */}
-      <rect x="0" y="80" width="70" height="110" fill="#c9a77c" />
-      <rect x="70" y="95" width="70" height="95" fill="#e3b4a4" />
-      <rect x="260" y="90" width="70" height="100" fill="#9fb0a0" />
-      <rect x="330" y="75" width="70" height="115" fill="#d8c8a8" />
-      {[0, 1, 2, 3].map((k) => [0, 1].map((r) => <rect key={`k${k}${r}`} x={14 + k * 72 + (k > 1 ? 110 : 0)} y={104 + r * 32} width="14" height="18" fill="#4a5560" />))}
-      {/* bruk */}
-      <rect x="0" y="190" width="400" height="60" fill="#9a958c" />
-      <path d="M0 210 h400 M0 230 h400 M60 190 l-20 60 M140 190 l-10 60 M260 190 l10 60 M340 190 l20 60" stroke="#87827a" strokeWidth="2" />
-      {/* ławka i latarnia */}
-      <rect x="96" y="200" width="40" height="6" fill="#6b4a2f" />
-      <rect x="300" y="140" width="4" height="70" fill="#444" />
-      <circle cx="302" cy="138" r="7" fill="#f4e7b5" stroke="#444" strokeWidth="2" />
+      <defs>
+        <filter id="art-blur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" />
+        </filter>
+        <filter id="art-blur-strong" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+      </defs>
+      <rect width="400" height="250" fill="#c9cfc4" />
+      <g filter="url(#art-blur)">
+        <rect y="150" width="400" height="100" fill="#8d9a6a" />
+        <path d="M0 150 q40 -90 80 -10 q30 -70 70 -5 q40 -90 80 0 q30 -60 70 -5 q40 -80 100 5 v10 h-400 z" fill="#3f5233" />
+        <path d="M0 160 q60 -20 120 0 t140 0 t140 0" stroke="#6c7a4a" strokeWidth="10" fill="none" />
+        <rect x="60" y="80" width="10" height="80" fill="#4d3b2a" />
+        <rect x="320" y="70" width="12" height="90" fill="#4d3b2a" />
+      </g>
+      {/* zwierzę: kilkadziesiąt pikseli, bez szczegółów */}
+      <g filter="url(#art-blur-strong)">
+        <ellipse cx="236" cy="168" rx="13" ry="5" fill="#a88a5e" />
+        <circle cx="224" cy="164" r="4" fill="#a88a5e" />
+        <path d="M249 168 q8 2 10 -4" stroke="#a88a5e" strokeWidth="2.5" fill="none" />
+        <path d="M228 172 v6 M244 172 v6" stroke="#8f7450" strokeWidth="2" />
+      </g>
+      <rect width="400" height="250" fill="#fff" opacity="0.08" />
     </>
   ),
+  // plakat z apelem o zaginionej (rysunek, nie zdjęcie prawdziwej osoby)
+  apel: () => (
+    <>
+      <rect width="400" height="250" fill="#fff8e1" />
+      <rect x="0" y="0" width="400" height="44" fill="#c62828" />
+      <text x="200" y="31" fill="#fff" fontSize="24" fontWeight="800" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        ZAGINĘŁA!
+      </text>
+      <rect x="22" y="60" width="120" height="150" fill="#cfd8dc" />
+      <circle cx="82" cy="115" r="30" fill="#90a4ae" />
+      <path d="M38 210 q44 -70 88 0 z" fill="#90a4ae" />
+      <text fill="#222" fontFamily="Segoe UI, sans-serif">
+        <tspan x="160" y="80" fontSize="18" fontWeight="700">Zuzanna Malec, 15 lat</tspan>
+        <tspan x="160" y="106" fontSize="13">Wyszła z domu i nie wróciła.</tspan>
+        <tspan x="160" y="126" fontSize="13">Wzrost ok. 160 cm, długie</tspan>
+        <tspan x="160" y="144" fontSize="13">ciemne włosy, zielona kurtka.</tspan>
+        <tspan x="160" y="176" fontSize="14" fontWeight="700">Każda informacja: 123 456 789</tspan>
+      </text>
+      <text x="200" y="234" fill="#c62828" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        UDOSTĘPNIJ! Każda minuta się liczy!
+      </text>
+    </>
+  ),
+  // dzik w galerii handlowej: zdjęcie ze zgłoszenia, drugie zdjęcie z innej strony i zdjęcie galerii w Mapach
+  'dzik-galeria': () => <Galeria boar />,
+  'dzik-galeria-2': () => <Galeria boar flip />,
+  galeria: () => <Galeria boar={false} />,
   // zrzut ekranu z dziennika elektronicznego (sprawa „Jutro nie ma lekcji”)
   'zrzut-dziennik': () => (
     <>
@@ -253,5 +286,77 @@ function Street({ wet }: { wet: boolean }) {
       <rect x="352" y="120" width="4" height="80" fill="#666" />
       <circle cx="354" cy="118" r="12" fill="#fff" stroke="#c0392b" strokeWidth="4" />
     </>
+  )
+}
+
+/** Rynek z ratuszem; kolory ścian ratusza zmienia wizualizacja „różowego ratusza”. */
+function Rynek({ walls, tower }: { walls: string; tower: string }) {
+  return (
+    <>
+      <rect width="400" height="250" fill="#a9c9e4" />
+      <circle cx="340" cy="40" r="18" fill="#f6e3a1" />
+      {/* ratusz z wieżą */}
+      <rect x="160" y="70" width="80" height="120" fill={walls} />
+      <rect x="185" y="20" width="30" height="60" fill={tower} />
+      <path d="M180 22 l20 -18 l20 18 z" fill="#7d4f3a" />
+      <circle cx="200" cy="44" r="8" fill="#f4f1e8" stroke="#6b5b45" strokeWidth="2" />
+      <rect x="188" y="150" width="24" height="40" fill="#5b4636" />
+      {[0, 1].map((r) => [0, 1, 2].map((c) => <rect key={`r${r}${c}`} x={170 + c * 24} y={88 + r * 30} width="12" height="18" fill="#4a5560" />))}
+      {/* kamienice po bokach */}
+      <rect x="0" y="80" width="70" height="110" fill="#c9a77c" />
+      <rect x="70" y="95" width="70" height="95" fill="#e3b4a4" />
+      <rect x="260" y="90" width="70" height="100" fill="#9fb0a0" />
+      <rect x="330" y="75" width="70" height="115" fill="#d8c8a8" />
+      {[0, 1, 2, 3].map((k) => [0, 1].map((r) => <rect key={`k${k}${r}`} x={14 + k * 72 + (k > 1 ? 110 : 0)} y={104 + r * 32} width="14" height="18" fill="#4a5560" />))}
+      {/* bruk */}
+      <rect x="0" y="190" width="400" height="60" fill="#9a958c" />
+      <path d="M0 210 h400 M0 230 h400 M60 190 l-20 60 M140 190 l-10 60 M260 190 l10 60 M340 190 l20 60" stroke="#87827a" strokeWidth="2" />
+      {/* ławka i latarnia */}
+      <rect x="96" y="200" width="40" height="6" fill="#6b4a2f" />
+      <rect x="300" y="140" width="4" height="70" fill="#444" />
+      <circle cx="302" cy="138" r="7" fill="#f4e7b5" stroke="#444" strokeWidth="2" />
+    </>
+  
+  )
+}
+
+/** Wnętrze galerii handlowej z dwóch stron; `boar` = dzik biegnący między sklepami. */
+function Galeria({ boar, flip = false }: { boar: boolean; flip?: boolean }) {
+  return (
+    <g transform={flip ? 'translate(400 0) scale(-1 1)' : undefined}>
+      <rect width="400" height="250" fill="#e9e4da" />
+      {/* świetlik i antresola */}
+      <path d="M0 0 h400 v40 h-400 z" fill="#cfe3f1" />
+      <path d="M0 40 h400" stroke="#b9b2a5" strokeWidth="6" />
+      <rect x="0" y="40" width="400" height="56" fill="#d8d1c3" />
+      <path d="M0 96 h400" stroke="#9e978a" strokeWidth="3" />
+      {/* witryny sklepów */}
+      <rect x="10" y="108" width="110" height="92" fill="#f7f3ea" stroke="#8d8577" strokeWidth="3" />
+      <rect x="10" y="108" width="110" height="18" fill="#c0392b" />
+      <rect x="140" y="108" width="110" height="92" fill="#f7f3ea" stroke="#8d8577" strokeWidth="3" />
+      <rect x="140" y="108" width="110" height="18" fill="#2d5f8a" />
+      <rect x="270" y="108" width="120" height="92" fill="#f7f3ea" stroke="#8d8577" strokeWidth="3" />
+      <rect x="270" y="108" width="120" height="18" fill="#2e7d32" />
+      <rect x="30" y="140" width="30" height="50" fill="#d0c6b4" />
+      <rect x="170" y="140" width="50" height="40" fill="#d0c6b4" />
+      <rect x="300" y="150" width="60" height="40" fill="#d0c6b4" />
+      {/* posadzka */}
+      <rect x="0" y="200" width="400" height="50" fill="#bfb6a6" />
+      <path d="M0 225 h400 M80 200 l-30 50 M200 200 v50 M320 200 l30 50" stroke="#aaa192" strokeWidth="2" />
+      {/* ławka i donica */}
+      <rect x="250" y="208" width="60" height="8" fill="#6b4a2f" />
+      <circle cx="355" cy="205" r="14" fill="#4f8a3a" />
+      <rect x="345" y="210" width="20" height="18" fill="#8d6e4f" />
+      {boar && (
+        <g>
+          <ellipse cx="150" cy="214" rx="40" ry="20" fill="#4a3b2e" />
+          <path d="M112 206 l-18 8 l18 8 z" fill="#4a3b2e" />
+          <circle cx="116" cy="208" r="2" fill="#111" />
+          <path d="M98 216 q-4 2 -2 5" stroke="#eee" strokeWidth="2" fill="none" />
+          <path d="M130 230 v12 M150 232 v12 M170 230 v12 M185 228 v12" stroke="#3a2e24" strokeWidth="5" />
+          <path d="M188 206 q8 -4 8 4" stroke="#3a2e24" strokeWidth="3" fill="none" />
+        </g>
+      )}
+    </g>
   )
 }

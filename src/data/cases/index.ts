@@ -4,6 +4,11 @@ import { bonEnergetyczny } from './bon-energetyczny'
 import { kotyWTramwajach } from './koty-w-tramwajach'
 import { powodzKamieniec } from './powodz-kamieniec'
 import { burmistrzZrzut } from './burmistrz-zrzut'
+import { dzikWGalerii } from './dzik-w-galerii'
+import { oplataZaLawke } from './oplata-za-lawke'
+import { pumaPodMiastem } from './puma-pod-miastem'
+import { ratuszRozowy } from './ratusz-rozowy'
+import { zaginionaNastolatka } from './zaginiona-nastolatka'
 import { jutroBezLekcji } from './jutro-bez-lekcji'
 import { zakazGrillowania } from './zakaz-grillowania'
 
@@ -20,6 +25,12 @@ export const CASES: Case[] = [
   jutroBezLekcji,
   burmistrzZrzut,
   zakazGrillowania,
+  // etap 2, paczka 1 (PLAN_SPRAWY.md: 40, 41, 44, 45, 47)
+  pumaPodMiastem,
+  zaginionaNastolatka,
+  oplataZaLawke,
+  ratuszRozowy,
+  dzikWGalerii,
 ]
 
 export const CASE_BY_ID: Record<string, Case> = Object.fromEntries(CASES.map((c) => [c.id, c]))

@@ -38,7 +38,15 @@ export function SitePage({ page }: { page: WebPage }) {
           </Anchor>
         ))}
       </main>
-      <footer className="site-footer">© 2026 {site.name}</footer>
+      <footer className="site-footer">
+        © 2026 {site.name}
+        {site.footer?.map((f) => (
+          <span key={f.url}>
+            {' · '}
+            <Link url={f.url}>{f.label}</Link>
+          </span>
+        ))}
+      </footer>
     </div>
   )
 }

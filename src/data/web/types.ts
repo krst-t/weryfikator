@@ -56,6 +56,8 @@ export type Site = {
   /** podpis pod nazwą, np. „Oficjalny serwis miasta” */
   tagline?: string
   nav?: { label: string; url: string }[]
+  /** linki w stopce strony, np. schowana zakładka „O nas” */
+  footer?: { label: string; url: string }[]
 }
 
 /** Strona, na której Google Lens znalazł ten sam obraz. */

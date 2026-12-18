@@ -94,6 +94,7 @@ export const city: WebContent = {
       expires: '11.05.2027',
       registrant: 'Gmina Miejska Kamieniec Nadrzeczny',
       nameservers: ['ns1.kamieniec.gov.pl', 'ns2.kamieniec.gov.pl'],
+      anchors: { registrant: 'whois:kamieniec.gov.pl:registrant' },
     },
     {
       domain: 'kamieniec24.pl',

@@ -3,6 +3,11 @@ import type { ArtId, Attachment } from '../../game/types'
 import { bilety } from './bilety'
 import { bon } from './bon'
 import { burmistrz } from './burmistrz'
+import { dzik } from './dzik'
+import { lawka } from './lawka'
+import { puma } from './puma'
+import { ratusz } from './ratusz'
+import { zaginiona } from './zaginiona'
 import { grill } from './grill'
 import { lekcje } from './lekcje'
 import { city } from './city'
@@ -32,6 +37,11 @@ export const CASE_WEB: Record<string, WebContent> = {
   'jutro-bez-lekcji': lekcje,
   'burmistrz-zrzut': burmistrz,
   'zakaz-grillowania': grill,
+  'puma-pod-miastem': puma,
+  'zaginiona-nastolatka': zaginiona,
+  'oplata-za-lawke': lawka,
+  'ratusz-rozowy': ratusz,
+  'dzik-w-galerii': dzik,
 }
 
 /** Cała treść, także ukryta: do wyglądu serwisów i rozpoznawania znanych adresów. */
