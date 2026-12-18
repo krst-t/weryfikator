@@ -1,6 +1,5 @@
 /* ---------- serwisy-narzędzia w Edge: WHOIS, Wayback Machine, TinEye, Mapy Google, dane.gov.pl, profile ---------- */
 .svc { min-height: 100%; font: 14px/1.5 'Segoe UI', Arial, sans-serif; color: #202124; }
-.svc .evidence-mark { border-radius: 6px; }
 
 /* WHOIS (whois.com) */
 .wh { background: #f2f5f8; }
@@ -162,7 +161,7 @@
 .dg-facts dd { margin: 0; }
 .dg-table { display: grid; border: 1px solid #dfe3e8; border-radius: 4px; overflow: hidden; }
 .dg-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-top: 1px solid #eef0f3; }
-.dg-row > span:not(.evidence-mark-badge) { padding: 6px 10px; }
+.dg-row > span { padding: 6px 10px; }
 .dg-head { border-top: 0; background: #eef2f8; font-weight: 600; }
 .dg-note { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid #2b5aa0; background: #f3f6fb; }
 

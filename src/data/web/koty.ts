@@ -29,7 +29,7 @@ export const koty: WebContent = {
       title: 'O nas – Głos Absurdu',
       snippet: 'Głos Absurdu to serwis satyryczny. Wszystkie publikowane tu teksty są fikcyjne i powstają dla rozrywki.',
       keywords: ['glos', 'absurd', 'satyr', 'nas', 'redakc'],
-      evidence: 'koty-onas',
+      anchor: 'koty-onas',
     },
     {
       url: 'naszepetycje.pl/nie-dla-zakazu-kotow',
@@ -37,7 +37,7 @@ export const koty: WebContent = {
       date: '20 godz. temu',
       snippet: '2 tys. osób podpisało. Domagamy się natychmiastowego wycofania skandalicznego zakazu…',
       keywords: ['kot', 'tramwaj', 'zakaz', 'petyc', 'podpis', 'kamien'],
-      evidence: 'koty-petycja',
+      anchor: 'koty-petycja',
     },
   ],
   pages: [
@@ -84,7 +84,7 @@ export const koty: WebContent = {
       title: 'O nas – Głos Absurdu',
       blocks: [
         { t: 'h1', text: 'O nas' },
-        { t: 'p', text: 'Głos Absurdu to serwis satyryczny. Wszystkie publikowane tu teksty są fikcyjne i powstają dla rozrywki.', evidence: 'koty-onas' },
+        { t: 'p', text: 'Głos Absurdu to serwis satyryczny. Wszystkie publikowane tu teksty są fikcyjne i powstają dla rozrywki.', anchor: 'koty-onas' },
         { t: 'p', text: 'Podobieństwo do prawdziwych osób i wydarzeń jest zamierzone, ale nie należy go brać dosłownie.' },
       ],
     },
@@ -93,7 +93,7 @@ export const koty: WebContent = {
       title: 'Petycja: Nie dla zakazu kotów w tramwajach!',
       blocks: [
         { t: 'h1', text: 'Nie dla zakazu kotów w tramwajach!' },
-        { t: 'meta', text: '2 tys. podpisów · cel: 5 tys.', evidence: 'koty-petycja' },
+        { t: 'meta', text: '2 tys. podpisów · cel: 5 tys.', anchor: 'koty-petycja' },
         { t: 'p', text: 'Domagamy się natychmiastowego wycofania skandalicznego zakazu wprowadzania kotów do tramwajów w Kamieńcu Nadrzecznym!' },
         { t: 'note', text: 'Autorka petycji podaje jako źródło artykuł z serwisu glosabsurdu.pl.' },
       ],
@@ -133,7 +133,7 @@ export const koty: WebContent = {
       expires: '04.03.2027',
       registrant: 'Wydawnictwo Głos Absurdu sp. z o.o. (wydawca serwisu satyrycznego)',
       nameservers: ['ns1.regionhost.pl', 'ns2.regionhost.pl'],
-      evidence: { created: 'koty-whois', registrant: 'koty-whois' },
+      anchors: { created: 'koty-whois', registrant: 'koty-whois' },
     },
     {
       domain: 'naszepetycje.pl',

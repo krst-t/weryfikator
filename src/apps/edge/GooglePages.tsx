@@ -1,6 +1,6 @@
 import { useState, type DragEvent } from 'react'
 import { hostOf, search, siteOf } from '../../data/web'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 import { FILE_MIME } from '../../game/state'
 import { SearchGlyph } from '../../os/icons'
 import { Link } from './Link'
@@ -96,7 +96,7 @@ export function GoogleResults({ q }: { q: string }) {
               const site = siteOf(r.url)
               const path = r.url.slice(hostOf(r.url).length).split('/').filter(Boolean).join(' › ')
               return (
-                <EvidenceMark key={r.url} evidence={r.evidence} className="g-result">
+                <Anchor key={r.url} anchor={r.anchor} className="g-result">
                   <div className="g-result-site">
                     <span className="g-favicon" style={{ background: site.color }}>
                       {site.name[0]}
@@ -116,7 +116,7 @@ export function GoogleResults({ q }: { q: string }) {
                     {r.date && <span className="g-result-date">{r.date} — </span>}
                     {r.snippet}
                   </p>
-                </EvidenceMark>
+                </Anchor>
               )
             })}
           </>

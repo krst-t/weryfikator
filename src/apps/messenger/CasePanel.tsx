@@ -1,7 +1,9 @@
 import { useState, type DragEvent } from 'react'
-import { CASE_BY_ID } from '../../data/cases'
-import { EvidenceChip } from '../../game/EvidenceChip'
-import { currentCaseId, EVIDENCE_MIME, MAX_ATTACHED, useGame, VERDICTS } from '../../game/state'
+import { anchorsOf, CASE_BY_ID } from '../../data/cases'
+import { ClipCard } from '../../game/ClipCard'
+import { CLIP_MIME, currentCaseId, MAX_ATTACHED, useGame, VERDICTS } from '../../game/state'
+import { SnipIcon } from '../../os/icons'
+import { useOs } from '../../os/os'
 import type { Verdict } from '../../game/types'
 import { useShares } from '../../game/useShares'
 
@@ -46,8 +48,12 @@ function ActiveCase({ caseId }: { caseId: string }) {
   const elapsed = sent ? p.result!.elapsedMs : game.clock - p.startedAt
   const left = limit - elapsed
   const full = p.attached.length >= MAX_ATTACHED
+  const os = useOs()
+  // po wysłaniu pokazujemy to, co poszło z werdyktem
+  const attached = sent ? p.result!.sent.map((s) => s.clip) : p.attached.map((cid) => p.clips.find((c) => c.id === cid)!)
+  const folder = p.clips.filter((c) => !p.attached.includes(c.id))
 
-  const accepts = (e: DragEvent) => !sent && e.dataTransfer.types.includes(EVIDENCE_MIME)
+  const accepts = (e: DragEvent) => !sent && e.dataTransfer.types.includes(CLIP_MIME)
 
   return (
     <section
@@ -65,7 +71,7 @@ function ActiveCase({ caseId }: { caseId: string }) {
         setOver(false)
         if (!accepts(e)) return
         e.preventDefault()
-        game.attach(e.dataTransfer.getData(EVIDENCE_MIME))
+        game.attach(Number(e.dataTransfer.getData(CLIP_MIME)))
       }}
     >
       <div className="case-head">
@@ -96,24 +102,66 @@ function ActiveCase({ caseId }: { caseId: string }) {
 
       <div className="case-section">
         <h3>
-          Dowody <span>{p.attached.length}/{MAX_ATTACHED}</span>
+          Dowody do werdyktu <span>{attached.length}/{MAX_ATTACHED}</span>
         </h3>
-        <div className={`case-drop${p.attached.length ? '' : ' empty'}`}>
-          {p.attached.map((ev) =>
-            sent ? (
-              <EvidenceChip key={ev} id={ev} mode="sent" />
-            ) : (
-              <EvidenceChip key={ev} id={ev} mode="attached" onRemove={() => game.detach(ev)} />
-            ),
-          )}
+        <div className="case-drop">
+          {attached.map((clip) => (
+            <ClipCard key={clip.id} clip={clip} className="attached">
+              {!sent && (
+                <div className="clip-actions">
+                  <button onClick={() => game.detach(clip.id)}>Odłącz</button>
+                </div>
+              )}
+            </ClipCard>
+          ))}
           {!sent && !full && (
             <p className="case-drop-hint">
-              Przeciągnij tutaj dowody znalezione w narzędziach (Edge, Eksplorator plików). Wybierz najważniejsze, najwyżej {MAX_ATTACHED}.
+              {p.clips.length
+                ? `Przeciągnij tutaj wycinki z teczki albo kliknij „Dołącz”. Wybierz najważniejsze, najwyżej ${MAX_ATTACHED}.`
+                : 'Tu trafią wycinki, którymi uzasadnisz werdykt.'}
             </p>
           )}
         </div>
-        {import.meta.env.DEV && !sent && <DevEvidence caseId={caseId} />}
       </div>
+
+      {!sent && (
+        <div className="case-section">
+          <h3>
+            Teczka sprawy <span>{p.clips.length ? `${p.clips.length} wyc.` : ''}</span>
+          </h3>
+          {folder.length > 0 && (
+            <div className="case-folder">
+              {folder.map((clip) => (
+                <ClipCard
+                  key={clip.id}
+                  clip={clip}
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData(CLIP_MIME, String(clip.id))
+                    e.dataTransfer.effectAllowed = 'copy'
+                  }}
+                >
+                  <div className="clip-actions">
+                    <button className="primary" disabled={full} title={full ? `Werdykt ma już ${MAX_ATTACHED} dowody` : undefined} onClick={() => game.attach(clip.id)}>
+                      Dołącz
+                    </button>
+                    <button onClick={() => game.removeClip(clip.id)}>Usuń</button>
+                  </div>
+                </ClipCard>
+              ))}
+            </div>
+          )}
+          {p.clips.length === 0 && (
+            <p className="case-folder-hint">
+              Wytnij fragment ekranu, który według Ciebie uzasadnia werdykt. Wyciąć możesz wszystko, co widać na ekranie, w każdym oknie.
+            </p>
+          )}
+          <button className="case-snip" onClick={os.startSnip}>
+            <SnipIcon size={18} />
+            Nowy wycinek <kbd>Ctrl+Shift+S</kbd>
+          </button>
+          {import.meta.env.DEV && <DevEvidence caseId={caseId} />}
+        </div>
+      )}
 
       <div className="case-section">
         <h3>Werdykt</h3>
@@ -154,19 +202,29 @@ function ActiveCase({ caseId }: { caseId: string }) {
 }
 
 /**
- * Tylko w trybie deweloperskim: wszystkie dowody sprawy do przeciągnięcia.
- * Zastępują narzędzia (Edge, Eksplorator), dopóki ich nie ma.
+ * Tylko w trybie deweloperskim: dowody sprawy z kotwicami i przycisk, który dodaje
+ * wycinek trafiający w kotwicę bez szukania jej w narzędziach.
  */
 function DevEvidence({ caseId }: { caseId: string }) {
+  const game = useGame()
   const c = CASE_BY_ID[caseId]
   return (
     <details className="case-dev">
       <summary>Tryb deweloperski: dowody tej sprawy</summary>
-      <div className="evidence-list">
+      <ul>
         {c.evidence.map((e) => (
-          <EvidenceChip key={e.id} id={e.id} mode="source" />
+          <li key={e.id}>
+            {e.relevant ? '✔' : '✖'} {e.label} <code>{anchorsOf(e).join(', ')}</code>{' '}
+            <button
+              onClick={() =>
+                game.addClip({ anchor: anchorsOf(e)[0], source: { title: 'Tryb deweloperski' }, lines: [e.label], ratio: 3 })
+              }
+            >
+              wytnij
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </details>
   )
 }

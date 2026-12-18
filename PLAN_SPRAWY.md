@@ -1,6 +1,6 @@
 # Weryfikator: plan spraw i dowodów
 
-50 nowych spraw do akceptacji. Razem z 4 obecnymi daje to 54. Nic z tego nie jest jeszcze wdrożone.
+52 nowe sprawy do akceptacji (1–50 z pierwszej wersji oraz 51–52 dopisane przy przeglądzie). Razem z 4 obecnymi daje to 56. Narzędzie Wycinanie jest już w grze (sekcja 1, „Jak gracz zbiera dowody”), samych spraw jeszcze nie ma.
 
 **Jak oceniać:** przy każdej sprawie wystarczy dopisać `TAK`, `NIE` albo uwagę. Numery się nie zmienią, nawet jeśli coś odpadnie.
 
@@ -12,15 +12,65 @@
 |---|---|---|---|
 | ✔ | trafny | +30 | rozstrzyga sprawę albo mocno wspiera werdykt |
 | ○ | słaby | 0 | prawdziwy i na temat, ale sam niczego nie dowodzi; zajmuje jedno z 3 miejsc |
-| ✖ | błędny | −30 i spadek zaufania | nie na temat, z innej daty lub miejsca, albo prowadzi do złego wniosku |
+| ✖ | błędny | −20 i zaufanie −3 | nie na temat, z innej daty lub miejsca, albo prowadzi do złego wniosku |
+| – | wycinek bez dowodu | 0 | wycinek nie trafił w żadną kotwicę albo objął kilka naraz; zajmuje miejsce |
+
+- Każdy dowód liczy się raz. Dwa wycinki tego samego dowodu dają punkty tylko za pierwszy.
+- **Ustalone i wdrożone** (`EVIDENCE_POINTS` w `src/game/state.ts`): błędny dowód daje −20 i zaufanie −3. Jeden trafny i jeden błędny dowód wciąż dają plus, ale strzelanie na oślep się nie opłaca. Pierwotne −30 karało błąd mocniej, niż nagradzało trafienie, więc gracze baliby się dołączać cokolwiek.
+- Słaby dowód daje 0 punktów, ale po werdykcie gracz widzi, dlaczego jest słaby. Na tym polega różnica między nim a wycinkiem bez dowodu.
 
 ### Uczciwe haczyki
-1. Każdy haczyk ma uzasadnienie, które gracz widzi po werdykcie. Jeśli nie da się go napisać w jednym zdaniu, haczyk odpada.
-2. Opis dowodu jest neutralny. Nie zdradza, czy dowód jest dobry.
-3. Wszystkie trzy rodzaje wyglądają w narzędziach tak samo.
-4. Każda sprawa ma 8–12 dowodów, w tym 3–4 trafne, więc samo podświetlenie niczego nie podpowiada.
+1. Każdy haczyk ma uzasadnienie, które gracz widzi po werdykcie. Jeśli nie da się go napisać w jednym zdaniu, haczyk odpada. Trafne dowody też dostają jedno zdanie uzasadnienia, bo z feedbacku gracz ma się uczyć.
+2. Przed werdyktem gracz widzi tylko surowy wycinek. Opis dowodu i uzasadnienie pojawiają się w odpowiedzi szefowej, więc opis może wprost mówić, czego dowód dowodzi.
+3. Wszystkie trzy rodzaje wyglądają w narzędziach tak samo jak zwykła treść. Nic nie świeci i nic się nie podświetla.
+4. Każda sprawa ma 3–4 trafne, 1–2 słabe i co najmniej 2 błędne dowody. Obok nich jest zwykła treść bez kotwic, żeby strona nie składała się z samych dowodów.
 5. Ten sam typ dowodu raz jest trafny, a raz błędny. Street View nic nie wnosi w sprawie powodzi, ale rozstrzyga sprawę 20. Gracz musi myśleć, a nie zapamiętać „Street View = pułapka”.
-6. Do każdego werdyktu da się dojść co najmniej dwiema drogami.
+6. Do każdego werdyktu da się dojść co najmniej dwiema drogami. W praktyce znaczy to, że trafne dowody leżą w co najmniej dwóch różnych narzędziach.
+7. Wycinek dotyczy tego, co widać. Dowodem nie może być wniosek („nie wiadomo, kto to nagrał”). Dowodem jest fragment, z którego ten wniosek wynika (np. oznaczenie „Przekazana wiele razy”).
+
+### Teza i werdykty
+Każda sprawa ma **tezę**: jedno zdanie w wiadomości szefowej, np. „Sprawdź, czy ewakuacja naprawdę trwa”. Werdykt dotyczy tezy, a nie całego posta. Bez tego sprawy 13, 15, 19, 41 i 49 mają po dwie uczciwe odpowiedzi.
+
+| Werdykt | Kiedy | Granica |
+|---|---|---|
+| **Prawda** | teza zgadza się z faktami | także wtedy, gdy post ma usterki, np. złe zdjęcie (49) |
+| **Fałsz** | teza jest zmyślona albo materiał przerobiony | brak prawdziwego jądra; jeśli jest, to raczej Manipulacja |
+| **Manipulacja** | prawdziwy materiał, liczba albo przepis w fałszywym kontekście, z inną datą, przycięty albo ze złym wnioskiem | coś prawdziwego przekręcono |
+| **Oszustwo** | ktoś chce wyłudzić pieniądze, dane albo kliknięcie | ma pierwszeństwo przed Fałszem |
+| **Satyra** | źródło jawnie żartuje, ktoś wziął to na serio | musi być widać, gdzie źródło przyznaje się do żartu |
+| **Niepotwierdzone** | źródła jeszcze nie rozstrzygają | dowodem jest to, czego brakuje, i to, kto to bada |
+
+Sprawa, która leży blisko granicy dwóch werdyktów, musi mieć trafny dowód, który tę granicę rozstrzyga. Przykład: w sprawie 18 data z prawdziwych przepisów pokazuje, że to Manipulacja, a nie Fałsz.
+
+### Jak gracz zbiera dowody (Narzędzie Wycinanie, już w grze)
+Gracz wycina fragment ekranu: ikona nożyczek, Ctrl+Shift+S albo Print Screen. Wycinek trafia do teczki sprawy, a do werdyktu gracz dołącza z niej najwyżej 3. Gra sprawdza, czy wycinek objął niewidoczną **kotwicę** w treści. Kotwica musi zajmować co najmniej 25% wycinka, a wycinek musi objąć połowę kotwicy albo w 60% leżeć wewnątrz niej. Wycinek, który obejmuje dwie różne kotwice, jest za szeroki i nic nie wskazuje.
+
+Rodzaje kotwic:
+
+| Rodzaj | Co to jest | Stan | Sprawy |
+|---|---|---|---|
+| **Zwykła** | akapit, wynik wyszukiwania, wiersz rejestru, pole WHOIS albo metadanych | jest | większość |
+| **Obszar obrazu** | prostokąt na ilustracji, np. dłoń z sześcioma palcami | do zrobienia: kotwica w układzie rysunku (wycinek już przycina ilustracje) | 6, 32, 33, 40, 43, 46 |
+| **Warunkowa** | istnieje tylko w danym stanie narzędzia | do zrobienia | 2 (pasek z `xn--`), 8 (rozwinięte nagłówki), 14/29/32/33 (zatrzymana klatka), 19/22/31 (wynik kalkulatora), 12 (opinie posortowane po dacie), Street View i Wayback z wybraną datą |
+| **Brak** | widoczny komunikat „Brak wyników dla: …” z zapisanym zapytaniem albo cała treść wiadomości („nie ma linku”) | do zrobienia: komunikaty braku w narzędziach | 4, 9, 10, 21, 37, 43, powódź |
+| **Para** | dwa wycinki złączone w teczce, zajmują jedno miejsce | do zrobienia | 3 (nadawca kontra stara faktura), 25 (seria z posta kontra decyzja), 46 (cień kontra SunCalc) |
+
+Zasady kotwic:
+- Kotwica obejmuje najwyżej jeden akapit, wiersz albo wynik. Dowód trafny i błędny nie mogą leżeć w jednym akapicie, bo gracz nie zdoła wyciąć jednego bez drugiego.
+- Ten sam dowód może mieć kilka kotwic w różnych miejscach (np. wynik w Google i akapit na stronie). Wystarczy trafić w jedną.
+- Kotwice mają nazwy opisujące treść, a nie sprawę: `narzędzie:obiekt:pole`, np. `whois:paczkapunkt-doplata.top:created`. Sprawa przypisuje kotwicy ocenę, więc ta sama kotwica może mieć różne oceny w różnych sprawach.
+- Test przy każdej sprawie: każda kotwica z listy dowodów istnieje w treści, każdy trafny dowód da się znaleźć z poziomu narzędzi, a werdykt da się uzasadnić co najmniej dwiema drogami.
+
+### Zestaw spraw na jedną zmianę
+Zmiana ma 6 spraw. Dziś gra pilnuje tylko około 30% spraw prawdziwych. Trzeba dodać:
+- najwyżej 2 Oszustwa na zmianę, bo jest ich w puli najwięcej i gracz nauczyłby się, że „wszystko to wyłudzenie”;
+- co najmniej jedną sprawę spoza par Prawda/Oszustwo, czyli Satyrę, Niepotwierdzone albo Fałsz;
+- bez dwóch spraw z tym samym głównym haczykiem (według `tags`);
+- pierwsza sprawa jest łatwa, a trafny dowód leży w zwykłej wyszukiwarce, żeby gracz spokojnie nauczył się Wycinania.
+
+Czas na sprawę: łatwa 300 s, średnia 360 s, trudna 420 s. Tak jak w obecnych sprawach.
+
+Rozkład werdyktów w puli 56 spraw: Oszustwo 15, Prawda 13, Manipulacja 13, Fałsz 7, Satyra 4, Niepotwierdzone 4. Satyry i Niepotwierdzonych jest najmniej, dlatego dopisałem sprawy 51 i 52.
 
 ### Wzory haczyków
 - **Zła data:** prawdziwe, ale z innego czasu.
@@ -66,12 +116,27 @@ Na górze te, które odblokowują najwięcej spraw.
 
 Pozostałe sprawy korzystają z obecnych narzędzi. Przy zdjęciach potrzebne będą nowe ilustracje.
 
+### Strony w Edge, których brakowało w planie
+To nie są nowe narzędzia, tylko strony w symulowanym internecie. Bez nich część trafnych dowodów nie ma skąd pochodzić.
+
+| Strona | Co zawiera | Sprawy |
+|---|---|---|
+| **BIP miasta** | uchwały, protokoły i nagrania sesji rady, wydane pozwolenia | 29, 37, 44, 45, 48, 50, 51 |
+| **Serwis opinii o numerach telefonów** | zgłoszenia innych osób | 5 |
+| **Mapa nadajników (UKE)** | czynne nadajniki i ich technologia | 26 |
+| **RCB i IMGW** | alerty i ostrzeżenia z datą i obszarem | 10 |
+| **Pogoda kosmiczna i archiwum kamery miejskiej** | aktywność geomagnetyczna, obraz z danej godziny | 28, 52 |
+| **CKE** | informator maturalny | 38 |
+| **Komunikaty policji** | zatrzymania, odnalezienia, statystyki | 5, 31, 41, 42, 49 |
+
 ### Zmiany w obecnych elementach
 - Nowy werdykt **Oszustwo** („ktoś chce wyłudzić pieniądze albo dane”). Dziś takie sprawy trafiłyby do „Fałszu”, a to co innego.
 - Uzasadnienie przy każdym dowodzie i trzy poziomy oceny.
+- Teza sprawy w wiadomości szefowej (pole `claim` w sprawie).
 - Dowodem może być też: Street View, pojedyncza kopia w Wayback, wpis na profilu, każde pole WHOIS i metadanych.
 - Dowód może należeć do kilku spraw i w każdej mieć inną ocenę.
 - Strony główne miasta i portalu nie mogą podpowiadać rozwiązań spraw.
+- Wiele spraw toczy się w jednym internecie, więc wyszukiwarka nie może na jedno zapytanie zwracać dowodów kilku spraw naraz. Inaczej gracz wytnie dowód z cudzej sprawy, który u niego jest tylko „wycinkiem bez dowodu”. Wyniki trzeba wiązać ze sprawą w toku albo dobierać słowa kluczowe tak, żeby się nie nakładały.
 
 ## 3. Sprawy
 
@@ -87,16 +152,17 @@ SMS od „PaczkaPunkt”: „Paczka wstrzymana, dopłać 1,87 zł”, z linkiem 
 - ✖ SMS jest w tym samym wątku co prawdziwe wiadomości kuriera. *Nazwę nadawcy da się podrobić, telefon sam skleja wątek.*
 - ✖ Czytelniczka naprawdę czeka na paczkę. *W grudniu czeka prawie każdy, oszuści na to liczą.*
 
-#### 2. Bank z jedną obcą literą
+#### 2. Bank zapisany cyrylicą
 **Oszustwo** · trudna
-Mail „Potwierdź dane logowania” z linkiem do `bаnk-wierny.com`. Litera „а” pochodzi z cyrylicy. W mailu adres wygląda normalnie, a w pasku Edge zmienia się w `xn--…`.
+Mail „Potwierdź dane logowania” od zmyślonego banku Copa, z linkiem do `сора.com`. Wszystkie cztery litery pochodzą z cyrylicy (с, о, р, а). W mailu adres wygląda normalnie, a w pasku Edge zmienia się w `xn--…`, bo przeglądarka rozpoznaje nazwę udającą łacińską. Prawdziwy bank ma adres `copa.pl`.
+*Zmiana przy przeglądzie:* pierwsza wersja mieszała w jednej nazwie litery łacińskie z cyrylicą (`bаnk-wierny.com`). Nie wiadomo, czy rejestr `.com` przyjąłby taką nazwę. Nazwa w całości z cyrylicy jest pewniejsza, a dokumentacja Chromium wprost podaje, że przeglądarka pokaże ją jako `xn--…` (sekcja 6). Nazwę banku dobrałem tak, żeby dało się ją złożyć z liter cyrylicy.
 - ✔ Pasek adresu pokazuje `xn--…` zamiast nazwy banku.
 - ✔ WHOIS: domena ma 3 dni, a prawdziwa domena banku działa od 2001 roku.
 - ✔ Nagłówki: wiadomość nie przeszła kontroli SPF.
 - ○ Mail zaczyna się od „Szanowny Kliencie”, bez nazwiska.
 - ✖ Strona ma kłódkę i certyfikat. *Kłódka oznacza szyfrowane połączenie, a nie uczciwego właściciela.*
 - ✖ VirusTotal: 0 wykryć. *Nowej strony nikt jeszcze nie zgłosił.*
-- ✖ WHOIS prawdziwego banku jest w porządku. *Gracz sprawdził adres przepisany ręcznie, czyli inną domenę.*
+- ✖ WHOIS `copa.pl` jest w porządku. *Gracz sprawdził adres przepisany ręcznie, czyli inną domenę.*
 
 #### 3. Faktura za krzesła
 **Oszustwo** · trudna
@@ -121,7 +187,7 @@ Mail z księgarni internetowej: doszło do wycieku, zmień hasło. Czytelnik jes
 #### 5. „Mamo, to mój nowy numer”
 **Oszustwo** · łatwa
 Wiadomość z obcego numeru: telefon wpadł do wody, pilnie potrzebny kod BLIK na 900 zł.
-- ✔ Córka odebrała pod starym numerem i niczego nie wysyłała.
+- ✔ Czytelniczka dosłała rozmowę z córką pod starym numerem: córka niczego nie wysyłała i ma telefon. *Widać ją w Łączu z telefonem.*
 - ✔ Na stronie z opiniami o numerach ten numer ma 37 takich samych zgłoszeń.
 - ✔ Policja ostrzega przed identyczną treścią wiadomości.
 - ○ Numer działa od 2 dni.
@@ -160,13 +226,14 @@ Mail z groźbą i żądaniem bitcoinów. Wygląda, jakby przyszedł z własnego 
 
 #### 9. Stary telefon przestanie działać
 **Prawda** · średnia
-SMS od operatora: „W styczniu wyłączamy sieć 3G, sprawdź swój telefon”. Wnuczka uważa, że to naciąganie na nowy aparat.
-- ✔ Operator ma na stronie harmonogram wyłączania 3G.
+SMS od zmyślonego operatora do dziadka ze starszym smartfonem: „W styczniu wyłączamy w Twojej okolicy sieć 3G, sprawdź swój telefon”. Wnuczka uważa, że to naciąganie na nowy aparat.
+*Sprawdzone przy przeglądzie:* T-Mobile wyłączył 3G w 2023 roku, Orange pod koniec 2025, a Play i Plus wygaszają je w latach 2026–2027. SMS o 3G pod koniec 2026 roku jest więc wiarygodny. Wersja z 2G, którą proponowałem wcześniej, byłaby gorsza: dla 2G nie ma jeszcze konkretnych terminów.
+- ✔ Operator ma na stronie harmonogram wyłączania 3G z listą miejscowości.
 - ✔ Portal branżowy opisuje to samo i cytuje rzecznika operatora.
 - ✔ Wiadomość nie ma linku ani prośby o dane.
 - ○ SMS przyszedł z nazwy operatora. *Nazwę można podrobić, samo to nie wystarczy.*
 - ✖ Operator sprzedaje telefony na raty. *Ma w tym interes, ale to nie czyni informacji fałszywą.*
-- ✖ Artykuł o wyłączeniu 3G w innym kraju. *Dotyczy innej sieci.*
+- ✖ Artykuł z 2023 roku: „3G w Polsce już nie działa”. *Dotyczy innego operatora, który wyłączył je wcześniej. Każda sieć robi to w swoim terminie.*
 
 #### 10. Alert RCB przy bezchmurnym niebie
 **Prawda** · łatwa
@@ -205,7 +272,7 @@ Sklep „TechOkazja24” sprzedaje normalne telefony 35% taniej. Na stronie ma f
 
 #### 13. Brzydki sklep, uczciwy sprzedawca
 **Prawda** · średnia
-Czytelnik pyta, czy sklep z częściami do rowerów istnieje naprawdę: strona jak z 2008 roku, ocena tylko 3,6. Teza do sprawdzenia: „to legalnie działający sklep”.
+Czytelnik pyta, czy sklep z częściami do rowerów istnieje naprawdę: strona jak z 2008 roku, ocena tylko 3,6. **Teza:** „to legalnie działający sklep, który wysyła towar”. Nie oceniamy, czy jest dobry.
 - ✔ CEIDG: firma działa od 2009 roku pod tym samym adresem i NIP-em.
 - ✔ Wayback Machine ma kopie sklepu z 15 lat.
 - ✔ Opinie są rozłożone w czasie, a sklep odpowiada na skargi i oddaje pieniądze.
@@ -225,7 +292,7 @@ W nagraniu prezenter (postać zmyślona) obiecuje 8000 zł miesięcznie z wpłat
 
 #### 15. Słuchawki przecenione o 70%
 **Manipulacja** · średnia
-Post poleca promocję: „Z 899 zł na 269 zł, tylko dziś!”.
+Post poleca promocję: „Z 899 zł na 269 zł, tylko dziś!”. **Teza:** „to obniżka o 70%”. Sklep jest prawdziwy, chodzi o promocję.
 - ✔ Historia cen: przez ostatnie pół roku kosztowały 259–279 zł.
 - ✔ Kopia w Wayback Machine sprzed tygodnia: 259 zł.
 - ✔ Drobny druk na stronie: najniższa cena z 30 dni to 259 zł.
@@ -258,14 +325,14 @@ Poruszający post ze zdjęciem dziecka i numerem konta. 200 tys. zł potrzebne �
 Post wzywa do wypłacenia oszczędności, zanim gotówka „zniknie”.
 - ✔ Przepisy UE wprowadzają limit 10 tys. euro na płatność gotówką u przedsiębiorcy, a nie zakaz.
 - ✔ Limit nie obejmuje rozliczeń między osobami prywatnymi.
-- ✔ Zaczyna obowiązywać 10 lipca 2027 roku, więc data w poście ma źródło w prawdziwych przepisach.
+- ✔ Zaczyna obowiązywać 10 lipca 2027 roku, więc data w poście ma źródło w prawdziwych przepisach. *Ten dowód odróżnia Manipulację od Fałszu.*
 - ○ Autor posta sprzedaje złote monety. *Ma interes, ale to nie obala tezy.*
 - ✖ Sklep w Szwecji nie przyjmuje gotówki. *To decyzja sklepu w innym kraju.*
 - ✖ Dane o spadku płatności gotówką w Polsce. *Pokazują zwyczaje, a nie przepisy.*
 
 #### 19. Paragon grozy: 486 zł za rybę
 **Manipulacja** · łatwa
-Zdjęcie dołu paragonu z nadmorskiej smażalni. „Za jedną rybę z frytkami!”
+Zdjęcie dołu paragonu z nadmorskiej smażalni. „Za jedną rybę z frytkami!” **Teza:** „486 zł zapłacono za jedną porcję”.
 - ✔ Pełny paragon z komentarza pod postem: 4 obiady, napoje i desery.
 - ✔ Menu na stronie smażalni: porcja z frytkami kosztuje 62 zł.
 - ✔ Kalkulator: suma pozycji zgadza się z kwotą, czyli około 120 zł na osobę.
@@ -277,8 +344,8 @@ Zdjęcie dołu paragonu z nadmorskiej smażalni. „Za jedną rybę z frytkami!�
 **Oszustwo** · średnia
 Ogłoszenie w świetnej cenie. Właściciel jest „w Norwegii” i prosi o 1500 zł zaliczki przed oglądaniem.
 - ✔ TinEye: zdjęcia pochodzą z oferty hotelu w Portugalii.
-- ✔ Street View: pod tym numerem stoi hala magazynowa. *Tu Street View się liczy, bo budynek nie zamienia się w blok.*
-- ✔ Dane GUS i inne ogłoszenia: takie mieszkania kosztują tu 2000–2300 zł.
+- ✔ Street View: pod tym numerem stoi hala magazynowa, a ogłoszenie opisuje „kamienicę z 1930 roku”. *Tu Street View się liczy: zdjęcie ma rok, a kamienica w tym czasie nie powstaje.*
+- ✔ Inne ogłoszenia z tej dzielnicy: podobne mieszkania kosztują 2000–2300 zł. *Zmiana przy przeglądzie: wcześniej źródłem był GUS, ale GUS nie podaje cen najmu w miastach.*
 - ○ Właściciel nie chce rozmowy wideo.
 - ✖ Przysłał skan dowodu osobistego. *Często jest skradziony innej ofierze.*
 - ✖ Ulica istnieje na mapie. *Ulica tak, mieszkanie nie.*
@@ -295,15 +362,16 @@ Reklama kropli z cytatem „doktora Wolskiego” i hasłem „zarejestrowany w G
 - ✖ Produkt naprawdę figuruje w rejestrze GIS. *To zgłoszenie producenta, a nie potwierdzenie działania.*
 - ✖ Badanie o wpływie cynamonu na cukier. *Dotyczy innej substancji i 20 osób.*
 
-#### 22. „60% chorych w szpitalu było zaszczepionych”
+#### 22. „60% zabitych kierowców miało zapięte pasy”
 **Manipulacja** · trudna
-Wykres ma dowodzić, że szczepionka na grypę szkodzi seniorom. Liczba jest prawdziwa, wniosek nie.
-- ✔ W tej grupie wiekowej zaszczepiło się 85% osób, więc 60% to mniej, niż wynikałoby z przypadku.
-- ✔ Kalkulator: w przeliczeniu na 1000 osób niezaszczepieni trafiali do szpitala prawie 4 razy częściej.
+Grafika z raportu policji w powiecie ma dowodzić, że pasy nie ratują życia: „Większość zabitych była zapięta!”. Liczba jest prawdziwa, wniosek nie.
+*Zmiana przy przeglądzie:* w pierwszej wersji chodziło o szczepionkę na grypę i 85% zaszczepionych seniorów. W Polsce na grypę szczepi się około 16% seniorów, a danych dla domów opieki nie znalazłem, więc liczba byłaby zmyślona. Pasy zapina około 95% kierowców (KRBRD), więc ten sam błąd rozumowania stoi na prawdziwych danych. Przy okazji sprawa nie dotyka szczepień, przy których zmyślona statystyka mogłaby zaszkodzić.
+- ✔ Badanie KRBRD: pasy zapina około 95% kierowców, więc 60% to dużo mniej, niż wynikałoby z przypadku.
+- ✔ Kalkulator: w przeliczeniu na 1000 kierowców niezapięci giną ponad 12 razy częściej (40/5 wobec 60/95).
 - ✔ Autorzy raportu piszą wprost, że taki wniosek jest błędny.
-- ○ Dane dotyczą jednego województwa.
+- ○ Dane dotyczą jednego powiatu i jednego roku.
 - ✖ Raport potwierdza 60%. *Nikt nie kwestionuje liczby, tylko wniosek.*
-- ✖ Wpis: „zaszczepiłem się i byłem chory”. *Jeden przypadek niczego nie pokazuje.*
+- ✖ Wpis kierowcy: „pas złamał mi żebra”. *Jeden przypadek niczego nie pokazuje, a bez pasa obrażenia byłyby zwykle cięższe.*
 
 #### 23. Naukowcy: czekolada odchudza
 **Manipulacja** · średnia
@@ -340,7 +408,7 @@ Zdjęcie pudełka i tekst: „Sprawdź serię, lek wycofany!”. Nazwa leku jest
 **Fałsz** · łatwa
 Zdjęcie martwych ptaków na ulicy i maszt w tle.
 - ✔ TinEye: zdjęcie zrobiono za granicą w Nowy Rok 2021, po pokazie fajerwerków.
-- ✔ Dane UKE: w tym miejscu nie ma czynnego nadajnika 5G.
+- ✔ Mapa nadajników UKE: maszt na zdjęciu ma tylko nadajniki LTE, 5G w tym miejscu nie działa.
 - ✔ Powiatowy weterynarz nie miał takiego zgłoszenia.
 - ○ Post ma tylko jedno zdjęcie i nie podaje ulicy.
 - ✖ W Kamieńcu naprawdę stoi maszt. *Istnienie masztu nie dowodzi wpływu na ptaki.*
@@ -351,7 +419,7 @@ Zdjęcie martwych ptaków na ulicy i maszt w tle.
 „W szpitalu zamknęli oddział, nieznany wirus, media milczą”.
 - ✔ Szpital potwierdza wstrzymanie odwiedzin, ale nie podaje przyczyny.
 - ✔ Sanepid: „trwają badania, wyniki jutro”.
-- ✔ Nie wiadomo, kto nagrał wiadomość.
+- ✔ Głosówka ma oznaczenie „Przekazana wiele razy”, a osoba, która ją wysłała, pisze: „dostałam od znajomej”. *Nie wiadomo, kto ją nagrał. Zmiana przy przeglądzie: wcześniej dowodem był sam wniosek, którego nie da się wyciąć.*
 - ○ Portal Kamieniec24 cytuje samą głosówkę. *To echo, a nie źródło.*
 - ✖ Ta sama treść krążyła w 2020 roku w innym mieście. *Tamta była fałszywa, ale tu odwiedziny naprawdę wstrzymano.*
 - ✖ W szpitalu brakuje pielęgniarek, pisze portal. *Nie na temat.*
@@ -421,8 +489,9 @@ Nocny film z rakietami, podpisany nazwą miasta objętego wojną. To fragment gr
 
 #### 34. Wybory przez dwa dni
 **Fałsz** · łatwa
-Grafika z logo komisji: „Z powodu frekwencji wyborcy Wspólnego Kierunku głosują w poniedziałek”. Partia i wybory są zmyślone.
-- ✔ PKW: głosowanie trwa jeden dzień, w niedzielę.
+Grafika z logo komisji: „W wyborach do Sejmu w 2027 roku wyborcy Wspólnego Kierunku głosują w poniedziałek, z powodu frekwencji”. Partia jest zmyślona.
+*Zmiana przy przeglądzie:* w pierwszej wersji wybory były nieokreślone. Trybunał Konstytucyjny w 2011 roku uznał dwudniowe głosowanie za niezgodne z konstytucją tylko w wyborach do Sejmu, Senatu i na prezydenta. W wyborach samorządowych i do Parlamentu Europejskiego je dopuścił. Dlatego sprawa dotyczy wyborów do Sejmu.
+- ✔ PKW: wybory do Sejmu odbywają się w jednym dniu, wolnym od pracy, dla wszystkich wyborców tak samo.
 - ✔ Na stronie komisji nie ma takiej grafiki, a jej logo jest stare.
 - ✔ Komunikat dementujący grafikę.
 - ○ Opublikowało ją anonimowe konto.
@@ -486,14 +555,15 @@ Uczniowie rozsyłają zrzut z dziennika: awaria ogrzewania, szkoła zamknięta. 
 Rozmazane zdjęcie dużego kota na skraju lasu.
 - ✔ Plik jest oryginalny i z wczoraj, ale zwierzę ma na nim kilkadziesiąt pikseli.
 - ✔ Leśnicy: ślady są niewyraźne, ustawiono fotopułapki.
-- ✔ Na zdjęciu nie ma nic, z czym można porównać wielkość zwierzęcia.
+- ✔ Gmina i policja nie mają innych zgłoszeń z tej okolicy. *Brak drugiego świadka. Tu „cisza” się liczy, bo wspiera werdykt Niepotwierdzone, a nie Fałsz.*
 - ○ Przyrodnik: „to może być duży kot domowy”. *Sam zaznacza, że nie ma pewności.*
+- ○ Na zdjęciu nie ma nic, z czym można porównać wielkość zwierzęcia. *Kotwica na całym zdjęciu. Słaby, bo to obserwacja gracza, a nie źródło.*
 - ✖ W pobliskim zoo nie brakuje pumy. *Mogła uciec komuś innemu, to nie wyklucza.*
 - ✖ W 2021 roku widziano pumę 300 km dalej. *Inny czas i miejsce.*
 
 #### 41. Zaginęła piętnastolatka
 **Manipulacja** · łatwa
-Poruszający apel ze zdjęciem i numerem telefonu. 30 tys. udostępnień.
+Poruszający apel ze zdjęciem i numerem telefonu. 30 tys. udostępnień. **Teza:** „dziewczyna jest teraz zaginiona”. Dane osoby są zmyślone, a ilustracja nie przedstawia prawdziwego dziecka.
 - ✔ Policja: dziewczyna odnalazła się w marcu 2023 roku.
 - ✔ Pierwszy apel opublikowano w marcu 2023, nowy post nie ma daty.
 - ✔ Rodzina prosi, żeby go nie udostępniać.
@@ -525,8 +595,9 @@ Zdjęcie: 90-letni piekarz i ogromny koń z chleba. „Nikt mi nie pogratulował
 #### 44. Opłata za siedzenie na ławce
 **Satyra** · średnia
 Portal „Wieści z Powiatu” podaje na serio: 2 zł za każde 15 minut na rynku.
-- ✔ Ten sam tekst ukazał się dzień wcześniej w Głosie Absurdu.
-- ✔ Głos Absurdu w zakładce „O nas” pisze, że jest satyryczny.
+*Zmiana przy przeglądzie:* źródłem był Głos Absurdu, czyli ten sam serwis co w obecnej sprawie z kotami. Gracz, który go pamięta, rozwiązałby sprawę bez sprawdzania. Teraz to „Kurier Bzdurny”, który zakładkę „O nas” ma schowaną w stopce.
+- ✔ Ten sam tekst ukazał się dzień wcześniej w Kurierze Bzdurnym.
+- ✔ Kurier Bzdurny w stopce, w zakładce „O nas”, pisze, że jest satyryczny.
 - ✔ „Cytowany” urzędnik to dr inż. Siedzisław Ławecki, w urzędzie nie ma takiej osoby.
 - ○ W uchwałach miasta nie ma takiej opłaty.
 - ✖ „Wieści z Powiatu” to zwykły portal od 2015 roku. *Prawdziwy portal też może przepisać żart.*
@@ -574,7 +645,8 @@ Zdjęcie: dzik biega między sklepami. „Na pewno AI”.
 
 #### 49. Bomba na budowie, ewakuacja 2000 osób
 **Prawda** · trudna
-Informacja jest prawdziwa, ale zdjęcie w poście pochodzi z innego miasta. Gracz ocenia tezę: „trwa ewakuacja”.
+Informacja jest prawdziwa, ale zdjęcie w poście pochodzi z innego miasta. **Teza:** „trwa ewakuacja”.
+*Uwaga przy przeglądzie:* to odwrotność powodzi (stare zdjęcie, a tam werdykt Manipulacja). Odpowiedź szefowej musi wprost wyjaśnić różnicę: w powodzi zdjęcie było jedynym dowodem tezy, tutaj teza ma niezależne potwierdzenie. Tej sprawy nie losujemy na tej samej zmianie co powódź, bo wyglądałyby na sprzeczne.
 - ✔ Komunikat miasta z dziś: lista ulic i miejsc zbiórki.
 - ✔ Policja i wojsko potwierdzają znalezienie niewybuchu.
 - ✔ Przewoźnik zmienił trasy autobusów z powodu ewakuacji.
@@ -592,20 +664,49 @@ Ulotka wygląda podejrzanie podobnie do fałszywego bonu energetycznego.
 - ✖ Ostrzeżenie urzędu przed fałszywym bonem. *Dotyczy innego programu.*
 - ✖ „Nikt nie daje pieniędzy za darmo”. *To przeczucie, a nie dowód.*
 
+### F. Dopisane przy przeglądzie
+
+#### 51. Zakaz grillowania w parzyste weekendy
+**Satyra** · średnia
+Zrzut ekranu wpisu „Urzędu Miasta Kamieniec”: od kwietnia zakaz grillowania na balkonach w parzyste weekendy. Krąży po grupach osiedlowych, a ludzie dzwonią do urzędu. **Teza:** „miasto wprowadza taki zakaz”.
+Czego uczy: zrzut ekranu ucina opis konta. W sprawach 44 i 45 żart zdradza portal albo data, tutaj profil.
+- ✔ Opis profilu, którego zrzut nie pokazuje: „Konto parodiujące, niezwiązane z Urzędem Miasta”.
+- ✔ Prawdziwy profil urzędu ma inną nazwę użytkownika i działa od 2011 roku. Parodia działa od 2023 roku.
+- ✔ Inne wpisy parodii to oczywiste żarty, np. „rynek zostanie przemianowany na Plac Gołębi”.
+- ○ W BIP nie ma takiej uchwały. *Pasuje, ale brak uchwały nie mówi, że to żart, a nie fałszywka.*
+- ✖ Na zrzucie jest herb i nazwa urzędu. *Pozory oficjalności: parodia używa ich celowo.*
+- ✖ Radny skomentował wpis z oburzeniem. *Reakcja polityka nie potwierdza, że zakaz istnieje.*
+
+#### 52. Meteoryt spadł pod Kamieńcem
+**Niepotwierdzone** · średnia
+Nagranie z kamery samochodowej: jasny błysk nad lasem. Post: „Meteoryt spadł pod Kamieńcem, szukajcie kamieni!”. **Teza:** „meteoryt spadł pod Kamieńcem”.
+Czego uczy: zjawisko jest prawdziwe, ale wniosek jeszcze nie. Różnica między Niepotwierdzonym a Manipulacją: wniosek nie jest fałszywy, tylko niesprawdzony.
+- ✔ Sieć kamer bolidowych zarejestrowała tej nocy jasny bolid nad regionem. Wyliczony tor kończy się „w promieniu 30 km”.
+- ✔ Astronomowie z obserwatorium piszą: „spadek możliwy, poszukiwania trwają, nie znaleziono fragmentów”.
+- ✔ Godzina na nagraniu zgadza się z godziną bolidu, więc nagranie jest prawdziwe, ale nie pokazuje miejsca spadku.
+- ○ Kilka osób z innych miast też widziało błysk. *Potwierdza bolid, a nie spadek pod Kamieńcem.*
+- ✖ Zdjęcie „meteorytu” znalezionego w polu. *Zwykły kamień, nie wiadomo skąd. Lens znajduje go w sklepie ogrodniczym.*
+- ✖ Wykrywacz AI: „nagranie prawdziwe w 88%”. *Nawet gdyby był pewny, nagranie nie pokazuje miejsca spadku.*
+- *Nauka: prawdziwe nagranie nie potwierdza każdego wniosku, który ktoś do niego dopisał.*
+
 ## 4. Obecne 4 sprawy: do poprawy
 
+- **Wszystkie cztery** mają dziś po 3–4 dowody i nie spełniają zasady 4 (3–4 trafne, 1–2 słabe, co najmniej 2 błędne). Każdej trzeba dopisać słabe i błędne dowody, a do tego tezę w wiadomości szefowej.
 - **Powódź:** Street View ul. Rynkowej jako błędny dowód. Zdjęcie z sierpnia 2025 nie mówi nic o ostatniej nocy. Profil Grzegorza Wolnego jako słaby. Odczyt wodowskazu z 17.12 jako trafny.
 - **Powódź, metadane:** Facebook usuwa metadane ze zdjęć, więc plik z posta nie może mieć daty wykonania. Datę pokaże oryginał z artykułu Kamieniec24.
+- **Powódź, opis dowodu:** dowód „Brak informacji o powodzi w mediach i komunikatach służb” ma kotwice na komunikacie urzędu o stanie rzeki. Gracz wycina komunikat, a w odpowiedzi szefowej czyta o „braku informacji”. Opis trzeba zmienić na „Komunikat urzędu: stan rzeki poniżej ostrzegawczego, brak podtopień”.
 - **Bon:** werdykt zmieni się na „Oszustwo”. Dojdą błędne dowody, np. kłódka i prawdziwy dodatek mieszkaniowy.
 - **Bilety:** uchwała ma datę 28.11.2026, czyli sobotę. Zmiana na czwartek 26.11.2026.
 - **Koty:** petycja zostaje błędnym dowodem. Dojdzie prawdziwy regulamin przewozu zwierząt jako trafny.
+- **Nazwy kotwic:** dziś mają takie same nazwy jak dowody (`powodz-news`). Przy poprawkach zmieniamy je na nazwy opisujące treść (`google:kamieniec.gov.pl/komunikaty/sytuacja-hydrologiczna`) i wpisujemy w `anchors` dowodu.
 
 ## 5. Kolejność prac
 
-1. **Mechanika:** uzasadnienia, trzy poziomy, werdykt „Oszustwo”, dowody w nowych miejscach, test sprawdzający, czy każdy dowód da się znaleźć. Poprawa 4 obecnych spraw.
-2. **Sprawy bez nowych narzędzi:** 16, 17, 20, 26, 27, 34, 36–42, 44, 45, 47–50.
-3. **Poczta, telefon, CERT i VirusTotal** oraz sprawy 1, 2, 4–6, 8–10 (z dekoderem QR i bazą wycieków).
-4. **Sklepy i pieniądze:** Trustpilot, rejestry firm, wykaz VAT, historia cen, biblioteka reklam, sprawy 3, 7, 11–13, 15, 18, 19.
+0. **Zrobione:** Narzędzie Wycinanie, teczka sprawy, niewidoczne kotwice, ocena każdego wycinka w odpowiedzi szefowej.
+1. **Mechanika:** uzasadnienia, trzy poziomy, punkty z sekcji 1, werdykt „Oszustwo”, teza sprawy, zasady losowania zmiany, wyniki wyszukiwania tylko dla sprawy w toku, kotwice „brak” i „obszar obrazu”, dowody w nowych miejscach, test sprawdzający, czy każdy dowód da się znaleźć. Poprawa 4 obecnych spraw.
+2. **Sprawy bez nowych narzędzi:** 16, 17, 20, 26, 27, 34, 36–42, 44, 45, 47–52.
+3. **Poczta, telefon, CERT i VirusTotal** oraz sprawy 1, 2, 4–6, 8–10 (z dekoderem QR i bazą wycieków). Tu dochodzi kotwica warunkowa (pasek adresu, nagłówki).
+4. **Sklepy i pieniądze:** Trustpilot, rejestry firm, wykaz VAT, historia cen, biblioteka reklam, sprawy 3, 7, 11–13, 15, 18, 19. Tu dochodzi para wycinków (sprawa 3).
 5. **Zdrowie, liczby i wideo:** pozostałe narzędzia i sprawy 14, 21–25, 28–33, 35, 43, 46.
 
 Po każdym etapie gra działa i da się w nią grać.
@@ -614,10 +715,18 @@ Po każdym etapie gra działa i da się w nią grać.
 
 Sprawdzone 17.12.2026. Przed wdrożeniem danej sprawy trzeba jeszcze raz sprawdzić szczegóły.
 
-- Edge i Chrome pokazują adres mieszający alfabet łaciński z cyrylicą jako `xn--…`: [zasady Chromium](https://chromium.googlesource.com/chromium/src/+/main/docs/idn.md). Według [NASK](https://dns.pl/en/IDN) nazwa w `.pl` musi używać jednego zestawu znaków, dlatego w sprawie 2 jest `.com`. Nie sprawdziłem, czy rejestr `.com` przyjąłby taką nazwę.
+- Edge i Chrome pokazują jako `xn--…` adres mieszający alfabety, a także nazwę w całości z cyrylicy udającej łacinkę, jeśli końcówka nie jest cyrylicka ani typowa dla stron w cyrylicy (`.ru`, `.ua` itp.). Dokumentacja podaje przykład `аррӏе.com` → `xn--80ak6aa92e.com`, a litery с, о, р, а są na liście liter udających łacinkę: [zasady Chromium](https://chromium.googlesource.com/chromium/src/+/main/docs/idn.md). Według [NASK](https://dns.pl/en/IDN) nazwa w `.pl` musi używać jednego zestawu znaków, dlatego w sprawie 2 jest `.com`.
+- Wyłączanie 3G (sprawa 9): T-Mobile w 2023, Orange pod koniec 2025, Play i Plus w latach 2026–2027. Dla 2G nie ma jeszcze konkretnych terminów: [Benchmark](https://www.benchmark.pl/aktualnosci/orange-koniec-3g-t-mobile-play-plus.html), [Spider's Web o Plusie](https://spidersweb.pl/2026/05/plus-3g-koniec-data-ogloszenie-lte-5g.html), [Telepolis o 2G](https://www.telepolis.pl/wiadomosci/t-mobile-wylaczy-im-zasieg-znamy-date).
+- Najniższa cena z 30 dni przed obniżką (sprawa 15) obowiązuje w sklepach internetowych i stacjonarnych, a UOKiK karze za jej złe podawanie. Wyjątek: produkt sprzedawany w obniżonej cenie przez całe 30 dni: [PARP](https://www.parp.gov.pl/component/content/article/86157:oznaczenie-obnizek-cen-w-jaki-sposob-zrobic-to-poprawidlowo), [Prawo.pl](https://www.prawo.pl/biznes/implementacja-dyrektywy-omnibus,519842.html).
+- Pasy bezpieczeństwa (sprawa 22): według badania KRBRD z 2015 roku zapina je 95% kierowców i 96% pasażerów z przodu: [KRBRD](https://www.krbrd.gov.pl/nowe-dane-dot-stosowania-pasow-bezpieczenstwa-w-polsce/?print=pdf). Nowszych danych nie znalazłem. Na grypę szczepi się około 16% seniorów, dlatego sprawa nie dotyczy już szczepień: [mp.pl](https://www.mp.pl/szczepienia/aktualnosci/353785,szczepienia-seniorow-na-co-nas-stac).
+- Głosowanie dwudniowe (sprawa 34): wyrok TK K 9/11 z 20 lipca 2011 r. uznał je za niezgodne z konstytucją w wyborach do Sejmu, Senatu i na prezydenta, a dopuścił w samorządowych i do Parlamentu Europejskiego: [Dz.U. 2011 nr 149 poz. 889](https://eli.gov.pl/eli/DU/2011/889/ogl/pol/pdf), [Wprost](https://www.wprost.pl/254092).
+- Biała lista VAT (sprawa 3): płatność powyżej 15 000 zł na konto spoza wykazu oznacza utratę kosztu podatkowego i solidarną odpowiedzialność za VAT. Konto sprawdza się po NIP w wyszukiwarce Ministerstwa Finansów: [EY](https://www.ey.com/pl_pl/insights/tax/biala-lista-podatnikow-vat-co-to-jest), [ifirma](https://www.ifirma.pl/blog/biala-lista-podatnikow-vat-zasady-obowiazki-przedsiebiorcow-platnosci-i-konsekwencje/).
+- Facebook usuwa ze zdjęć większość metadanych, w tym datę, aparat i GPS. Zostawia tylko niektóre pola o prawach autorskich: [IPTC](https://iptc.org/news/what-does-facebook-do-with-your-photo-metadata/). W Niemczech sąd w 2016 roku nakazał zachowywać EXIF, ale gra dzieje się w Polsce: [Benchmark](https://www.benchmark.pl/facebook-w-niemczech-usuwanie-metadanych-ze-zdjec-bezprawne-7263453981590081a).
 - Limit gotówki 10 tys. euro od 10 lipca 2027: [Money.pl](https://www.money.pl/finanse/nowy-limit-gotowkowy-w-ue-czasu-zostalo-coraz-mniej-7290414622501152a.html), [Gazeta Prawna](https://www.gazetaprawna.pl/biznes/finanse-i-gospodarka/artykuly/11283308,unia-ukroci-popularny-proceder-czy-to-koniec-transakcji-gotowkowych-w.html).
 - Przelewy na zbiórkę internetową nie wymagają zgłoszenia: [Warszawa 19115](https://warszawa19115.pl/-/zbiorki-publiczne), [Infor](https://www.infor.pl/prawo/nowosci-prawne/703167,Zbiorka-publiczna-online.html).
 - Zgłaszanie SMS-ów na 8080 i lista ostrzeżeń: [gov.pl](https://www.gov.pl/web/baza-wiedzy/coraz-wiecej-prob-wyludzenia-przez-tzw-falszywe-sms-y-zachowaj-czujnosc).
 - Suplement to żywność i nie wymaga pozwolenia: [Sanepid Lublin](https://www.gov.pl/web/wsse-lublin/suplementy-diety).
 
-Reszta opiera się na wiedzy ogólnej i nie była sprawdzana w źródłach, np. usuwanie metadanych przez Facebooka, termin wyborów i zasady wykazu VAT.
+Pozostałe szczegóły dotyczą zmyślonych osób, firm i miejsc albo wiedzy ogólnej. Przed wdrożeniem każdej sprawy trzeba jeszcze sprawdzić w źródłach to, co mówi o prawdziwych instytucjach i przepisach.
+
+Daty w planie sprawdziłem w kalendarzu: 17.12.2026 to czwartek, 28.11.2026 to sobota, 26.11.2026 to czwartek. Rachunki w sprawach 22 (40/5 wobec 60/95, czyli ponad 12 razy częściej) i 31 (z 1 do 4, czyli +300%) się zgadzają.

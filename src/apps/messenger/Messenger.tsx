@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { CASE_BY_ID } from '../../data/cases'
-import { EvidenceChip } from '../../game/EvidenceChip'
+import { ClipCard } from '../../game/ClipCard'
 import { BOSS, useGame, verdictLabel, type ChatMessage } from '../../game/state'
 import { fmtTime } from '../../os/useClock'
 import { USER_NAME } from '../../os/user'
@@ -196,10 +196,10 @@ function BossMessage({ m }: { m: ChatMessage }) {
           <p>
             Mój werdykt: <b>{verdictLabel(r.verdict)}</b>
           </p>
-          {r.evidence.length ? (
-            <div className="evidence-list">
-              {r.evidence.map((id) => (
-                <EvidenceChip key={id} id={id} mode="sent" />
+          {r.sent.length ? (
+            <div className="clip-list">
+              {r.sent.map(({ clip }) => (
+                <ClipCard key={clip.id} clip={clip} />
               ))}
             </div>
           ) : (
@@ -230,14 +230,30 @@ function Feedback({ caseId, time }: { caseId: string; time: number }) {
           </span>
         </div>
         <p>{c.explanation}</p>
-        {r.evidence.length > 0 && (
-          <div className="evidence-list">
-            {r.evidence.map((id) => (
-              <EvidenceChip key={id} id={id} mode="sent" judged />
-            ))}
+        {r.sent.length > 0 && (
+          <div className="clip-list">
+            {r.sent.map((s) => {
+              const e = s.evidence ? c.evidence.find((x) => x.id === s.evidence) : undefined
+              const kind = !e || s.repeat ? 'none' : e.relevant ? 'good' : 'bad'
+              return (
+                <ClipCard key={s.clip.id} clip={s.clip} className={`judged ${kind}`}>
+                  <p className="clip-judge">
+                    {!e ? (
+                      'Ten wycinek niczego nie dowodzi w tej sprawie.'
+                    ) : s.repeat ? (
+                      'Ten sam dowód co w innym wycinku, liczy się raz.'
+                    ) : (
+                      <>
+                        <b>{e.relevant ? 'Trafny dowód' : 'Fałszywy trop'}:</b> {e.label}
+                      </>
+                    )}
+                  </p>
+                </ClipCard>
+              )
+            })}
           </div>
         )}
-        {r.correct && r.evidence.length === 0 && <p>Werdykt dobry, ale bez dowodów nie mogę go opublikować. Następnym razem dołącz to, co znalazłeś.</p>}
+        {r.correct && r.sent.length === 0 && <p>Werdykt dobry, ale bez dowodów nie mogę go opublikować. Następnym razem dołącz to, co znalazłeś.</p>}
         {r.missed.length > 0 && (
           <p className="msgr-muted">
             Przydałoby się też: {r.missed.map((id) => c.evidence.find((e) => e.id === id)!.label).join('; ')}.

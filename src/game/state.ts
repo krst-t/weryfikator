@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
-import { CASE_BY_ID, CASES } from '../data/cases'
+import { CASE_BY_ID, CASES, evidenceAt } from '../data/cases'
 import { GAME_CONFIG } from './config'
-import type { Attachment, Case, FolderId, ToolId, Verdict } from './types'
+import type { Attachment, Case, Clip, FolderId, ToolId, Verdict } from './types'
 
 export const VERDICTS: { id: Verdict; label: string; hint: string }[] = [
   { id: 'prawda', label: 'Prawda', hint: 'informacja zgadza się z faktami' },
@@ -24,20 +24,29 @@ export const TOOL_NAMES: Record<ToolId, string> = {
   'file-properties': 'Właściwości pliku',
 }
 
-/** najwyżej tyle dowodów można dołączyć do werdyktu */
+/** najwyżej tyle wycinków można dołączyć do werdyktu */
 export const MAX_ATTACHED = 3
 
-/** Typ danych przeciąganego dowodu (przeciąganie z narzędzi do komunikatora). */
-export const EVIDENCE_MIME = 'application/x-weryfikator-evidence'
+/** Typ danych przeciąganego wycinka (z teczki sprawy do dowodów werdyktu). */
+export const CLIP_MIME = 'application/x-weryfikator-clip'
 /** Typ danych przeciąganego pliku z załącznika (później: do Google Lens, na pulpit). */
 export const FILE_MIME = 'application/x-weryfikator-file'
 
 export const BOSS = { name: 'Marta Zielińska', role: 'szefowa działu', initials: 'MZ' }
 
+/** Wycinek wysłany z werdyktem i to, czym okazał się w tej sprawie. */
+export type SentClip = {
+  clip: Clip
+  /** dowód, który wskazuje; null = wycinek nic nie wnosi do sprawy */
+  evidence: string | null
+  /** ten sam dowód był już w innym wycinku tego werdyktu (liczy się raz) */
+  repeat: boolean
+}
+
 export type CaseResult = {
   verdict: Verdict
   correct: boolean
-  evidence: string[]
+  sent: SentClip[]
   elapsedMs: number
   overtime: boolean
   points: { verdict: number; evidence: number; time: number; total: number }
@@ -50,10 +59,12 @@ export type CaseResult = {
 export type CaseProgress = {
   /** czas gry, w którym przyszło zgłoszenie */
   startedAt: number
-  /** dowody, które gracz zobaczył w narzędziach */
+  /** dowody, których kotwice gracz miał na ekranie */
   found: string[]
-  /** dowody dołączone do werdyktu */
-  attached: string[]
+  /** teczka sprawy: wszystkie wycinki zrobione w czasie tej sprawy */
+  clips: Clip[]
+  /** id wycinków dołączonych do werdyktu, w kolejności */
+  attached: number[]
   result?: CaseResult
 }
 
@@ -88,19 +99,26 @@ export type GameState = {
   unread: number
   finished: boolean
   nextId: number
+  /** id następnego wycinka */
+  nextClip: number
   /** pliki zapisane przez gracza (nowy zapis pod tą samą nazwą w tym samym folderze zastępuje stary) */
   saved: SavedFile[]
 }
 
+/** Wycinek prosto z Narzędzia Wycinanie, zanim trafi do teczki. */
+export type NewClip = Omit<Clip, 'id' | 'at'>
+
 export type GameAction =
   | { type: 'save'; file: SavedFile }
   | { type: 'tick'; dt: number; now: number }
-  | { type: 'discover' | 'attach' | 'detach'; evidence: string }
+  | { type: 'discover'; anchor: string }
+  | { type: 'clip'; clip: NewClip }
+  | { type: 'attach' | 'detach' | 'removeClip'; clip: number }
   | { type: 'submit'; verdict: Verdict; now: number }
   | { type: 'read' }
 
 const WELCOME =
-  'Cześć, witaj na pierwszej zmianie! Zgłoszenia od czytelników będę wrzucać tutaj. Każde sprawdź narzędziami, przeciągnij najważniejsze dowody do panelu sprawy po prawej i wyślij mi werdykt. Liczy się nie tylko werdykt, ale i to, czym go uzasadnisz. Pierwsze zgłoszenie już leci.'
+  'Cześć, witaj na pierwszej zmianie! Zgłoszenia od czytelników będę wrzucać tutaj. Każde sprawdź narzędziami. To, co potwierdza Twój werdykt, wytnij Narzędziem Wycinanie (nożyczki na pasku zadań albo Ctrl+Shift+S). Wycinki trafią do teczki sprawy po prawej. Wybierz z niej najważniejsze, najwyżej trzy, i wyślij mi werdykt. Liczy się nie tylko werdykt, ale i to, czym go uzasadnisz. Pierwsze zgłoszenie już leci.'
 
 /** Losuje sprawy na zmianę: ok. 30% prawdziwych, od łatwiejszych do trudniejszych. */
 export function pickShift(pool: Case[], size: number, trueShare: number, rand = Math.random): string[] {
@@ -143,6 +161,7 @@ export function newGame(): GameState {
     unread: 0,
     finished: false,
     nextId: 1,
+    nextClip: 1,
     saved: [],
   }
 }
@@ -153,16 +172,37 @@ export function sharesAt(c: Case, elapsedMs: number) {
   return Math.round(c.virality.shares + c.virality.perMinute * min * (1 + min / 10))
 }
 
-export function computeResult(c: Case, verdict: Verdict, attached: string[], elapsedMs: number): CaseResult {
+/**
+ * Ocenia wycinki dołączone do werdyktu. Wycinek liczy się jako dowód, jeśli trafił w kotwicę dowodu tej sprawy;
+ * każdy dowód liczy się raz. Wycinek bez kotwicy nic nie daje, ale zajmuje miejsce.
+ */
+export function judgeClips(c: Case, clips: Clip[]): SentClip[] {
+  const seen = new Set<string>()
+  return clips.map((clip) => {
+    const e = evidenceAt(c, clip.anchor)
+    const repeat = !!e && seen.has(e.id)
+    if (e) seen.add(e.id)
+    return { clip, evidence: e?.id ?? null, repeat }
+  })
+}
+
+/**
+ * Punkty za dowody (PLAN_SPRAWY.md, sekcja 1). Jeden trafny i jeden błędny dowód dają razem plus,
+ * ale dołączanie wszystkiego na oślep się nie opłaca. Wycinek bez dowodu daje 0.
+ */
+export const EVIDENCE_POINTS = { good: 30, bad: -20, badReputation: -3 }
+
+export function computeResult(c: Case, verdict: Verdict, attached: Clip[], elapsedMs: number): CaseResult {
   const limit = c.timeLimitSec * 1000
   const correct = verdict === c.correctVerdict
-  const used = c.evidence.filter((e) => attached.includes(e.id))
-  const good = used.filter((e) => e.relevant).length
-  const bad = used.length - good
+  const sent = judgeClips(c, attached)
+  const used = new Set(sent.map((s) => s.evidence).filter((id) => id !== null))
+  const good = c.evidence.filter((e) => used.has(e.id) && e.relevant).length
+  const bad = c.evidence.filter((e) => used.has(e.id) && !e.relevant).length
   const overtime = elapsedMs > limit
   const points = {
     verdict: correct ? 100 : 0,
-    evidence: correct ? good * 30 - bad * 15 : 0,
+    evidence: correct ? good * EVIDENCE_POINTS.good + bad * EVIDENCE_POINTS.bad : 0,
     time: correct ? Math.round(50 * Math.max(0, 1 - elapsedMs / limit)) : 0,
     total: 0,
   }
@@ -170,12 +210,13 @@ export function computeResult(c: Case, verdict: Verdict, attached: string[], ela
   return {
     verdict,
     correct,
-    evidence: attached,
+    sent,
     elapsedMs,
     overtime,
     points,
-    reputation: (correct ? (good === 0 ? -5 : 0) : -15) + (overtime ? -5 : 0),
-    missed: c.evidence.filter((e) => e.relevant && !attached.includes(e.id)).map((e) => e.id),
+    // błędny dowód w artykule podważa zaufanie także wtedy, gdy werdykt jest dobry
+    reputation: (correct ? (good === 0 ? -5 : 0) : -15) + (overtime ? -5 : 0) + bad * EVIDENCE_POINTS.badReputation,
+    missed: c.evidence.filter((e) => e.relevant && !used.has(e.id)).map((e) => e.id),
   }
 }
 
@@ -205,22 +246,26 @@ function runEvent(s: GameState, ev: GameEvent, now: number): GameState {
       const current = s.current + 1
       const id = s.shift[current]
       if (!id) return say({ ...s, current, finished: true }, { from: 'boss', kind: 'summary' }, now)
-      const progress = { ...s.progress, [id]: { startedAt: s.clock, found: [], attached: [] } }
+      const progress = { ...s.progress, [id]: { startedAt: s.clock, found: [], clips: [], attached: [] } }
       return say({ ...s, current, progress }, { from: 'boss', kind: 'case', caseId: id }, now)
     }
   }
 }
 
-/** Zmienia postęp sprawy w toku, o ile dowód do niej należy i werdykt nie został jeszcze wysłany. */
-function withEvidence(s: GameState, evidence: string, change: (p: CaseProgress) => CaseProgress): GameState {
+/** Sprawa w toku, do której można jeszcze dokładać wycinki (werdykt nie wysłany). */
+export function liveCase(s: GameState): { id: string; p: CaseProgress } | null {
   const id = currentCaseId(s)
   const p = id ? s.progress[id] : undefined
-  if (!id || !p || p.result || !CASE_BY_ID[id].evidence.some((e) => e.id === evidence)) return s
-  const next = change(p)
-  return next === p ? s : { ...s, progress: { ...s.progress, [id]: next } }
+  return id && p && !p.result ? { id, p } : null
 }
 
-const addUnique = (list: string[], id: string) => (list.includes(id) ? list : [...list, id])
+/** Zmienia postęp sprawy w toku, o ile werdykt nie został jeszcze wysłany. */
+function withLive(s: GameState, change: (p: CaseProgress, caseId: string) => CaseProgress): GameState {
+  const live = liveCase(s)
+  if (!live) return s
+  const next = change(live.p, live.id)
+  return next === live.p ? s : { ...s, progress: { ...s.progress, [live.id]: next } }
+}
 
 export function gameReducer(s: GameState, a: GameAction): GameState {
   switch (a.type) {
@@ -234,20 +279,35 @@ export function gameReducer(s: GameState, a: GameAction): GameState {
       return next
     }
     case 'discover':
-      return withEvidence(s, a.evidence, (p) => (p.found.includes(a.evidence) ? p : { ...p, found: [...p.found, a.evidence] }))
+      return withLive(s, (p, caseId) => {
+        const e = evidenceAt(CASE_BY_ID[caseId], a.anchor)
+        return !e || p.found.includes(e.id) ? p : { ...p, found: [...p.found, e.id] }
+      })
+    case 'clip': {
+      const clip: Clip = { ...a.clip, id: s.nextClip, at: s.clock }
+      const next = withLive(s, (p) => ({ ...p, clips: [...p.clips, clip] }))
+      return next === s ? s : { ...next, nextClip: s.nextClip + 1 }
+    }
+    case 'removeClip':
+      return withLive(s, (p) =>
+        p.clips.some((c) => c.id === a.clip)
+          ? { ...p, clips: p.clips.filter((c) => c.id !== a.clip), attached: p.attached.filter((id) => id !== a.clip) }
+          : p,
+      )
     case 'attach':
-      return withEvidence(s, a.evidence, (p) =>
-        p.attached.includes(a.evidence) || p.attached.length >= MAX_ATTACHED
+      return withLive(s, (p) =>
+        p.attached.includes(a.clip) || p.attached.length >= MAX_ATTACHED || !p.clips.some((c) => c.id === a.clip)
           ? p
-          : { ...p, found: addUnique(p.found, a.evidence), attached: [...p.attached, a.evidence] },
+          : { ...p, attached: [...p.attached, a.clip] },
       )
     case 'detach':
-      return withEvidence(s, a.evidence, (p) => ({ ...p, attached: p.attached.filter((id) => id !== a.evidence) }))
+      return withLive(s, (p) => (p.attached.includes(a.clip) ? { ...p, attached: p.attached.filter((id) => id !== a.clip) } : p))
     case 'submit': {
-      const id = currentCaseId(s)
-      const p = id ? s.progress[id] : undefined
-      if (!id || !p || p.result) return s
-      const result = computeResult(CASE_BY_ID[id], a.verdict, p.attached, s.clock - p.startedAt)
+      const live = liveCase(s)
+      if (!live) return s
+      const { id, p } = live
+      const attached = p.attached.map((cid) => p.clips.find((c) => c.id === cid)!)
+      const result = computeResult(CASE_BY_ID[id], a.verdict, attached, s.clock - p.startedAt)
       const next: GameState = {
         ...s,
         progress: { ...s.progress, [id]: { ...p, result } },
@@ -272,10 +332,13 @@ export const isTyping = (s: GameState) => s.queue.some((q) => q.at - s.clock <= 
 
 export type GameApi = GameState & {
   typing: boolean
-  /** narzędzie pokazało dowód: od teraz gracz go „zna” */
-  discover: (evidence: string) => void
-  attach: (evidence: string) => void
-  detach: (evidence: string) => void
+  /** kotwica pojawiła się na ekranie: gracz widział ten fragment */
+  discover: (anchor: string) => void
+  /** dodaje wycinek do teczki sprawy w toku */
+  addClip: (clip: NewClip) => void
+  removeClip: (clip: number) => void
+  attach: (clip: number) => void
+  detach: (clip: number) => void
   submit: (verdict: Verdict) => void
   read: () => void
   saveFile: (file: Omit<SavedFile, 'at'>) => void

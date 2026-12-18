@@ -3,7 +3,7 @@ import { Art } from '../../data/art'
 import { imageUrl, siteOf, webImage } from '../../data/web'
 import type { WebBlock, WebPage } from '../../data/web/types'
 import type { ArtId } from '../../game/types'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 import { Link } from './Link'
 import { useEdgeNav } from './nav'
 
@@ -31,9 +31,9 @@ export function SitePage({ page }: { page: WebPage }) {
       </header>
       <main className="site-main">
         {page.blocks.map((b, i) => (
-          <EvidenceMark key={i} evidence={b.evidence} className={`site-block blk-${b.t}`}>
+          <Anchor key={i} anchor={b.anchor} className={`site-block blk-${b.t}`}>
             <Block b={b} pageUrl={page.url} />
-          </EvidenceMark>
+          </Anchor>
         ))}
       </main>
       <footer className="site-footer">© 2026 {site.name}</footer>

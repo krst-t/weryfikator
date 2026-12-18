@@ -17,7 +17,7 @@ export const powodz: WebContent = {
       date: 'wczoraj',
       snippet: 'Centrum Zarządzania Kryzysowego informuje: stan wody poniżej ostrzegawczego, brak podtopień na terenie miasta.',
       keywords: ['powod', 'zala', 'kamien', 'wiern', 'woda', 'rzek', 'hydrolog', 'kryzys', 'sluzb', 'stan', 'ewakuac'],
-      evidence: 'powodz-news',
+      anchor: 'powodz-news',
     },
     {
       url: 'kamieniec24.pl/2026/12/16/pogoda',
@@ -32,7 +32,7 @@ export const powodz: WebContent = {
       date: '8 godz. temu',
       snippet: '„u nas też leje, pewnie prawda” · „ktoś coś wie?” · 14 odpowiedzi',
       keywords: ['powod', 'kamien', 'forum', 'zala', 'woda', 'ewakuac'],
-      evidence: 'powodz-forum',
+      anchor: 'powodz-forum',
     },
   ],
   pages: [
@@ -67,7 +67,7 @@ export const powodz: WebContent = {
       blocks: [
         { t: 'meta', text: 'Komunikat · 16.12.2026, 21:00' },
         { t: 'h1', text: 'Sytuacja hydrologiczna: stan rzeki Wierna w normie' },
-        { t: 'p', text: 'Centrum Zarządzania Kryzysowego informuje, że stan wody w rzece Wierna wynosi 212 cm i jest poniżej stanu ostrzegawczego (380 cm).', evidence: 'powodz-news' },
+        { t: 'p', text: 'Centrum Zarządzania Kryzysowego informuje, że stan wody w rzece Wierna wynosi 212 cm i jest poniżej stanu ostrzegawczego (380 cm).', anchor: 'powodz-news' },
         { t: 'p', text: 'W ciągu ostatniej doby służby nie odnotowały podtopień na terenie miasta. Nie ma potrzeby ewakuacji.' },
         { t: 'note', text: 'Komunikaty o zagrożeniach publikujemy wyłącznie na tej stronie i w systemie powiadomień SMS.' },
       ],
@@ -87,7 +87,7 @@ export const powodz: WebContent = {
       blocks: [
         { t: 'h1', text: 'Powódź w Kamieńcu??' },
         { t: 'comment', author: 'marek_77', when: '8 godz. temu', text: 'Widzieliście to zdjęcie na fejsie? Podobno całe centrum pod wodą' },
-        { t: 'comment', author: 'basia.k', when: '8 godz. temu', text: 'u nas też leje, pewnie prawda', evidence: 'powodz-forum' },
+        { t: 'comment', author: 'basia.k', when: '8 godz. temu', text: 'u nas też leje, pewnie prawda', anchor: 'powodz-forum' },
         { t: 'comment', author: 'tomasz_r', when: '7 godz. temu', text: 'ktoś coś wie? mam rodzinę na Rynkowej' },
         { t: 'comment', author: 'Kasia', when: '5 godz. temu', text: 'Byłam rano w centrum i było sucho…' },
       ],
@@ -100,7 +100,7 @@ export const powodz: WebContent = {
         site: 'Kamieniec24',
         title: 'Woda zalała centrum Kamieńca. Wierna przekroczyła stan alarmowy',
         date: '15 kwi 2019',
-        evidence: 'powodz-lens',
+        anchor: 'powodz-lens',
       },
       { url: 'forum.kamieniec.info/watek/powodz-w-kamiencu', site: 'Forum Kamieniec.info', title: 'Powódź w Kamieńcu??', date: '8 godz. temu' },
     ],
@@ -113,7 +113,7 @@ export const powodz: WebContent = {
         title: 'Woda zalała centrum Kamieńca – Kamieniec24',
         firstSeen: '15.04.2019',
         size: '4032 × 3024',
-        evidence: 'powodz-lens',
+        anchor: 'powodz-lens',
       },
       { url: 'www.facebook.com/grzegorz.wolny.kamieniec/posts/10161204', site: 'facebook.com', title: 'Grzegorz Wolny – Facebook', firstSeen: '17.12.2026', size: '2048 × 1536' },
       { url: 'forum.kamieniec.info/watek/powodz-w-kamiencu', site: 'forum.kamieniec.info', title: 'Powódź w Kamieńcu?? – Forum Kamieniec.info', firstSeen: '17.12.2026', size: '1024 × 768' },

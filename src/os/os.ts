@@ -12,8 +12,10 @@ export type OsApi = {
   openUrl: (url: string) => void
   /** otwiera nowe okno aplikacji, np. Właściwości pliku */
   openApp: (app: AppId, params?: WinParams) => void
+  /** włącza Narzędzie Wycinanie (to samo co Ctrl+Shift+S) */
+  startSnip: () => void
 }
 
-export const OsContext = createContext<OsApi>({ openUrl: () => {}, openApp: () => {} })
+export const OsContext = createContext<OsApi>({ openUrl: () => {}, openApp: () => {}, startSnip: () => {} })
 
 export const useOs = () => useContext(OsContext)

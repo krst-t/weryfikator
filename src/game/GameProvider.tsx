@@ -12,6 +12,7 @@ import {
   type ChatMessage,
   type GameApi,
   type GameState,
+  type NewClip,
   type SavedFile,
 } from './state'
 import type { Verdict } from './types'
@@ -76,9 +77,11 @@ export function GameProvider({ paused, chatVisible, children }: Props) {
 
   const actions = useMemo(
     () => ({
-      discover: (evidence: string) => dispatch({ type: 'discover', evidence }),
-      attach: (evidence: string) => dispatch({ type: 'attach', evidence }),
-      detach: (evidence: string) => dispatch({ type: 'detach', evidence }),
+      discover: (anchor: string) => dispatch({ type: 'discover', anchor }),
+      addClip: (clip: NewClip) => dispatch({ type: 'clip', clip }),
+      removeClip: (clip: number) => dispatch({ type: 'removeClip', clip }),
+      attach: (clip: number) => dispatch({ type: 'attach', clip }),
+      detach: (clip: number) => dispatch({ type: 'detach', clip }),
       submit: (verdict: Verdict) => dispatch({ type: 'submit', verdict, now: Date.now() }),
       read: () => dispatch({ type: 'read' }),
       saveFile: (file: Omit<SavedFile, 'at'>) => dispatch({ type: 'save', file: { ...file, at: Date.now() } }),

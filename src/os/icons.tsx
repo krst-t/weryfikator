@@ -174,6 +174,18 @@ export function CalculatorIcon({ size = 24 }: P) {
   )
 }
 
+/** Narzędzie Wycinanie: nożyczki na zaznaczonym prostokącie. */
+export function SnipIcon({ size = 24 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>
+      <rect x="5" y="9" width="38" height="30" rx="5" fill="#fff" stroke="#c42b6c" strokeWidth="2.5" strokeDasharray="5 3.5" />
+      <circle cx="17" cy="31" r="4.5" fill="none" stroke="#c42b6c" strokeWidth="3" />
+      <circle cx="31" cy="31" r="4.5" fill="none" stroke="#c42b6c" strokeWidth="3" />
+      <path d="M20 28 L31 14 M28 28 L17 14" stroke="#3a3a3a" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 export function PhotosIcon({ size = 24 }: P) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>

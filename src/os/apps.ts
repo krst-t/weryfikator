@@ -8,6 +8,7 @@ import {
   PhotosIcon,
   RecycleBinIcon,
   SettingsIcon,
+  SnipIcon,
   TaskManagerIcon,
   ThisPcIcon,
 } from './icons'
@@ -18,6 +19,7 @@ import {
  *                 TinEye, Wayback Machine, WHOIS, Google Maps, GUS…)
  *  - messenger  → komunikator redakcji: zlecenia, przeciąganie dowodów, werdykt
  *  - explorer   → Eksplorator plików z Właściwościami pliku (karta „Szczegóły” = metadane)
+ *  - snip       → Narzędzie Wycinanie: nie ma okna, przyciemnia ekran i dodaje wycinek do teczki sprawy
  * Pozostałe są tłem systemu i mogą zostać nieaktywne.
  */
 export type AppId =
@@ -33,6 +35,7 @@ export type AppId =
   | 'taskmgr'
   | 'properties'
   | 'saveas'
+  | 'snip'
 
 export type AppDef = {
   id: AppId
@@ -79,15 +82,18 @@ export const APPS: Record<AppId, AppDef> = {
     taskbarApp: 'edge',
     dialog: true,
   },
+  // bez okna: pulpit zamiast otwierać okno włącza tryb wycinania (src/os/snip)
+  snip: { id: 'snip', name: 'Narzędzie Wycinanie', Icon: SnipIcon, gameplay: true, size: { w: 0, h: 0 } },
 }
 
 export const DESKTOP_ICONS: AppId[] = ['recycle', 'thispc', 'edge', 'messenger']
 /** przypięte na początku; gracz może je odpiąć i przypiąć inne (stan: taskbarPinned) */
-export const TASKBAR_PINNED: AppId[] = ['explorer', 'edge', 'messenger']
+export const TASKBAR_PINNED: AppId[] = ['explorer', 'edge', 'messenger', 'snip']
 export const START_PINNED: AppId[] = [
   'edge',
   'messenger',
   'explorer',
+  'snip',
   'settings',
   'photos',
   'notepad',

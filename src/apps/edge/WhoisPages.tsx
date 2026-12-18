@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { registrableDomain, whoisFor } from '../../data/web'
 import type { WhoisRecord } from '../../data/web/types'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 import { Link } from './Link'
 import { useEdgeNav } from './nav'
 import { whoisUrl } from './url'
@@ -55,12 +55,12 @@ function WhoisIntro() {
   )
 }
 
-function Row({ label, evidence, children }: { label: string; evidence?: string; children: ReactNode }) {
+function Row({ label, anchor, children }: { label: string; anchor?: string; children: ReactNode }) {
   return (
-    <EvidenceMark evidence={evidence} className="wh-row">
+    <Anchor anchor={anchor} className="wh-row">
       <span className="wh-label">{label}</span>
       <span className="wh-value">{children}</span>
-    </EvidenceMark>
+    </Anchor>
   )
 }
 
@@ -83,7 +83,7 @@ function WhoisResult({ rec }: { rec: WhoisRecord }) {
         <h2>Informacje o domenie</h2>
         <div className="wh-table">
           <Row label="Domena">{rec.domain}</Row>
-          <Row label="Data rejestracji" evidence={rec.evidence?.created}>
+          <Row label="Data rejestracji" anchor={rec.anchors?.created}>
             {rec.created}
           </Row>
           <Row label="Ostatnia zmiana">{rec.updated}</Row>
@@ -92,7 +92,7 @@ function WhoisResult({ rec }: { rec: WhoisRecord }) {
         </div>
         <h2>Abonent</h2>
         <div className="wh-table">
-          <Row label="Abonent" evidence={rec.evidence?.registrant}>
+          <Row label="Abonent" anchor={rec.anchors?.registrant}>
             {rec.registrant}
           </Row>
         </div>

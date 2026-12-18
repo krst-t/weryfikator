@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { datasetById, searchDatasets } from '../../data/web'
 import type { Dataset } from '../../data/web/types'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 import { Link } from './Link'
 import { useEdgeNav } from './nav'
 import { daneSearchUrl, datasetUrl } from './url'
@@ -95,11 +95,11 @@ function DatasetView({ d }: { d: Dataset }) {
           ))}
         </div>
         {d.rows.map((r, i) => (
-          <EvidenceMark key={i} evidence={d.evidence?.[i]} className="dg-row">
+          <Anchor key={i} anchor={d.anchors?.[i]} className="dg-row">
             {r.map((c, k) => (
               <span key={k}>{c}</span>
             ))}
-          </EvidenceMark>
+          </Anchor>
         ))}
       </div>
       {d.note && <p className="dg-note">{d.note}</p>}

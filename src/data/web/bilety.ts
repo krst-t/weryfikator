@@ -9,7 +9,7 @@ export const bilety: WebContent = {
       date: '28 lis 2026',
       snippet: 'Rada Miasta ustala cenę biletu jednorazowego normalnego na 5,20 zł. Uchwała wchodzi w życie 1 stycznia 2027 r.',
       keywords: ['bilet', 'cen', 'uchwal', 'komunikac', 'mpk', 'podwyz', '5,20', 'kamien', 'tramwaj', 'autobus', 'drozej', 'rada'],
-      evidence: 'bilety-uchwala',
+      anchor: 'bilety-uchwala',
     },
     {
       url: 'kamieniec24.pl/2026/11/29/bilety-drozeja',
@@ -24,7 +24,7 @@ export const bilety: WebContent = {
       date: '2 godz. temu',
       snippet: 'Ludzie, nie dajcie się nabrać, to fejk, ceny się nie zmieniają. Udostępnijcie, żeby inni nie panikowali.',
       keywords: ['bilet', 'cen', 'fejk', 'fake', 'kamien', 'podwyz', 'grup'],
-      evidence: 'bilety-fejk',
+      anchor: 'bilety-fejk',
     },
   ],
   pages: [
@@ -45,7 +45,7 @@ export const bilety: WebContent = {
       blocks: [
         { t: 'meta', text: 'Uchwały Rady Miasta · 28.11.2026' },
         { t: 'h1', text: 'Uchwała nr XXIV/312/2026 Rady Miasta Kamieniec Nadrzeczny w sprawie cen biletów komunikacji miejskiej' },
-        { t: 'p', text: '§ 1. Ustala się cenę biletu jednorazowego normalnego w wysokości 5,20 zł oraz ulgowego w wysokości 2,60 zł.', evidence: 'bilety-uchwala' },
+        { t: 'p', text: '§ 1. Ustala się cenę biletu jednorazowego normalnego w wysokości 5,20 zł oraz ulgowego w wysokości 2,60 zł.', anchor: 'bilety-uchwala' },
         { t: 'p', text: '§ 2. Uchwała wchodzi w życie z dniem 1 stycznia 2027 roku.' },
         { t: 'note', text: 'Uchwała przyjęta 21 głosami „za”, przy 2 głosach „przeciw”.' },
       ],
@@ -66,7 +66,7 @@ export const bilety: WebContent = {
       blocks: [
         { t: 'h1', text: 'Kamieniec – grupa mieszkańców' },
         { t: 'meta', text: 'Grupa publiczna · 12 tys. członków' },
-        { t: 'comment', author: 'Jarek Mazur', url: 'www.facebook.com/jarek.mazur.75', when: '2 godz. temu', text: 'Ludzie, nie dajcie się nabrać, to fejk, ceny się nie zmieniają. Udostępnijcie, żeby inni nie panikowali.', evidence: 'bilety-fejk' },
+        { t: 'comment', author: 'Jarek Mazur', url: 'www.facebook.com/jarek.mazur.75', when: '2 godz. temu', text: 'Ludzie, nie dajcie się nabrać, to fejk, ceny się nie zmieniają. Udostępnijcie, żeby inni nie panikowali.', anchor: 'bilety-fejk' },
         { t: 'comment', author: 'Ewa Nowicka', when: '1 godz. temu', text: 'A skąd to wiesz?' },
         { t: 'comment', author: 'Jarek Mazur', url: 'www.facebook.com/jarek.mazur.75', when: '1 godz. temu', text: 'Po prostu wiem, zawsze tak straszą' },
       ],

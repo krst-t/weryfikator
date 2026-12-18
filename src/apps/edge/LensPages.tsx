@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
 import { imageByFile, lensMatches, siteOf } from '../../data/web'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 import { CameraGlyph } from './GooglePages'
 import { FilePicker, ImageDrop } from './imageInput'
 import { useImageInput } from './useImageInput'
@@ -100,7 +100,7 @@ export function LensResults({ file }: { file: string }) {
           <>
             <p className="g-count">Strony, na których pojawia się ten obraz ({matches.length})</p>
             {matches.map((m) => (
-              <EvidenceMark key={m.url} evidence={m.evidence} className="lens-match">
+              <Anchor key={m.url} anchor={m.anchor} className="lens-match">
                 {image && (
                   <span className="lens-thumb">
                     <Art id={image.art} alt="" />
@@ -118,7 +118,7 @@ export function LensResults({ file }: { file: string }) {
                   </Link>
                   {m.date && <span className="lens-date">{m.date}</span>}
                 </div>
-              </EvidenceMark>
+              </Anchor>
             ))}
           </>
         )}

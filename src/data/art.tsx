@@ -1,11 +1,26 @@
 import type { ReactElement } from 'react'
 import type { ArtId } from '../game/types'
+import { ART_SIZE } from './artSize'
+
+type ArtProps = {
+  id: ArtId
+  alt: string
+  /** tylko ten fragment rysunku (x, y, szer., wys.), np. w wycinku ekranu */
+  box?: readonly [number, number, number, number]
+}
 
 /** Ilustracje do zgłoszeń, rysowane w SVG (bez zdjęć prawdziwych osób i miejsc). */
-export function Art({ id, alt }: { id: ArtId; alt: string }) {
+export function Art({ id, alt, box }: ArtProps) {
   const Scene = SCENES[id]
   return (
-    <svg viewBox="0 0 400 250" role="img" aria-label={alt} preserveAspectRatio="xMidYMid slice">
+    <svg
+      viewBox={box ? box.join(' ') : `0 0 ${ART_SIZE.w} ${ART_SIZE.h}`}
+      role="img"
+      aria-label={alt}
+      preserveAspectRatio={box ? 'xMidYMid meet' : 'xMidYMid slice'}
+      // Narzędzie Wycinanie rozpoznaje po tym, który rysunek wycięto
+      data-art={box ? undefined : id}
+    >
       <Scene />
     </svg>
   )

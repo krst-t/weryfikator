@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
 import { imageByFile, tineyeMatches } from '../../data/web'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 import { FilePicker, ImageDrop } from './imageInput'
 import { Link } from './Link'
 import { useEdgeNav } from './nav'
@@ -118,7 +118,7 @@ export function TinEyeResults({ file }: { file: string }) {
           </div>
           {matches.length === 0 && <p className="te-none">TinEye nie znalazł tego obrazu na żadnej innej stronie.</p>}
           {matches.map((m) => (
-            <EvidenceMark key={m.url} evidence={m.evidence} className="te-match">
+            <Anchor key={m.url} anchor={m.anchor} className="te-match">
               {image && (
                 <span className="te-thumb">
                   <Art id={image.art} alt="" />
@@ -133,7 +133,7 @@ export function TinEyeResults({ file }: { file: string }) {
                   Pierwsze znalezienie: <b>{m.firstSeen}</b> · {m.size}
                 </span>
               </div>
-            </EvidenceMark>
+            </Anchor>
           ))}
         </main>
       </div>

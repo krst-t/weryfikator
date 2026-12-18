@@ -1,5 +1,5 @@
 import { profileAt } from '../../data/web'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 
 /** Profil w serwisie społecznościowym: kim jest autor, od kiedy ma konto i co zwykle publikuje. */
 export function ProfilePage({ url }: { url: string }) {
@@ -38,9 +38,9 @@ export function ProfilePage({ url }: { url: string }) {
           <section className="pf-box">
             <h2>{x ? 'Informacje o koncie' : 'Przejrzystość profilu'}</h2>
             {p.about.map((a) => (
-              <EvidenceMark key={a.text} evidence={a.evidence} className="pf-about">
+              <Anchor key={a.text} anchor={a.anchor} className="pf-about">
                 {a.text}
-              </EvidenceMark>
+              </Anchor>
             ))}
           </section>
         </aside>

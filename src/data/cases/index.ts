@@ -12,6 +12,9 @@ export const CASES: Case[] = [powodzKamieniec, bonEnergetyczny, biletyPodwyzka, 
 
 export const CASE_BY_ID: Record<string, Case> = Object.fromEntries(CASES.map((c) => [c.id, c]))
 
-export const EVIDENCE_BY_ID: Record<string, Evidence & { caseId: string }> = Object.fromEntries(
-  CASES.flatMap((c) => c.evidence.map((e) => [e.id, { ...e, caseId: c.id }])),
-)
+/** Kotwice w treści, których wycinek jest tym dowodem. */
+export const anchorsOf = (e: Evidence): string[] => e.anchors ?? [e.id]
+
+/** Dowód sprawy, który wskazuje kotwica (ta sama kotwica w innej sprawie może znaczyć co innego albo nic). */
+export const evidenceAt = (c: Case, anchor: string | null): Evidence | undefined =>
+  anchor ? c.evidence.find((e) => anchorsOf(e).includes(anchor)) : undefined

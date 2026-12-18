@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 import type { ImageMeta } from '../../game/types'
 import { dateLong, FOLDERS, sizeLong, TYPE_NAMES, useFile, windowsDir, windowsPath, type FsFile } from '../../os/fs'
 import { NotepadIcon, PhotosIcon } from '../../os/icons'
@@ -127,7 +127,7 @@ type DetailRow = { label: string; value?: string; field?: keyof ImageMeta }
 /** Karta Szczegóły: metadane pliku. Data wykonania zdjęcia bywa zupełnie inna niż data pobrania pliku. */
 function Details({ f }: { f: FsFile }) {
   const m = f.type === 'image' ? f.image.meta : undefined
-  const ev = f.type === 'image' ? f.image.evidence : undefined
+  const ev = f.type === 'image' ? f.image.anchors : undefined
   const sections: { title: string; rows: DetailRow[] }[] = [
     {
       title: 'Opis',
@@ -199,10 +199,10 @@ function Details({ f }: { f: FsFile }) {
           <div key={s.title}>
             <div className="props-section">{s.title}</div>
             {s.rows.map((r) => (
-              <EvidenceMark key={r.label} evidence={r.field && ev?.[r.field]} className="props-grid">
+              <Anchor key={r.label} anchor={r.field && ev?.[r.field]} className="props-grid">
                 <span>{r.label}</span>
                 <span>{r.value ?? ''}</span>
-              </EvidenceMark>
+              </Anchor>
             ))}
           </div>
         ))}

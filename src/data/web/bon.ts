@@ -17,7 +17,7 @@ export const bon: WebContent = {
       date: '3 dni temu',
       snippet: 'Miasto nie prowadzi programu bonów energetycznych. Strony zbierające dane kart płatniczych to oszustwo.',
       keywords: ['bon', 'energet', 'falsz', 'oszust', 'urzad', 'kamien', 'komunikat', '1500', 'wyplat'],
-      evidence: 'bon-urzad',
+      anchor: 'bon-urzad',
     },
   ],
   pages: [
@@ -42,7 +42,7 @@ export const bon: WebContent = {
         { t: 'h1', text: 'Miasto wypłaci każdemu mieszkańcowi 1500 zł bonu energetycznego. Wnioski tylko do piątku!' },
         { t: 'lead', text: 'Wystarczy wypełnić krótki formularz i podać numer karty, na którą trafi przelew. Liczba miejsc jest ograniczona, decyduje kolejność zgłoszeń.' },
         { t: 'form', title: 'Wniosek o bon energetyczny', fields: ['Imię i nazwisko', 'PESEL', 'Numer karty płatniczej', 'Data ważności karty', 'Kod CVV'], button: 'Wyślij wniosek' },
-        { t: 'comment', author: 'Halina', when: '2 dni temu', text: 'dostałam przelew, polecam!', evidence: 'bon-komentarze' },
+        { t: 'comment', author: 'Halina', when: '2 dni temu', text: 'dostałam przelew, polecam!', anchor: 'bon-komentarze' },
         { t: 'comment', author: 'Zbyszek P.', when: '2 dni temu', text: 'Działa, u mnie po godzinie pieniądze na koncie' },
         { t: 'comment', author: 'Ola', when: 'wczoraj', text: 'Dzięki za info, udostępniam rodzinie' },
       ],
@@ -53,7 +53,7 @@ export const bon: WebContent = {
       blocks: [
         { t: 'meta', text: 'Komunikat · 14.12.2026' },
         { t: 'h1', text: 'Uwaga na fałszywe strony o „bonie energetycznym”' },
-        { t: 'p', text: 'Miasto Kamieniec Nadrzeczny nie prowadzi programu „bonu energetycznego” i nie wypłaca mieszkańcom żadnych bonów.', evidence: 'bon-urzad' },
+        { t: 'p', text: 'Miasto Kamieniec Nadrzeczny nie prowadzi programu „bonu energetycznego” i nie wypłaca mieszkańcom żadnych bonów.', anchor: 'bon-urzad' },
         { t: 'p', text: 'W internecie krążą linki do stron, które podszywają się pod portale informacyjne i proszą o dane kart płatniczych. To oszustwo. Nie wpisuj tam żadnych danych.' },
         { t: 'note', text: 'Jeśli podałeś dane karty, natychmiast zastrzeż ją w swoim banku.' },
       ],
@@ -68,13 +68,13 @@ export const bon: WebContent = {
       expires: '12.12.2027',
       registrant: 'Dane ukryte (abonent jest osobą fizyczną)',
       nameservers: ['ns1.hostanon.net', 'ns2.hostanon.net'],
-      evidence: { created: 'bon-whois', registrant: 'bon-whois' },
+      anchors: { created: 'bon-whois', registrant: 'bon-whois' },
     },
   ],
   archive: [
     {
       url: 'kamieniec-info24.pl',
-      evidence: 'bon-wayback',
+      anchor: 'bon-wayback',
       snapshots: [
         {
           at: '2026-12-13 21:05',
@@ -88,7 +88,7 @@ export const bon: WebContent = {
     },
     {
       url: 'kamieniec-info24.pl/bon-energetyczny',
-      evidence: 'bon-wayback',
+      anchor: 'bon-wayback',
       snapshots: [
         {
           at: '2026-12-13 22:47',

@@ -30,7 +30,7 @@ export const powodzKamieniec: Case = {
         focal: '4 mm',
         flash: 'Bez lampy błyskowej',
       },
-      evidence: { taken: 'powodz-exif' },
+      anchors: { taken: 'powodz-exif' },
     },
     reactions: 8400,
     comments: 1260,

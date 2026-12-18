@@ -17,12 +17,12 @@ export type SearchResult = {
    * np. 'powod' pasuje do „powódź”, „powodzi”, „powodzią”.
    */
   keywords: string[]
-  /** dowód, który można przeciągnąć prosto z listy wyników */
-  evidence?: string
+  /** kotwica na wyniku w liście (wycinek samego wyniku może być dowodem) */
+  anchor?: string
 }
 
-/** Fragment treści strony. `evidence` = ten fragment da się przeciągnąć jako dowód. */
-export type WebBlock = { evidence?: string } & (
+/** Fragment treści strony. `anchor` = niewidoczna kotwica: wycinek tego fragmentu może być dowodem w sprawie (zob. src/game/Anchor.tsx). */
+export type WebBlock = { anchor?: string } & (
   | { t: 'h1' | 'h2' | 'p' | 'lead' | 'meta' | 'note'; text: string }
   /** `file` = nazwa, pod którą obraz zapisze się z menu „Zapisz obraz jako…” */
   | { t: 'img'; art: ArtId; file: string; caption?: string }
@@ -61,10 +61,10 @@ export type LensMatch = {
   title: string
   /** data publikacji strony */
   date?: string
-  evidence?: string
+  anchor?: string
 }
 
-/** Wpis w bazie WHOIS (whois.com). `evidence`: pola, które są dowodem w sprawie. */
+/** Wpis w bazie WHOIS (whois.com). `anchors`: kotwice przy polach, których wycinek może być dowodem. */
 export type WhoisRecord = {
   /** domena bez www, np. 'kamieniec-info24.pl' */
   domain: string
@@ -76,14 +76,14 @@ export type WhoisRecord = {
   /** abonent; dla osób prywatnych rejestr pokazuje tylko informację, że dane są ukryte */
   registrant: string
   nameservers: string[]
-  evidence?: Partial<Record<'created' | 'registrant', string>>
+  anchors?: Partial<Record<'created' | 'registrant', string>>
 }
 
 /** Kopia strony w Wayback Machine. `at`: '2026-12-02 08:14'. */
 export type Snapshot = { at: string; title: string; blocks: WebBlock[] }
 
-/** Adres zapisany w Wayback Machine. `evidence` = podsumowanie („Zapisano 1 raz…”) jest dowodem. */
-export type ArchivedUrl = { url: string; snapshots: Snapshot[]; evidence?: string }
+/** Adres zapisany w Wayback Machine. `anchor` = kotwica przy podsumowaniu („Zapisano 1 raz…”). */
+export type ArchivedUrl = { url: string; snapshots: Snapshot[]; anchor?: string }
 
 /** Wynik TinEye: strona z tym samym obrazem i data, kiedy TinEye znalazł go tam pierwszy raz. */
 export type TinEyeMatch = {
@@ -94,7 +94,7 @@ export type TinEyeMatch = {
   firstSeen: string
   /** rozmiar obrazu na tej stronie, np. '4032 × 3024' */
   size: string
-  evidence?: string
+  anchor?: string
 }
 
 /** Profil w serwisie społecznościowym (Facebook, X) z informacjami o koncie. */
@@ -110,7 +110,7 @@ export type Profile = {
   facts: string[]
   stats: { label: string; value: string }[]
   /** „Informacje o profilu” / „Przejrzystość”: historia konta */
-  about: { text: string; evidence?: string }[]
+  about: { text: string; anchor?: string }[]
   posts: { text: string; when: string; stats?: string }[]
 }
 
@@ -140,8 +140,8 @@ export type Dataset = {
   columns: string[]
   rows: string[][]
   note?: string
-  /** wiersze tabeli będące dowodem: indeks wiersza → id dowodu */
-  evidence?: Record<number, string>
+  /** kotwice przy wierszach tabeli: indeks wiersza → id kotwicy */
+  anchors?: Record<number, string>
 }
 
 /** Wszystko, co dana sprawa (albo tło miasta) dodaje do internetu. */

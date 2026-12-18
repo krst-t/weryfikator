@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { archiveFor, hostOf } from '../../data/web'
 import type { ArchivedUrl, Snapshot } from '../../data/web/types'
-import { EvidenceMark } from '../../game/EvidenceMark'
+import { Anchor } from '../../game/Anchor'
 import { Link } from './Link'
 import { useEdgeNav } from './nav'
 import { SitePage } from './SitePage'
@@ -102,7 +102,7 @@ function Calendar({ entry, target }: { entry: ArchivedUrl; target: string }) {
   const max = Math.max(...years.map((y) => snaps.filter((s) => s.at.startsWith(String(y))).length))
   return (
     <>
-      <EvidenceMark evidence={entry.evidence} className="wb-summary">
+      <Anchor anchor={entry.anchor} className="wb-summary">
         {snaps.length === 1 ? (
           <>
             Zapisano <b>1 raz</b>: <Link url={snapshotUrl(target, first.at)}>{longDate(first.at)}</Link>. Archiwum nie ma żadnej wcześniejszej kopii.
@@ -113,7 +113,7 @@ function Calendar({ entry, target }: { entry: ArchivedUrl; target: string }) {
             <Link url={snapshotUrl(target, last.at)}>{longDate(last.at)}</Link>.
           </>
         )}
-      </EvidenceMark>
+      </Anchor>
       <div className="wb-years" role="tablist" aria-label="Lata">
         {allYears.map((y) => {
           const n = snaps.filter((s) => s.at.startsWith(String(y))).length

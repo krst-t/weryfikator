@@ -240,8 +240,6 @@
 .props-grid-head > span + span { border-left: 1px solid #e5e5e5; }
 .props-grid-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 0; }
 .props-grid-body .props-grid:hover { background: #e5f3ff; }
-.props-grid-body .evidence-mark { margin: 2px 4px; outline-offset: 1px; }
-.props-grid-body .evidence-mark-badge { top: -9px; }
 .props-section { margin-top: 6px; padding: 2px 8px; color: #1e5aa0; font-weight: 600; }
 .props-section::after { content: ''; display: block; margin-top: 2px; border-bottom: 1px solid #c8d9ef; }
 .props-link { align-self: flex-start; margin: 6px 8px 8px; padding: 0; border: 0; background: none; color: #0066cc; font-size: 12px; }

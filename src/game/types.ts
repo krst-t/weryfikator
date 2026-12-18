@@ -20,10 +20,32 @@ export type Evidence = {
   /** unikalne w całej puli, np. 'powodz-lens' */
   id: string
   tool: ToolId
-  /** krótki opis, który trafia na listę dowodów w komunikatorze */
+  /** opis dowodu; gracz widzi go dopiero w odpowiedzi szefowej po werdykcie */
   label: string
   /** czy dowód rzeczywiście wspiera poprawny werdykt (fałszywe tropy = false) */
   relevant: boolean
+  /**
+   * Kotwice w treści (atrybut `anchor` stron, wyników, pól WHOIS i metadanych), których wycinek
+   * jest tym dowodem; wystarczy trafić w jedną. Domyślnie [id].
+   */
+  anchors?: string[]
+}
+
+/** Wycinek ekranu z Narzędzia Wycinanie: to, co gracz uznał za dowód. */
+export type Clip = {
+  id: number
+  /** czas gry (ms), kiedy powstał */
+  at: number
+  /** kotwica, w którą trafił wycinek; null = wycinek nie wskazuje żadnego konkretnego fragmentu */
+  anchor: string | null
+  /** okno, z którego pochodzi, i adres strony (w Edge) */
+  source: { title: string; url?: string }
+  /** tekst z wyciętego obszaru, wiersz po wierszu */
+  lines: string[]
+  /** fragment ilustracji: obszar w układzie współrzędnych rysunku (x, y, szer., wys.) */
+  art?: { id: ArtId; box: [number, number, number, number] }
+  /** proporcje wycinka (szerokość / wysokość) */
+  ratio: number
 }
 
 /** Ilustracje rysowane w SVG (src/data/art.tsx). */
@@ -60,8 +82,8 @@ export type Attachment = {
   art: ArtId
   alt: string
   meta: ImageMeta
-  /** pola metadanych, które są dowodem w sprawie, np. { taken: 'powodz-exif' } */
-  evidence?: Partial<Record<keyof ImageMeta, string>>
+  /** kotwice przy polach metadanych, np. { taken: 'powodz-exif' } */
+  anchors?: Partial<Record<keyof ImageMeta, string>>
 }
 
 /** Zgłoszony materiał, tak jak wygląda w sieci. */

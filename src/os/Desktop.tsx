@@ -5,6 +5,7 @@ import { EDGE_OPEN_URL, OsContext, type EdgeOpenUrlDetail, type OsApi } from './
 import { ContextMenu, type MenuAnchor, type MenuItem } from './ContextMenu'
 import { DesktopIcons } from './DesktopIcons'
 import { DESKTOP_MENU, startButtonMenu, taskbarAppMenu, taskbarMenu } from './menus'
+import { SnipOverlay } from './snip/SnipOverlay'
 import { StartMenu } from './StartMenu'
 import { useSystem, type SysNotification } from './system/state'
 import { Taskbar, type Panel, type TaskbarMenuTarget } from './Taskbar'
@@ -44,18 +45,39 @@ export function Desktop({ windows, dispatchWindows, onLock, onSignOut, onRestart
   )
   const [busy, setBusy] = useState(false)
 
+  const [snipping, setSnipping] = useState(false)
+
   const closeAll = useCallback(() => {
     setPanel(null)
     setCtx(null)
   }, [])
 
+  const startSnip = useCallback(() => {
+    closeAll()
+    setSnipping(true)
+  }, [closeAll])
+  const stopSnip = useCallback(() => setSnipping(false), [])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeAll()
+      // Win+Shift+S przechwytuje sam Windows, więc w grze działa też Ctrl+Shift+S
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.code === 'KeyS') {
+        e.preventDefault()
+        startSnip()
+      }
+    }
+    // przeglądarka zgłasza klawisz Print Screen dopiero przy puszczeniu
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.key === 'PrintScreen') startSnip()
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [closeAll])
+    window.addEventListener('keyup', onKeyUp)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('keyup', onKeyUp)
+    }
+  }, [closeAll, startSnip])
 
   // kursor „zajęty” przez chwilę po uruchomieniu aplikacji
   useEffect(() => {
@@ -65,6 +87,8 @@ export function Desktop({ windows, dispatchWindows, onLock, onSignOut, onRestart
   }, [busy])
 
   const runWindowAction = (action: WindowsAction) => {
+    // Narzędzie Wycinanie nie ma okna: zamiast niego przyciemnia ekran
+    if ('app' in action && action.app === 'snip') return startSnip()
     closeAll()
     if (createsWindow(windows, action)) setBusy(true)
     dispatchWindows(action)
@@ -87,6 +111,7 @@ export function Desktop({ windows, dispatchWindows, onLock, onSignOut, onRestart
       runWindowAction({ type: 'focus', id: edge.id })
       window.dispatchEvent(new CustomEvent<EdgeOpenUrlDetail>(EDGE_OPEN_URL, { detail: { id: edge.id, url } }))
     },
+    startSnip,
   }
 
   const menuItems = (target: Menu['target']): MenuItem[] => {
@@ -175,6 +200,8 @@ export function Desktop({ windows, dispatchWindows, onLock, onSignOut, onRestart
         windows={windows}
         badges={{ messenger: unread }}
       />
+
+      {snipping && <SnipOverlay onClose={stopSnip} />}
     </div>
   )
 }

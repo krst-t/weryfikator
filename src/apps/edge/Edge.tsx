@@ -278,7 +278,8 @@ export function Edge({ win }: AppProps) {
         ))}
       </nav>
 
-      <div className="edge-view" onContextMenu={pageMenu}>
+      {/* adres trafia do wycinków z Narzędzia Wycinanie */}
+      <div className="edge-view" onContextMenu={pageMenu} data-url={url === NEW_TAB ? undefined : url}>
         {tab.loading !== null && <div className="edge-progress" />}
         <EdgeNavContext.Provider value={nav}>
           {tab.loading === null && (

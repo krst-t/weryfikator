@@ -18,7 +18,7 @@ const CENNIK_NOWY: WebBlock[] = cennik('4,40 zł (do 31 grudnia 2026 r.)', [
   {
     t: 'p',
     text: 'Aktualizacja 02.12.2026: od 1 stycznia 2027 r. bilet jednorazowy normalny kosztuje 5,20 zł, a ulgowy 2,60 zł (uchwała Rady Miasta nr XXIV/312/2026).',
-    evidence: 'bilety-cennik',
+    anchor: 'bilety-cennik',
   },
 ])
 

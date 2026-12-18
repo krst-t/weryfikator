@@ -276,7 +276,6 @@
 .drop-over .case-drop-hint { border-color: var(--m-accent); color: var(--m-accent); }
 .case-dev { font-size: 12px; color: #8a5300; }
 .case-dev summary { cursor: default; }
-.case-dev .evidence-list { margin-top: 6px; }
 .case-verdicts { display: flex; flex-direction: column; gap: 4px; }
 .case-verdict {
   display: flex;
@@ -305,47 +304,88 @@
 .case-send:hover:not(:disabled) { background: #9b1f18; }
 .case-send:disabled { background: #e0e0e0; color: #a0a0a0; }
 
-/* dowody (także w narzędziach) */
-.evidence-list { display: flex; flex-direction: column; gap: 6px; }
-.evidence-chip {
-  position: relative;
+/* wycinki ekranu: teczka sprawy, dowody werdyktu, wiadomości */
+.clip-list { display: flex; flex-direction: column; gap: 8px; }
+.case-folder { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow: auto; padding: 2px; }
+.case-folder-hint { margin: 0; color: var(--m-muted); font-size: 12px; line-height: 1.45; }
+.clip {
+  margin: 0;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 7px 10px;
   border: 1px solid #d1d1d1;
-  border-left: 3px solid #0f6cbd;
-  border-radius: 4px;
+  border-radius: 6px;
   background: #fff;
   color: #242424;
-  font-size: 13px;
-  line-height: 1.35;
+  overflow: hidden;
   text-align: left;
   user-select: none;
 }
-.evidence-chip.source { cursor: grab; }
-.evidence-chip.source:hover { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); }
-.evidence-chip.source:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
-.evidence-chip.attached { padding-right: 30px; }
-.evidence-chip.good { border-left-color: #0e7a0d; }
-.evidence-chip.bad { border-left-color: #c42b1c; }
-.evidence-tool { color: #616161; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
-.evidence-judge { font-size: 11px; font-weight: 600; }
-.good .evidence-judge { color: #0e7a0d; }
-.bad .evidence-judge { color: #c42b1c; }
-.evidence-remove {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
+.clip[draggable='true'] { cursor: grab; }
+.clip[draggable='true']:hover { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); }
+.clip.attached { border-color: #9cc3e8; }
+/* „zrzut”: tekst z ekranu w jasnej ramce, jak wklejony wycinek */
+.clip-shot { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: #f3f3f3; border-bottom: 1px solid #e6e6e6; }
+.clip-art { width: 100%; max-height: 130px; overflow: hidden; }
+.clip-art svg { display: block; width: 100%; height: 100%; max-height: 130px; }
+.clip-text {
+  max-height: 7.6em;
+  overflow: hidden;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e3e3e3;
+  font: 12px/1.45 'Segoe UI', system-ui, sans-serif;
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
 }
-.evidence-remove:hover { background: #ececec; }
+.clip-text p { margin: 0; overflow-wrap: anywhere; }
+.clip-blank { margin: 0; color: var(--m-muted); font-size: 12px; font-style: italic; }
+.clip-src {
+  padding: 5px 8px;
+  color: #616161;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clip-actions { display: flex; gap: 6px; padding: 0 8px 8px; }
+.clip-actions button {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 12px;
+}
+.clip-actions button:hover:not(:disabled) { background: #f5f5f5; }
+.clip-actions button.primary { border-color: #0f6cbd; background: #0f6cbd; color: #fff; }
+.clip-actions button.primary:hover:not(:disabled) { background: #115ea3; }
+.clip-actions button:disabled { opacity: 0.5; }
+.clip.judged { border-left-width: 3px; }
+.clip.good { border-left-color: #0e7a0d; }
+.clip.bad { border-left-color: #c42b1c; }
+.clip.none { border-left-color: #a0a0a0; }
+.clip-judge { margin: 0; padding: 6px 8px 8px; font-size: 12px; line-height: 1.4; }
+.good .clip-judge b { color: #0e7a0d; }
+.bad .clip-judge b { color: #c42b1c; }
+.none .clip-judge { color: var(--m-muted); }
+.case-snip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 13px;
+}
+.case-snip:hover { background: #f5f5f5; }
+.case-snip kbd { color: var(--m-muted); font: 11px 'Segoe UI', system-ui, sans-serif; }
+.case-dev ul { margin: 6px 0 0; padding-left: 16px; }
+.case-dev li { margin-bottom: 4px; }
+.case-dev code { font-size: 11px; color: #616161; }
 
 /* węższe okno: bez listy rozmów, potem panel sprawy pod rozmową */
 @container (max-width: 900px) {
