@@ -51,6 +51,14 @@ export const powodzKamieniec: Case = {
       reason: 'Brak wyników niczego nie przesądza, ale pasuje do tego, że nikt nie ostrzegał przed powodzią.',
       anchors: ['google:brak:alert-rcb-powodz'],
     },
+    {
+      id: 'powodz-samochod',
+      tool: 'google-lens',
+      label: 'Zalany samochód na zdjęciu z posta',
+      grade: 'bledny',
+      reason: 'Woda na zdjęciu pokazuje powódź, ale nie mówi, kiedy ją sfotografowano.',
+      anchors: ['obraz:flood:samochod'],
+    },
     { id: 'powodz-forum', tool: 'google-search', label: 'Wpis na forum: „u nas też leje, pewnie prawda”', grade: 'bledny', reason: 'Wpis na forum to domysł, a nie źródło.' },
   ],
   explanation:

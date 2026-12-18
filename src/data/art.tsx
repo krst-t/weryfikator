@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import type { ArtId } from '../game/types'
+import { ART_ANCHORS } from './artAnchors'
 import { ART_SIZE } from './artSize'
 
 type ArtProps = {
@@ -22,6 +23,11 @@ export function Art({ id, alt, box }: ArtProps) {
       data-art={box ? undefined : id}
     >
       <Scene />
+      {/* niewidoczne kotwice obszarów (tylko w pełnym widoku, nie w przyciętym wycinku) */}
+      {!box &&
+        ART_ANCHORS[id]?.map((a) => (
+          <rect key={a.anchor} data-anchor={a.anchor} x={a.box[0]} y={a.box[1]} width={a.box[2]} height={a.box[3]} fill="none" pointerEvents="none" />
+        ))}
     </svg>
   )
 }
