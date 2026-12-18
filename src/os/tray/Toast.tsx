@@ -8,7 +8,7 @@ export function Toast({ onActivate }: { onActivate: (n: SysNotification) => void
 
   useEffect(() => {
     if (!toast) return
-    const t = setTimeout(hideToast, 7000)
+    const t = setTimeout(hideToast, toast.duration ?? 7000)
     return () => clearTimeout(t)
   }, [toast, hideToast])
 

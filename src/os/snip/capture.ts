@@ -93,7 +93,9 @@ function captureLines(snip: Box): string[] {
     acceptNode(n) {
       if (n.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT
       const el = n as Element
-      if (el.hasAttribute('data-snip-ignore') || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return NodeFilter.FILTER_REJECT
+      // dekoracje (litery w awatarach i ikonach) nie są treścią wycinka
+      if (el.hasAttribute('data-snip-ignore') || el.getAttribute('aria-hidden') === 'true' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE')
+        return NodeFilter.FILTER_REJECT
       const r = el.getBoundingClientRect()
       // element bez wymiarów (np. display: contents) może mieć dzieci, które je mają
       if (r.width === 0 && r.height === 0) return NodeFilter.FILTER_SKIP

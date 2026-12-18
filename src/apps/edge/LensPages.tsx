@@ -110,7 +110,7 @@ export function LensResults({ file }: { file: string }) {
                 )}
                 <div>
                   <span className="g-result-name">
-                    <span className="g-favicon" style={{ background: siteOf(m.url).color }}>
+                    <span className="g-favicon" style={{ background: siteOf(m.url).color }} data-snip-ignore>
                       {m.site[0]}
                     </span>
                     {m.site}

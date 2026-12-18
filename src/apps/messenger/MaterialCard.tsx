@@ -31,7 +31,7 @@ export function MaterialCard({ c }: { c: Case }) {
           </button>
         )}
         <div className="material-post-head">
-          <span className="material-avatar">{m.author[0]}</span>
+          <span className="material-avatar" data-snip-ignore>{m.author[0]}</span>
           <div>
             {m.authorUrl ? (
               <button className="material-author" title="Otwórz profil w Microsoft Edge" onClick={() => openUrl(m.authorUrl!)}>

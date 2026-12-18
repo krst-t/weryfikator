@@ -109,6 +109,8 @@ export type GameState = {
   nextClip: number
   /** pliki zapisane przez gracza (nowy zapis pod tą samą nazwą w tym samym folderze zastępuje stary) */
   saved: SavedFile[]
+  /** szefowa już wyjaśniła, co zrobić z wycinkiem (samouczek: raz na zmianę) */
+  clipHintSent: boolean
 }
 
 /** Wycinek prosto z Narzędzia Wycinanie, zanim trafi do teczki. */
@@ -122,6 +124,9 @@ export type GameAction =
   | { type: 'attach' | 'detach' | 'removeClip'; clip: number }
   | { type: 'submit'; verdict: Verdict; now: number }
   | { type: 'read' }
+
+/** samouczek po pierwszym wycinku w zmianie */
+export const CLIP_HINT = 'Masz wycinek w teczce. Dołącz go do werdyktu przyciskiem „Dołącz” albo przeciągnij go do dowodów werdyktu.'
 
 const WELCOME =
   'Cześć, witaj na pierwszej zmianie! Zgłoszenia od czytelników będę wrzucać tutaj. Każde sprawdź narzędziami. To, co potwierdza Twój werdykt, wytnij Narzędziem Wycinanie (nożyczki na pasku zadań albo Ctrl+Shift+S). Wycinki trafią do teczki sprawy po prawej. Wybierz z niej najważniejsze, najwyżej trzy, i wyślij mi werdykt. Liczy się nie tylko werdykt, ale i to, czym go uzasadnisz. Pierwsze zgłoszenie już leci.'
@@ -237,6 +242,7 @@ export function newGame(): GameState {
     nextId: 1,
     nextClip: 1,
     saved: [],
+    clipHintSent: false,
   }
 }
 
@@ -366,7 +372,11 @@ export function gameReducer(s: GameState, a: GameAction): GameState {
     case 'clip': {
       const clip: Clip = { ...a.clip, id: s.nextClip, at: s.clock }
       const next = withLive(s, (p) => ({ ...p, clips: [...p.clips, clip] }))
-      return next === s ? s : { ...next, nextClip: s.nextClip + 1 }
+      if (next === s) return s
+      const added = { ...next, nextClip: s.nextClip + 1 }
+      return s.clipHintSent
+        ? added
+        : { ...added, clipHintSent: true, queue: [...added.queue, { at: s.clock + 1500, ev: { type: 'say' as const, text: CLIP_HINT } }].sort((x, y) => x.at - y.at) }
     }
     case 'removeClip':
       return withLive(s, (p) =>

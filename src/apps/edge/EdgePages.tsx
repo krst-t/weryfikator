@@ -32,7 +32,7 @@ export function NewTabPage() {
       <div className="edge-ntp-links">
         {QUICK_LINKS.map((l) => (
           <Link key={l.url} url={l.url} className="edge-ntp-link">
-            <span className="edge-ntp-icon" style={{ background: l.color }}>
+            <span className="edge-ntp-icon" style={{ background: l.color }} data-snip-ignore>
               {l.letter}
             </span>
             <span>{l.label}</span>

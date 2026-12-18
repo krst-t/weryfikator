@@ -58,7 +58,7 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
     case 'author':
       return (
         <div className="site-author">
-          <span className="site-avatar">{b.name[0]}</span>
+          <span className="site-avatar" data-snip-ignore>{b.name[0]}</span>
           <div>
             <b>{b.url ? <Link url={b.url}>{b.name}</Link> : b.name}</b>
             <span className="site-when">{b.text}</span>
@@ -68,7 +68,7 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
     case 'comment':
       return (
         <div className="site-comment">
-          <span className="site-avatar">{b.author[0]}</span>
+          <span className="site-avatar" data-snip-ignore>{b.author[0]}</span>
           <div>
             <b>{b.url ? <Link url={b.url}>{b.author}</Link> : b.author}</b> <span className="site-when">{b.when}</span>
             <p>{b.text}</p>

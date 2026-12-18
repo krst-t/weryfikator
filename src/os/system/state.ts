@@ -19,6 +19,8 @@ export type SysNotification = {
   title: string
   body: string
   time: Date
+  /** jak długo dymek zostaje na ekranie (ms); domyślnie 7 s */
+  duration?: number
 }
 
 export type SystemState = {

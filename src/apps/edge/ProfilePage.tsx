@@ -10,7 +10,7 @@ export function ProfilePage({ url }: { url: string }) {
       <header className="pf-top">{x ? <b className="pf-brand">𝕏</b> : <b className="pf-brand">facebook</b>}</header>
       <div className="pf-cover" />
       <div className="pf-head">
-        <span className={`pf-avatar${p.avatar ? '' : ' empty'}`} aria-label={p.avatar ? 'Zdjęcie profilowe' : 'Brak zdjęcia profilowego'}>
+        <span className={`pf-avatar${p.avatar ? '' : ' empty'}`} aria-label={p.avatar ? 'Zdjęcie profilowe' : 'Brak zdjęcia profilowego'} data-snip-ignore>
           {p.avatar ?? (
             <svg viewBox="0 0 40 40" width="60" height="60" aria-hidden>
               <circle cx="20" cy="15" r="8" fill="#fff" />

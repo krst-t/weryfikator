@@ -186,7 +186,7 @@ export function Edge({ win }: AppProps) {
               {t.loading !== null ? (
                 <span className="edge-tab-spinner" />
               ) : (
-                <span className="edge-favicon" style={{ background: info.color }}>
+                <span className="edge-favicon" style={{ background: info.color }} data-snip-ignore>
                   {info.letter}
                 </span>
               )}
@@ -272,7 +272,7 @@ export function Edge({ win }: AppProps) {
             onAuxClick={(e) => e.button === 1 && openTab(f.url)}
             onMouseDown={(e) => e.button === 1 && e.preventDefault()}
           >
-            <span className="edge-favicon" style={{ background: f.color }}>
+            <span className="edge-favicon" style={{ background: f.color }} data-snip-ignore>
               {f.letter}
             </span>
             {f.label}

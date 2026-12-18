@@ -41,7 +41,7 @@ type ChatId = (typeof CHATS)[number]['id']
 
 function Avatar({ initials, color, size = 32 }: { initials: string; color: string; size?: number }) {
   return (
-    <span className="msgr-avatar" style={{ background: color, width: size, height: size, fontSize: size * 0.38 }}>
+    <span className="msgr-avatar" data-snip-ignore style={{ background: color, width: size, height: size, fontSize: size * 0.38 }}>
       {initials}
     </span>
   )
