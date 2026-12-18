@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const kinoWisla: Case = {
+  id: 'kino-wisla',
+  title: 'Kino „Wisła” do wyburzenia',
+  brief:
+    'Profil Kamieniec Retro pisze, że kino „Wisła” zostanie zburzone, a ludzie już podpisują petycję. Sprawdź, co naprawdę wiadomo.',
+  claim: 'Sprawdź, czy w styczniu kino „Wisła” zostanie zburzone.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Kamieniec Retro',
+    posted: '7 godz.',
+    url: 'www.facebook.com/kamieniecretro/posts/66120',
+    text: 'Koniec epoki 😢 Deweloper kupił kino „Wisła”, w styczniu wchodzą koparki! Tak ma wyglądać to miejsce:',
+    image: {
+      file: 'kino_wisla_wizualizacja.jpg',
+      art: 'apartamentowiec',
+      alt: 'Wizualizacja nowoczesnego apartamentowca',
+      meta: { width: 960, height: 600, bytes: 132_400 },
+    },
+    reactions: 2100,
+    comments: 640,
+  },
+  difficulty: 2,
+  tags: ['plotka-inwestycja', 'urzad'],
+  correctVerdict: 'niepotwierdzone',
+  evidence: [
+    {
+      id: 'kino-wz',
+      tool: 'google-search',
+      label: 'BIP: wniosek o warunki zabudowy dla działki kina złożono, decyzji nie wydano',
+      grade: 'trafny',
+      reason: 'Ktoś planuje budowę, ale urząd jeszcze niczego nie zdecydował.',
+      anchors: ['strona:bip.kamieniec.gov.pl/warunki-zabudowy:kinowa-3'],
+    },
+    {
+      id: 'kino-wlasciciel',
+      tool: 'google-search',
+      label: 'Właściciel: „rozmawiamy z kilkoma firmami, nic nie podpisano”',
+      grade: 'trafny',
+      reason: 'Sprzedaż nie jest przesądzona, więc informacja o kupnie jest przedwczesna.',
+      anchors: ['strona:kamieniec24.pl/2026/12/17/kino-wisla-wlasciciel:wlasciciel', 'google:kamieniec24.pl/2026/12/17/kino-wisla-wlasciciel'],
+    },
+    {
+      id: 'kino-pozwolenia',
+      tool: 'google-search',
+      label: 'Wśród wydanych pozwoleń nie ma zgody na rozbiórkę kina',
+      grade: 'trafny',
+      reason: 'Bez pozwolenia na rozbiórkę koparki nie mogą wejść w styczniu.',
+      anchors: ['strona:bip.kamieniec.gov.pl/pozwolenia-2026:lista'],
+    },
+    {
+      id: 'kino-repertuar',
+      tool: 'google-search',
+      label: 'Kino nie ma jeszcze repertuaru na styczeń',
+      grade: 'slaby',
+      reason: 'W poprzednich latach też publikowało go późno, więc to niczego nie dowodzi.',
+      anchors: ['strona:kinowisla.pl/repertuar:styczen'],
+    },
+    {
+      id: 'kino-wizualizacja',
+      tool: 'google-lens',
+      label: 'Wizualizacja apartamentowca z posta',
+      grade: 'bledny',
+      reason: 'Google Lens pokazuje, że to inwestycja z innego miasta, a nie plan dla kina.',
+      anchors: ['lens:apartamenty-nadzalewem.pl/wizualizacje'],
+    },
+    {
+      id: 'kino-petycja',
+      tool: 'google-search',
+      label: 'Petycję w obronie kina podpisało 3,4 tys. osób',
+      grade: 'bledny',
+      reason: 'Petycja pokazuje obawy mieszkańców, a nie decyzję o rozbiórce.',
+      anchors: ['strona:naszepetycje.pl/ratujmy-kino-wisla:podpisy'],
+    },
+  ],
+  explanation:
+    'Na razie nie wiadomo: ktoś złożył wniosek o warunki zabudowy, ale urząd go nie rozpatrzył, właściciel niczego nie podpisał, a pozwolenia na rozbiórkę nie ma. Wizualizacja w poście pochodzi z innego miasta.',
+  tip: 'Plotki o inwestycjach sprawdzaj w BIP: wniosek to nie decyzja, a warunki zabudowy to nie pozwolenie na rozbiórkę.',
+  timeLimitSec: 360,
+  virality: { shares: 3200, perMinute: 180 },
+}

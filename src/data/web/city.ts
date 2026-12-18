@@ -19,6 +19,8 @@ export const snap = (at: string, title: string, blocks: WebBlock[]): Snapshot =>
 
 export const city: WebContent = {
   sites: [
+    // regionalny portal, który przepisuje cudze teksty (sprawy „Opłata za ławkę” i „Tysiące przeciw ścieżce”)
+    { host: 'wiescizpowiatu.pl', name: 'Wieści z Powiatu', tagline: 'Portal informacyjny powiatu kamienieckiego', color: '#37474f', font: 'serif' },
     {
       host: 'www.mpk-kamieniec.pl',
       name: 'MPK Kamieniec Nadrzeczny',
@@ -86,6 +88,16 @@ export const city: WebContent = {
     },
   ],
   whois: [
+    {
+      domain: 'wiescizpowiatu.pl',
+      registrar: 'Domeny Regionalne sp. z o.o.',
+      created: '02.03.2015',
+      updated: '01.03.2026',
+      expires: '02.03.2027',
+      registrant: 'Wydawnictwo Powiatowe sp. z o.o.',
+      nameservers: ['ns1.regionhost.pl', 'ns2.regionhost.pl'],
+      anchors: { created: 'whois:wiescizpowiatu.pl:created' },
+    },
     {
       domain: 'kamieniec.gov.pl',
       registrar: 'Naukowa i Akademicka Sieć Komputerowa',
@@ -177,6 +189,17 @@ export const city: WebContent = {
       y: 70,
       keywords: ['wodowskaz', 'imgw', 'hydrolog', 'wiern', 'rzek', 'stan', 'wod'],
       description: 'Pomiar poziomu wody w rzece Wierna. Aktualne dane publikuje IMGW-PIB (także w portalu dane.gov.pl).',
+    },
+    {
+      id: 'torowa',
+      name: 'ul. Torowa',
+      kind: 'Ulica',
+      address: 'ul. Torowa, Kamieniec Nadrzeczny',
+      x: 26,
+      y: 24,
+      keywords: ['torow', 'ulic', 'dworzec', 'dworc', 'kamien', 'budow'],
+      description: 'Ulica przy torach kolejowych, między dworcem a zajezdnią tramwajową.',
+      street: { art: 'torowa', date: 'sierpień 2025', anchor: 'streetview:torowa:zdjecie' },
     },
     {
       id: 'zajezdnia',

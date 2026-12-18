@@ -182,6 +182,7 @@ export const common: WebContent = {
           t: 'links',
           title: 'Grudzień 2026',
           items: [
+            { label: 'Ewakuacja w rejonie ul. Torowej', url: 'www.kamieniec.gov.pl/komunikaty/ewakuacja-torowa', date: '17.12.2026' },
             { label: 'Sytuacja hydrologiczna: stan rzeki Wierna w normie', url: 'www.kamieniec.gov.pl/komunikaty/sytuacja-hydrologiczna', date: '16.12.2026' },
             { label: 'Uwaga na fałszywe strony o „bonie energetycznym”', url: 'www.kamieniec.gov.pl/komunikaty/falszywy-bon', date: '14.12.2026' },
             { label: 'Zajęcia w Zespole Szkół Technicznych odwołane 18 grudnia', url: 'www.kamieniec.gov.pl/komunikaty/zst-zajecia-odwolane', date: '17.12.2026' },
@@ -248,6 +249,8 @@ export const common: WebContent = {
           items: [
             { label: 'Uchwały podjęte w 2026 roku', url: 'bip.kamieniec.gov.pl/uchwaly-2026' },
             { label: 'Sesje Rady Miasta i transmisje', url: 'bip.kamieniec.gov.pl/sesje' },
+            { label: 'Wnioski o warunki zabudowy', url: 'bip.kamieniec.gov.pl/warunki-zabudowy' },
+            { label: 'Wydane pozwolenia na budowę i rozbiórkę', url: 'bip.kamieniec.gov.pl/pozwolenia-2026' },
           ],
         },
       ],
@@ -267,6 +270,7 @@ export const common: WebContent = {
             { label: 'Nr XXIII/305/2026 w sprawie programu opieki nad zwierzętami bezdomnymi', url: 'bip.kamieniec.gov.pl/uchwaly-2026/xxiii-305', date: '29.10.2026' },
             { label: 'Nr XXIII/304/2026 w sprawie regulaminu targowiska miejskiego', url: 'bip.kamieniec.gov.pl/uchwaly-2026/xxiii-304', date: '29.10.2026' },
             { label: 'Nr XXII/298/2026 w sprawie stawek opłaty za odpady', url: 'bip.kamieniec.gov.pl/uchwaly-2026/xxii-298', date: '24.09.2026' },
+            { label: 'Nr XXII/297/2026 w sprawie dotacji do wymiany źródeł ciepła', url: 'bip.kamieniec.gov.pl/uchwaly-2026/xxii-297', date: '24.09.2026' },
           ],
           anchor: 'strona:bip.kamieniec.gov.pl/uchwaly-2026:lista',
         },
@@ -299,6 +303,8 @@ export const common: WebContent = {
           title: 'Komunikaty',
           items: [
             { label: 'Duże zwierzę przy ul. Leśnej – brak innych zgłoszeń', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/zwierze-lesna', date: '17.12.2026' },
+            { label: 'Niewybuch na budowie przy ul. Torowej', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/niewybuch-torowa', date: '17.12.2026' },
+            { label: 'Biały bus pod szkołami – brak zgłoszeń', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/bialy-bus', date: '17.12.2026' },
             { label: 'Bezpieczne zakupy przed świętami', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/zakupy-swieta', date: '15.12.2026' },
             { label: 'Kontrole trzeźwości kierowców w weekend', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/kontrole', date: '11.12.2026' },
             { label: 'Zaginiona 15-latka odnaleziona', url: 'kamieniec-nadrzeczny.policja.gov.pl/komunikaty/2023-03-odnaleziona', date: '16.03.2023' },

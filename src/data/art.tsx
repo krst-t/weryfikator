@@ -94,6 +94,116 @@ const SCENES: Record<ArtId, () => ReactElement> = {
   'dzik-galeria': () => <Galeria boar />,
   'dzik-galeria-2': () => <Galeria boar flip />,
   galeria: () => <Galeria boar={false} />,
+  // biały bus pod szkołą: dostawca stołówki z logo na drzwiach (sprawa „Biały bus”)
+  'bus-szkola': () => (
+    <>
+      <rect width="400" height="250" fill="#cfe0ee" />
+      <rect x="0" y="40" width="400" height="120" fill="#e8d9b5" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={20 + i * 78} y="60" width="44" height="40" fill="#5d7488" />
+      ))}
+      <rect x="160" y="112" width="80" height="48" fill="#7a5c3e" />
+      <text x="200" y="54" fill="#5a4a2a" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        SZKOŁA PODSTAWOWA NR 2
+      </text>
+      <rect x="0" y="160" width="400" height="90" fill="#8a8a8a" />
+      <rect x="0" y="160" width="400" height="10" fill="#b7b2a8" />
+      {/* bus */}
+      <path d="M70 150 h180 q30 0 40 30 v40 h-220 z" fill="#f5f5f5" stroke="#999" strokeWidth="2" />
+      <path d="M250 154 q22 2 32 26 h-32 z" fill="#a9c4d6" />
+      <rect x="90" y="160" width="60" height="22" fill="#a9c4d6" />
+      <rect x="170" y="172" width="58" height="36" fill="none" stroke="#bbb" strokeWidth="2" />
+      <circle cx="199" cy="186" r="9" fill="#e67e22" />
+      <text x="199" y="204" fill="#d35400" fontSize="7" fontWeight="700" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        Smaczna Stołówka
+      </text>
+      <circle cx="110" cy="222" r="14" fill="#222" />
+      <circle cx="250" cy="222" r="14" fill="#222" />
+    </>
+  ),
+  // wizualizacja apartamentowca z innego miasta (sprawa „Kino Wisła”)
+  apartamentowiec: () => (
+    <>
+      <rect width="400" height="250" fill="#bcd7ef" />
+      <rect x="90" y="30" width="220" height="190" fill="#eceff1" />
+      {[0, 1, 2, 3, 4, 5].map((r) =>
+        [0, 1, 2, 3, 4].map((c) => <rect key={`${r}${c}`} x={104 + c * 42} y={42 + r * 28} width="30" height="18" fill="#78909c" />),
+      )}
+      {[0, 1, 2, 3, 4, 5].map((r) => (
+        <rect key={r} x="90" y={60 + r * 28} width="220" height="3" fill="#b0bec5" />
+      ))}
+      <rect x="0" y="220" width="400" height="30" fill="#9ccc65" />
+      <circle cx="50" cy="200" r="26" fill="#66bb6a" />
+      <circle cx="350" cy="196" r="30" fill="#66bb6a" />
+      <text x="200" y="20" fill="#37474f" fontSize="11" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        wizualizacja
+      </text>
+    </>
+  ),
+  // ewakuacja z innego miasta, 2019 (sprawa „Bomba na budowie”)
+  ewakuacja: () => (
+    <>
+      <rect width="400" height="250" fill="#b0bec5" />
+      <rect x="0" y="50" width="160" height="140" fill="#a1887f" />
+      <rect x="250" y="70" width="150" height="120" fill="#bcaaa4" />
+      <path d="M180 190 l30 -80 l30 80 z" fill="#ffb300" />
+      <rect x="196" y="120" width="28" height="10" fill="#6d4c41" />
+      <rect x="0" y="190" width="400" height="60" fill="#757575" />
+      <path d="M0 175 h400" stroke="#d50000" strokeWidth="5" strokeDasharray="22 14" />
+      <path d="M0 175 h400" stroke="#fff" strokeWidth="5" strokeDasharray="14 22" strokeDashoffset="-22" />
+      {[40, 90, 300, 345].map((x, i) => (
+        <g key={i}>
+          <circle cx={x} cy="198" r="7" fill="#5d4037" />
+          <rect x={x - 7} y="205" width="14" height="28" fill={i % 2 ? '#1565c0' : '#2e7d32'} />
+        </g>
+      ))}
+      <rect x="120" y="200" width="60" height="30" fill="#fff" stroke="#1a237e" strokeWidth="2" />
+      <text x="150" y="219" fill="#1a237e" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        POLICJA
+      </text>
+    </>
+  ),
+  // Street View ul. Torowej z sierpnia 2025: pusty plac, budowy jeszcze nie ma
+  torowa: () => (
+    <>
+      <rect width="400" height="250" fill="#a5cbe8" />
+      <rect x="0" y="80" width="120" height="110" fill="#c9a77c" />
+      <rect x="300" y="90" width="100" height="100" fill="#b0bec5" />
+      <rect x="120" y="150" width="180" height="40" fill="#9e9d6a" />
+      <path d="M120 150 h180" stroke="#7a7a5a" strokeWidth="2" />
+      {[130, 160, 190, 220, 250, 280].map((x) => (
+        <rect key={x} x={x} y="140" width="3" height="50" fill="#666" />
+      ))}
+      <path d="M130 145 h153 M130 165 h153" stroke="#888" strokeWidth="1.5" />
+      <rect x="0" y="190" width="400" height="60" fill="#5e5e5e" />
+      <path d="M20 222 h50 M120 222 h50 M220 222 h50 M320 222 h50" stroke="#e8e8e8" strokeWidth="3" />
+      <rect x="196" y="120" width="70" height="20" fill="#fff" stroke="#999" />
+      <text x="231" y="134" fill="#555" fontSize="8" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        DZIAŁKA NA SPRZEDAŻ
+      </text>
+    </>
+  ),
+  // ulotka programu dopłat do wymiany pieca (sprawa „8000 zł do pieca”)
+  'ulotka-piec': () => (
+    <>
+      <rect width="400" height="250" fill="#f1f8e9" />
+      <rect width="400" height="50" fill="#2e7d32" />
+      <text x="200" y="32" fill="#fff" fontSize="19" fontWeight="800" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        WYMIEŃ PIEC – DOSTAŃ DO 8000 ZŁ!
+      </text>
+      <text fill="#1b5e20" fontFamily="Segoe UI, sans-serif">
+        <tspan x="24" y="84" fontSize="14" fontWeight="700">Miasto Kamieniec Nadrzeczny dopłaca</tspan>
+        <tspan x="24" y="104" fontSize="14" fontWeight="700">do wymiany starego pieca na ekologiczny.</tspan>
+        <tspan x="24" y="132" fontSize="12">✓ dla właścicieli domów i mieszkań</tspan>
+        <tspan x="24" y="150" fontSize="12">✓ wnioski do 31 marca 2027</tspan>
+        <tspan x="24" y="168" fontSize="12">✓ wniosek w urzędzie albo przez ePUAP</tspan>
+      </text>
+      <rect x="20" y="186" width="360" height="44" rx="6" fill="#fff" stroke="#2e7d32" strokeWidth="2" />
+      <text x="200" y="213" fill="#1b5e20" fontSize="14" fontWeight="700" textAnchor="middle" fontFamily="Segoe UI, sans-serif">
+        Szczegóły: www.kamieniec.gov.pl/piec
+      </text>
+    </>
+  ),
   // zrzut ekranu z dziennika elektronicznego (sprawa „Jutro nie ma lekcji”)
   'zrzut-dziennik': () => (
     <>

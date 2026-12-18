@@ -4,6 +4,11 @@ import { bilety } from './bilety'
 import { bon } from './bon'
 import { burmistrz } from './burmistrz'
 import { dzik } from './dzik'
+import { bomba } from './bomba'
+import { bus } from './bus'
+import { kino } from './kino'
+import { piec } from './piec'
+import { sciezka } from './sciezka'
 import { lawka } from './lawka'
 import { puma } from './puma'
 import { ratusz } from './ratusz'
@@ -42,6 +47,11 @@ export const CASE_WEB: Record<string, WebContent> = {
   'oplata-za-lawke': lawka,
   'ratusz-rozowy': ratusz,
   'dzik-w-galerii': dzik,
+  'sciezka-rowerowa': sciezka,
+  'bialy-bus': bus,
+  'kino-wisla': kino,
+  'bomba-na-budowie': bomba,
+  'doplata-do-pieca': piec,
 }
 
 /** Cała treść, także ukryta: do wyglądu serwisów i rozpoznawania znanych adresów. */

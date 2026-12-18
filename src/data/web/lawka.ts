@@ -11,7 +11,6 @@ const CYTAT = '„Ławka to dobro wspólne, a dobro wspólne się zużywa” –
 
 export const lawka: WebContent = {
   sites: [
-    { host: 'wiescizpowiatu.pl', name: 'Wieści z Powiatu', tagline: 'Portal informacyjny powiatu kamienieckiego', color: '#37474f', font: 'serif' },
     {
       host: 'kurierbzdurny.pl',
       name: 'Kurier Bzdurny',
@@ -122,16 +121,6 @@ export const lawka: WebContent = {
     },
   ],
   whois: [
-    {
-      domain: 'wiescizpowiatu.pl',
-      registrar: 'Domeny Regionalne sp. z o.o.',
-      created: '02.03.2015',
-      updated: '01.03.2026',
-      expires: '02.03.2027',
-      registrant: 'Wydawnictwo Powiatowe sp. z o.o.',
-      nameservers: ['ns1.regionhost.pl', 'ns2.regionhost.pl'],
-      anchors: { created: 'whois:wiescizpowiatu.pl:created' },
-    },
     {
       domain: 'kurierbzdurny.pl',
       registrar: 'WebDomeny24 sp. z o.o.',
