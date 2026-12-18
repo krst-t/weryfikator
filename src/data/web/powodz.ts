@@ -2,7 +2,6 @@ import type { WebContent } from './types'
 
 /** Sprawa „Powódź w Kamieńcu Nadrzecznym”: zdjęcie z 2019 roku udostępniane jako wczorajsze. */
 export const powodz: WebContent = {
-  sites: [{ host: 'forum.kamieniec.info', name: 'Forum Kamieniec.info', tagline: 'Forum mieszkańców', color: '#4a6b3a', font: 'sans' }],
   results: [
     {
       url: 'kamieniec24.pl/2019/04/15/powodz-zalala-centrum',

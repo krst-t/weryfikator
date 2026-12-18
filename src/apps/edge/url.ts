@@ -1,4 +1,4 @@
-import { archiveFor, datasetById, imageAt, pageAt, placeById, profileAt, siteOf } from '../../data/web'
+import { isKnownHost, siteOf, type Web } from '../../data/web'
 
 /** Adresy przechowujemy bez https://, np. 'www.google.com/search?q=powodz'. */
 export const NEW_TAB = 'edge://newtab'
@@ -90,9 +90,11 @@ export type Route =
   | { kind: 'profile'; url: string }
   /** sam obraz otwarty w karcie (menu „Otwórz obraz w nowej karcie”) */
   | { kind: 'image'; url: string }
-  | { kind: 'not-found'; host: string }
+  /** strona nie istnieje: `known` = serwis jest znany (strona 404 w jego wyglądzie), inaczej błąd DNS */
+  | { kind: 'not-found'; host: string; known: boolean }
 
-export function route(url: string): Route {
+/** Co pokazać pod adresem. `web` = internet widoczny w tej chwili (ukryta strona sprawy zachowuje się jak nieistniejąca). */
+export function route(url: string, web: Web): Route {
   if (url === NEW_TAB || url.startsWith('edge://')) return { kind: 'newtab' }
   const u = new URL(`https://${url}`)
   const parts = u.pathname.split('/').filter(Boolean)
@@ -100,7 +102,7 @@ export function route(url: string): Route {
     if (u.pathname === '/search') return { kind: 'search', q: u.searchParams.get('q') ?? '' }
     if (parts[0] === 'maps') {
       if (parts[1] === 'search' && parts[2]) return { kind: 'maps', q: dec(parts[2]), place: null, street: false }
-      if (parts[1] === 'place' && parts[2] && placeById(parts[2])) return { kind: 'maps', q: null, place: parts[2], street: parts[3] === 'streetview' }
+      if (parts[1] === 'place' && parts[2] && web.placeById(parts[2])) return { kind: 'maps', q: null, place: parts[2], street: parts[3] === 'streetview' }
       return { kind: 'maps', q: null, place: null, street: false }
     }
     return { kind: 'google' }
@@ -114,23 +116,23 @@ export function route(url: string): Route {
   }
   if (u.hostname === 'tineye.com') return { kind: 'tineye', file: u.pathname === '/search' ? u.searchParams.get('file') : null }
   if (u.hostname === 'dane.gov.pl') {
-    if (parts[1] === 'dataset' && parts[2] && datasetById(parts[2])) return { kind: 'dane', q: null, dataset: parts[2] }
+    if (parts[1] === 'dataset' && parts[2] && web.datasetById(parts[2])) return { kind: 'dane', q: null, dataset: parts[2] }
     if (parts[1] === 'search') return { kind: 'dane', q: u.searchParams.get('q') ?? '', dataset: null }
     return { kind: 'dane', q: null, dataset: null }
   }
-  if (profileAt(url)) return { kind: 'profile', url }
+  if (web.profileAt(url)) return { kind: 'profile', url }
   if (u.hostname === 'lens.google.com') {
     const file = u.searchParams.get('file')
     return file ? { kind: 'lens-results', file } : { kind: 'lens' }
   }
-  if (pageAt(url)) return { kind: 'page', url }
-  if (imageAt(url)) return { kind: 'image', url }
-  return { kind: 'not-found', host: u.hostname }
+  if (web.pageAt(url)) return { kind: 'page', url }
+  if (web.imageAt(url)) return { kind: 'image', url }
+  return { kind: 'not-found', host: u.hostname, known: isKnownHost(u.hostname) }
 }
 
 /** Tytuł karty i kolor jej ikony. */
-export function tabInfo(url: string): { title: string; letter: string; color: string } {
-  const r = route(url)
+export function tabInfo(url: string, web: Web): { title: string; letter: string; color: string } {
+  const r = route(url, web)
   switch (r.kind) {
     case 'newtab':
       return { title: 'Nowa karta', letter: '', color: '#0f6cbd' }
@@ -143,34 +145,37 @@ export function tabInfo(url: string): { title: string; letter: string; color: st
       return { title: 'Google Lens', letter: 'L', color: '#4285f4' }
     case 'page': {
       const site = siteOf(url)
-      return { title: pageAt(url)!.title, letter: site.name[0], color: site.color }
+      return { title: web.pageAt(url)!.title, letter: site.name[0], color: site.color }
     }
     case 'whois':
       return { title: r.domain ? `${r.domain} – WHOIS | whois.com` : 'WHOIS – whois.com', letter: 'W', color: '#1d5d90' }
     case 'wayback': {
-      const title = r.target ? (r.at ? `${archiveFor(r.target)?.snapshots[0]?.title ?? r.target} (Wayback Machine)` : `Wayback Machine – ${r.target}`) : 'Wayback Machine'
+      const title = r.target ? (r.at ? `${web.archiveFor(r.target)?.snapshots[0]?.title ?? r.target} (Wayback Machine)` : `Wayback Machine – ${r.target}`) : 'Wayback Machine'
       return { title, letter: 'IA', color: '#2c2c2c' }
     }
     case 'tineye':
       return { title: r.file ? `${r.file} – TinEye` : 'TinEye – wyszukiwanie obrazem', letter: 'T', color: '#3a8ebc' }
     case 'maps': {
-      const place = r.place ? placeById(r.place) : undefined
+      const place = r.place ? web.placeById(r.place) : undefined
       return { title: place ? `${place.name} – Mapy Google` : r.q ? `${r.q} – Mapy Google` : 'Mapy Google', letter: 'M', color: '#34a853' }
     }
     case 'dane': {
-      const d = r.dataset ? datasetById(r.dataset) : undefined
+      const d = r.dataset ? web.datasetById(r.dataset) : undefined
       return { title: d ? `${d.title} – dane.gov.pl` : 'Otwarte dane – dane.gov.pl', letter: 'D', color: '#2b5aa0' }
     }
     case 'profile': {
-      const p = profileAt(url)!
+      const p = web.profileAt(url)!
       return { title: p.platform === 'X' ? `${p.name} (${p.handle}) / X` : `${p.name} | Facebook`, letter: p.platform === 'X' ? 'X' : 'f', color: siteOf(url).color }
     }
     case 'image': {
-      const image = imageAt(url)!
+      const image = web.imageAt(url)!
       const site = siteOf(url)
       return { title: `${image.file} (${image.meta.width}×${image.meta.height})`, letter: site.name[0], color: site.color }
     }
-    case 'not-found':
-      return { title: r.host, letter: '!', color: '#8a8a8a' }
+    case 'not-found': {
+      if (!r.known) return { title: r.host, letter: '!', color: '#8a8a8a' }
+      const site = siteOf(url)
+      return { title: `404 – Nie znaleziono strony | ${site.name}`, letter: site.name[0], color: site.color }
+    }
   }
 }

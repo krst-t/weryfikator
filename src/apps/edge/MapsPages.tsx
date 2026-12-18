@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
-import { allPlaces, placeById, searchPlaces } from '../../data/web'
+import { useWeb } from '../../game/web'
 import type { Place } from '../../data/web/types'
 import { SearchGlyph } from '../../os/icons'
 import { Link } from './Link'
@@ -9,10 +9,11 @@ import { mapsSearchUrl, placeUrl } from './url'
 
 /** Mapy Google: plan Kamieńca Nadrzecznego, wyszukiwanie miejsc i Street View. */
 export function MapsPage({ q, place, street }: { q: string | null; place: string | null; street: boolean }) {
-  const p = place ? placeById(place) : undefined
+  const web = useWeb()
+  const p = place ? web.placeById(place) : undefined
   if (p && street && p.street) return <StreetView place={p} />
-  const results = q ? searchPlaces(q) : []
-  const pins = p ? [p] : q ? results : allPlaces()
+  const results = q ? web.searchPlaces(q) : []
+  const pins = p ? [p] : q ? results : web.allPlaces()
   return (
     <div className="svc mp">
       <aside className="mp-panel">

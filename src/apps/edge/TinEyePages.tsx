@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
-import { imageByFile, tineyeMatches } from '../../data/web'
+import { useWeb } from '../../game/web'
 import { Anchor } from '../../game/Anchor'
 import { FilePicker, ImageDrop } from './imageInput'
 import { Link } from './Link'
@@ -74,9 +74,10 @@ type Sort = 'oldest' | 'newest' | 'size'
 
 /** Wyniki TinEye: domyślnie od najstarszego, bo najstarsze znalezienie zwykle prowadzi do źródła. */
 export function TinEyeResults({ file }: { file: string }) {
-  const image = imageByFile(file)
+  const web = useWeb()
+  const image = web.imageByFile(file)
   const [sort, setSort] = useState<Sort>('oldest')
-  const matches = (image ? tineyeMatches(image.art) : []).slice().sort((a, b) => {
+  const matches = (image ? web.tineyeMatches(image.art) : []).slice().sort((a, b) => {
     if (sort === 'size') return parseInt(b.size) - parseInt(a.size)
     const d = dayKey(a.firstSeen) - dayKey(b.firstSeen)
     return sort === 'oldest' ? d : -d

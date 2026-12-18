@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react'
 import { CASE_BY_ID } from '../data/cases'
+import { webForCase } from '../data/web'
 import { useSystem } from '../os/system/state'
 import {
   BOSS,
+  currentCaseId,
   GameContext,
   GameUnreadContext,
   gameReducer,
@@ -16,6 +18,7 @@ import {
   type SavedFile,
 } from './state'
 import type { Verdict } from './types'
+import { WebContext } from './web'
 
 /** co tyle ms przesuwa się zegar gry */
 const TICK = 500
@@ -90,10 +93,14 @@ export function GameProvider({ paused, chatVisible, children }: Props) {
   )
 
   const api = useMemo<GameApi>(() => ({ ...state, ...actions, typing: isTyping(state) }), [state, actions])
+  // widoczny internet zmienia się tylko z nową sprawą (webForCase zapamiętuje zbiory)
+  const web = webForCase(currentCaseId(state))
 
   return (
     <GameContext.Provider value={api}>
-      <GameUnreadContext.Provider value={state.unread}>{children}</GameUnreadContext.Provider>
+      <WebContext.Provider value={web}>
+        <GameUnreadContext.Provider value={state.unread}>{children}</GameUnreadContext.Provider>
+      </WebContext.Provider>
     </GameContext.Provider>
   )
 }

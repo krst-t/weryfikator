@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
-import { imageUrl, siteOf, webImage } from '../../data/web'
+import { imageUrl, isHiddenPage, siteOf, webImage } from '../../data/web'
+import { useWeb } from '../../game/web'
 import type { WebBlock, WebPage } from '../../data/web/types'
 import type { ArtId } from '../../game/types'
 import { Anchor } from '../../game/Anchor'
@@ -75,22 +76,30 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
         </div>
       )
     case 'links':
-      return (
-        <section>
-          <h2>{b.title}</h2>
-          <ul>
-            {b.items.map((it) => (
-              <li key={it.label}>
-                <Link url={it.url}>{it.label}</Link>
-                {it.date && <span className="site-when"> · {it.date}</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
+      return <Links title={b.title} items={b.items} />
     case 'form':
       return <PhishingForm title={b.title} fields={b.fields} button={b.button} />
   }
+}
+
+/** Lista linków. Link do strony ukrytej sprawy znika, jakby tej strony jeszcze nie było. */
+function Links({ title, items }: { title: string; items: { label: string; url: string; date?: string }[] }) {
+  const web = useWeb()
+  const shown = items.filter((it) => !isHiddenPage(it.url, web))
+  if (!shown.length) return null
+  return (
+    <section>
+      <h2>{title}</h2>
+      <ul>
+        {shown.map((it) => (
+          <li key={it.label}>
+            <Link url={it.url}>{it.label}</Link>
+            {it.date && <span className="site-when"> · {it.date}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 }
 
 /** Obraz na stronie: prawy przycisk otwiera menu przeglądarki (m.in. „Zapisz obraz jako…”). */

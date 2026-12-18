@@ -4,6 +4,8 @@ import { Link } from './Link'
 import { useEdgeNav } from './nav'
 import { FAVORITES } from './favorites'
 import { googleSearchUrl } from './url'
+import { hostOf, siteOf } from '../../data/web'
+import { SitePage } from './SitePage'
 
 const QUICK_LINKS = [
   ...FAVORITES,
@@ -79,5 +81,23 @@ export function NotFoundPage({ host }: { host: string }) {
         <Link url={googleSearchUrl(host)}>Wyszukaj „{host}” w Google</Link>
       </p>
     </ErrorPage>
+  )
+}
+
+/** Strona 404 w wyglądzie serwisu: serwis istnieje, ale pod tym adresem nie ma strony. */
+export function MissingPage({ url }: { url: string }) {
+  const site = siteOf(url)
+  return (
+    <SitePage
+      page={{
+        url,
+        title: `404 – Nie znaleziono strony | ${site.name}`,
+        blocks: [
+          { t: 'h1', text: '404 – Nie znaleziono strony' },
+          { t: 'p', text: 'Strona, której szukasz, nie istnieje albo została usunięta. Sprawdź, czy adres jest wpisany poprawnie.' },
+          { t: 'links', title: 'Co możesz zrobić', items: [{ label: `Przejdź na stronę główną serwisu ${site.name}`, url: hostOf(url) }] },
+        ],
+      }}
+    />
   )
 }

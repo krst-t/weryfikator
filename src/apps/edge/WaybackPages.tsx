@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { archiveFor, hostOf } from '../../data/web'
+import { hostOf } from '../../data/web'
+import { useWeb } from '../../game/web'
 import type { ArchivedUrl, Snapshot } from '../../data/web/types'
 import { Anchor } from '../../game/Anchor'
 import { Link } from './Link'
@@ -60,7 +61,7 @@ export function WaybackHome() {
 
 /** Kalendarz kopii jednego adresu. */
 export function WaybackCalendar({ target }: { target: string }) {
-  const entry = archiveFor(target)
+  const entry = useWeb().archiveFor(target)
   return (
     <div className="svc wb">
       <header className="wb-header">
@@ -74,7 +75,8 @@ export function WaybackCalendar({ target }: { target: string }) {
 
 function NotArchived({ target }: { target: string }) {
   const host = hostOf(target)
-  const root = host !== target && archiveFor(host)
+  const web = useWeb()
+  const root = host !== target && web.archiveFor(host)
   return (
     <div className="wb-none">
       <h1>Wayback Machine nie ma kopii tego adresu.</h1>
@@ -148,7 +150,7 @@ function Calendar({ entry, target }: { entry: ArchivedUrl; target: string }) {
 
 /** Jedna kopia strony z paskiem archiwum na górze. Archiwum pokazuje kopię najbliższą podanej dacie. */
 export function WaybackSnapshot({ target, at }: { target: string; at: string }) {
-  const entry = archiveFor(target)
+  const entry = useWeb().archiveFor(target)
   if (!entry) return <WaybackCalendar target={target} />
   const snaps = [...entry.snapshots].sort((a, b) => a.at.localeCompare(b.at))
   const want = Number(at.padEnd(14, '0'))

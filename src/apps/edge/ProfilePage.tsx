@@ -1,9 +1,9 @@
-import { profileAt } from '../../data/web'
+import { useWeb } from '../../game/web'
 import { Anchor } from '../../game/Anchor'
 
 /** Profil w serwisie społecznościowym: kim jest autor, od kiedy ma konto i co zwykle publikuje. */
 export function ProfilePage({ url }: { url: string }) {
-  const p = profileAt(url)!
+  const p = useWeb().profileAt(url)!
   const x = p.platform === 'X'
   return (
     <div className={`svc pf ${x ? 'pf-x' : 'pf-fb'}`}>

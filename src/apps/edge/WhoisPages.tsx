@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { registrableDomain, whoisFor } from '../../data/web'
+import { registrableDomain } from '../../data/web'
+import { useWeb } from '../../game/web'
 import type { WhoisRecord } from '../../data/web/types'
 import { Anchor } from '../../game/Anchor'
 import { Link } from './Link'
@@ -9,9 +10,10 @@ import { whoisUrl } from './url'
 /** whois.com: kto i kiedy zarejestrował domenę. */
 export function WhoisPage({ domain }: { domain: string | null }) {
   const nav = useEdgeNav()
+  const web = useWeb()
   const [q, setQ] = useState(domain ?? '')
   const key = domain ? registrableDomain(domain) : null
-  const rec = key ? whoisFor(key) : undefined
+  const rec = key ? web.whoisFor(key) : undefined
   return (
     <div className="svc wh">
       <header className="wh-header">

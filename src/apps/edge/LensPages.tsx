@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
-import { imageByFile, lensMatches, siteOf } from '../../data/web'
+import { siteOf } from '../../data/web'
+import { useWeb } from '../../game/web'
 import { Anchor } from '../../game/Anchor'
 import { CameraGlyph } from './GooglePages'
 import { FilePicker, ImageDrop } from './imageInput'
@@ -71,8 +72,9 @@ export function LensHome() {
 
 /** Wyniki Google Lens: obraz po lewej, strony z tym samym obrazem po prawej. */
 export function LensResults({ file }: { file: string }) {
-  const image = imageByFile(file)
-  const matches = image ? lensMatches(image.art) : []
+  const web = useWeb()
+  const image = web.imageByFile(file)
+  const matches = image ? web.lensMatches(image.art) : []
   return (
     <ImageDrop className="lens-results" toUrl={lensUrl}>
       <div className="lens-image">

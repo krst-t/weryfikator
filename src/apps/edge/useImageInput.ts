@@ -1,4 +1,4 @@
-import { imageAt } from '../../data/web'
+import { useWeb } from '../../game/web'
 import { useFiles } from '../../os/fs'
 import { canonical } from './url'
 
@@ -9,11 +9,12 @@ import { canonical } from './url'
  */
 export function useImageInput() {
   const files = useFiles()
+  const web = useWeb()
   return {
     fromLink(link: string): string | undefined {
       const typed = link.trim().replace(/"/g, '')
-      const web = imageAt(canonical(typed))
-      if (web) return web.file
+      const found = web.imageAt(canonical(typed))
+      if (found) return found.file
       const name = (typed.split(/[\\/]/).pop() ?? '').toLowerCase()
       const disk = files.find((f) => f.type === 'image' && f.name.toLowerCase() === name)
       return disk?.type === 'image' ? disk.image.file : undefined
