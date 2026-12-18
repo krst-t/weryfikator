@@ -2,6 +2,9 @@ import { CASE_BY_ID, CASES } from '../cases'
 import type { ArtId, Attachment } from '../../game/types'
 import { bilety } from './bilety'
 import { bon } from './bon'
+import { burmistrz } from './burmistrz'
+import { grill } from './grill'
+import { lekcje } from './lekcje'
 import { city } from './city'
 import { common } from './common'
 import { filler } from './filler'
@@ -26,6 +29,9 @@ export const CASE_WEB: Record<string, WebContent> = {
   'bon-energetyczny': bon,
   'bilety-podwyzka': bilety,
   'koty-w-tramwajach': koty,
+  'jutro-bez-lekcji': lekcje,
+  'burmistrz-zrzut': burmistrz,
+  'zakaz-grillowania': grill,
 }
 
 /** Cała treść, także ukryta: do wyglądu serwisów i rozpoznawania znanych adresów. */
@@ -58,6 +64,7 @@ export const isKnownHost = (host: string) => KNOWN_HOSTS.has(host)
 
 /** Adresy wszystkich stron, także ukrytych spraw. */
 const ALL_PAGES = new Set(ALL.flatMap((c) => [...(c.pages ?? []), ...(c.profiles ?? [])].map((p) => p.url)))
+
 /** Strona istnieje w którejś warstwie, ale nie w widocznym internecie (link do niej znika z list linków). */
 export const isHiddenPage = (url: string, web: Web) => ALL_PAGES.has(url) && !web.pageAt(url) && !web.profileAt(url)
 
@@ -150,7 +157,7 @@ export type Web = {
   searchPlaces: (query: string) => Place[]
   searchDatasets: (query: string) => Dataset[]
   allPlaces: () => Place[]
-  /** kotwica komunikatu „Brak wyników dla: …” w danym narzędziu dla tego zapytania (undefined = zwykły komunikat) */
+  /** kotwica komunikatu o braku wyników w danym narzędziu dla zapytania albo adresu (undefined = zwykły komunikat) */
   absenceFor: (tool: AbsenceTool, query: string) => string | undefined
 }
 
@@ -174,7 +181,8 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
   const pages = new Map(layered(pick((c) => c.pages), (p) => p.url).map((p) => [p.url, p]))
   const whois = new Map(layered(pick((c) => c.whois), (w) => w.domain).map((w) => [w.domain, w]))
   const archive = layered(pick((c) => c.archive), (a) => bare(a.url))
-  const profiles = new Map(layered(pick((c) => c.profiles), (p) => p.url).map((p) => [p.url, p]))
+  // nazwy kont w adresach nie zależą od wielkości liter (x.com/UM_Kamieniec = x.com/um_kamieniec)
+  const profiles = new Map(layered(pick((c) => c.profiles), (p) => p.url.toLowerCase()).map((p) => [p.url.toLowerCase(), p]))
   const places = layered(pick((c) => c.places), (p) => p.id)
   const datasets = layered(pick((c) => c.datasets), (d) => d.id)
   const absences = content.flatMap((c) => c.absences ?? [])
@@ -211,13 +219,14 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
     tineyeMatches: (art) => tineye[art] ?? [],
     whoisFor: (domain) => whois.get(registrableDomain(domain)),
     archiveFor: (url) => archive.find((a) => bare(a.url) === bare(url)),
-    profileAt: (url) => profiles.get(url),
+    profileAt: (url) => profiles.get(url.toLowerCase()),
     placeById: (id) => places.find((p) => p.id === id),
     datasetById: (id) => datasets.find((d) => d.id === id),
     searchPlaces: (q) => rank(q, places),
     searchDatasets: (q) => (q.trim() ? rank(q, datasets) : datasets),
     allPlaces: () => places,
-    absenceFor: (tool, q) => absences.find((a) => a.tool === tool && queryMatches(q, a.keywords))?.anchor,
+    absenceFor: (tool, q) =>
+      absences.find((a) => a.tool === tool && ('url' in a ? bare(a.url) === bare(q) : queryMatches(q, a.keywords)))?.anchor,
   }
 }
 

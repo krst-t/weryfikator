@@ -79,11 +79,13 @@ function NotArchived({ target }: { target: string }) {
   const root = host !== target && web.archiveFor(host)
   return (
     <div className="wb-none">
-      <h1>Wayback Machine nie ma kopii tego adresu.</h1>
-      <p>
-        <b>https://{target}</b>
-      </p>
-      <p>Archiwum nigdy nie zapisało tej strony. Może jest nowa albo nikt jej wcześniej nie odwiedzał.</p>
+      <Anchor anchor={web.absenceFor('wayback', target)} className="wb-none-msg">
+        <h1>Wayback Machine nie ma kopii tego adresu.</h1>
+        <p>
+          <b>https://{target}</b>
+        </p>
+        <p>Archiwum nigdy nie zapisało tej strony. Może jest nowa albo nikt jej wcześniej nie odwiedzał.</p>
+      </Anchor>
       {root && (
         <p>
           Spróbuj samej domeny: <Link url={waybackUrl(host)}>{host}</Link>

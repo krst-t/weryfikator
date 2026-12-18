@@ -20,7 +20,22 @@ export const common: WebContent = {
       tagline: 'Wiadomości z miasta i regionu',
       color: '#c0392b',
       font: 'serif',
-      nav: [{ label: 'Najnowsze', url: 'kamieniec24.pl' }],
+      nav: [
+        { label: 'Najnowsze', url: 'kamieniec24.pl' },
+        { label: 'Redakcja', url: 'kamieniec24.pl/redakcja' },
+      ],
+    },
+    {
+      host: 'bip.kamieniec.gov.pl',
+      name: 'Biuletyn Informacji Publicznej – Miasto Kamieniec Nadrzeczny',
+      tagline: 'BIP',
+      color: '#a4262c',
+      font: 'sans',
+      nav: [
+        { label: 'Strona główna', url: 'bip.kamieniec.gov.pl' },
+        { label: 'Uchwały 2026', url: 'bip.kamieniec.gov.pl/uchwaly-2026' },
+        { label: 'Sesje rady', url: 'bip.kamieniec.gov.pl/sesje' },
+      ],
     },
     { host: 'pl.wikipedia.org', name: 'Wikipedia, wolna encyklopedia', color: '#54595d', font: 'serif' },
     { host: 'www.facebook.com', name: 'Facebook', color: '#1877f2', font: 'sans' },
@@ -56,6 +71,24 @@ export const common: WebContent = {
     },
   ],
   results: [
+    {
+      url: 'bip.kamieniec.gov.pl',
+      title: 'Biuletyn Informacji Publicznej – Miasto Kamieniec Nadrzeczny',
+      snippet: 'Uchwały i protokoły Rady Miasta, sesje z transmisją, zarządzenia burmistrza, ogłoszenia urzędu.',
+      keywords: ['bip', 'biuletyn', 'uchwal', 'sesj', 'rad', 'protokol', 'zarzadzen', 'kamien', 'burmistrz'],
+    },
+    {
+      url: 'bip.kamieniec.gov.pl/uchwaly-2026',
+      title: 'Uchwały Rady Miasta podjęte w 2026 roku – BIP Kamieniec Nadrzeczny',
+      snippet: 'Wykaz uchwał Rady Miasta Kamieniec Nadrzeczny z 2026 roku z datą podjęcia i tytułem.',
+      keywords: ['bip', 'uchwal', 'rad', 'kamien', 'wykaz', '2026', 'przepis', 'zakaz'],
+    },
+    {
+      url: 'x.com/um_kamieniec',
+      title: 'Urząd Miasta Kamieniec Nadrzeczny (@UM_Kamieniec) / X',
+      snippet: 'Oficjalne konto Urzędu Miasta Kamieniec Nadrzeczny. Komunikaty, wydarzenia, sprawy mieszkańców.',
+      keywords: ['urzad', 'miast', 'kamien', 'oficjal', 'twitter', 'konto', 'um_kamien'],
+    },
     {
       url: 'pl.wikipedia.org/wiki/Kamieniec_Nadrzeczny',
       title: 'Kamieniec Nadrzeczny – Wikipedia, wolna encyklopedia',
@@ -119,6 +152,7 @@ export const common: WebContent = {
           items: [
             { label: 'Sytuacja hydrologiczna: stan rzeki Wierna w normie', url: 'www.kamieniec.gov.pl/komunikaty/sytuacja-hydrologiczna', date: '16.12.2026' },
             { label: 'Uwaga na fałszywe strony o „bonie energetycznym”', url: 'www.kamieniec.gov.pl/komunikaty/falszywy-bon', date: '14.12.2026' },
+            { label: 'Zajęcia w Zespole Szkół Technicznych odwołane 18 grudnia', url: 'www.kamieniec.gov.pl/komunikaty/zst-zajecia-odwolane', date: '17.12.2026' },
             { label: 'Godziny pracy urzędu w okresie świątecznym', url: 'www.kamieniec.gov.pl/komunikaty/godziny-swieta', date: '10.12.2026' },
           ],
         },
@@ -147,6 +181,99 @@ export const common: WebContent = {
             { label: 'Biblioteka zaprasza na ferie zimowe z książką', url: 'kamieniec24.pl/2026/12/14/ferie-biblioteka', date: '14.12.2026' },
           ],
         },
+      ],
+    },
+    {
+      url: 'kamieniec24.pl/redakcja',
+      title: 'Redakcja – Kamieniec24',
+      blocks: [
+        { t: 'h1', text: 'Redakcja' },
+        { t: 'p', text: 'Kamieniec24 wydaje Media Kamieniec sp. z o.o. Redakcja mieści się przy ul. Długiej 14.' },
+        {
+          t: 'links',
+          title: 'Zespół',
+          items: [
+            { label: 'Joanna Wrona – redaktor naczelna', url: 'kamieniec24.pl/redakcja/joanna-wrona' },
+            { label: 'Piotr Sadowski – wiadomości, samorząd', url: 'kamieniec24.pl/redakcja/piotr-sadowski' },
+            { label: 'Ewa Malinowska – wiadomości, edukacja', url: 'kamieniec24.pl/redakcja/ewa-malinowska' },
+            { label: 'Karol Bąk – sport', url: 'kamieniec24.pl/redakcja/karol-bak' },
+            { label: 'Agata Lipiec – kultura i fotografia', url: 'kamieniec24.pl/redakcja/agata-lipiec' },
+          ],
+          anchor: 'strona:kamieniec24.pl/redakcja:zespol',
+        },
+        { t: 'note', text: 'Wszystkie teksty portalu podpisują członkowie redakcji. Teksty czytelników oznaczamy jako „List od czytelnika”.' },
+      ],
+    },
+    {
+      url: 'bip.kamieniec.gov.pl',
+      title: 'BIP – Miasto Kamieniec Nadrzeczny',
+      blocks: [
+        { t: 'h1', text: 'Biuletyn Informacji Publicznej' },
+        { t: 'p', text: 'Burmistrz Miasta: Adam Lis. Przewodnicząca Rady Miasta: Barbara Jasińska.' },
+        {
+          t: 'links',
+          title: 'Rada Miasta',
+          items: [
+            { label: 'Uchwały podjęte w 2026 roku', url: 'bip.kamieniec.gov.pl/uchwaly-2026' },
+            { label: 'Sesje Rady Miasta i transmisje', url: 'bip.kamieniec.gov.pl/sesje' },
+          ],
+        },
+      ],
+    },
+    {
+      url: 'bip.kamieniec.gov.pl/uchwaly-2026',
+      title: 'Uchwały 2026 – BIP Kamieniec Nadrzeczny',
+      blocks: [
+        { t: 'h1', text: 'Uchwały Rady Miasta podjęte w 2026 roku' },
+        { t: 'meta', text: 'Ostatnia aktualizacja wykazu: 27.11.2026' },
+        {
+          t: 'links',
+          title: 'Ostatnie uchwały',
+          items: [
+            { label: 'Nr XXIV/312/2026 w sprawie cen biletów komunikacji miejskiej', url: 'www.kamieniec.gov.pl/uchwaly/bilety-2027', date: '26.11.2026' },
+            { label: 'Nr XXIV/311/2026 w sprawie nazwy skweru przy ul. Ogrodowej', url: 'bip.kamieniec.gov.pl/uchwaly-2026/xxiv-311', date: '26.11.2026' },
+            { label: 'Nr XXIII/305/2026 w sprawie programu opieki nad zwierzętami bezdomnymi', url: 'bip.kamieniec.gov.pl/uchwaly-2026/xxiii-305', date: '29.10.2026' },
+            { label: 'Nr XXIII/304/2026 w sprawie regulaminu targowiska miejskiego', url: 'bip.kamieniec.gov.pl/uchwaly-2026/xxiii-304', date: '29.10.2026' },
+            { label: 'Nr XXII/298/2026 w sprawie stawek opłaty za odpady', url: 'bip.kamieniec.gov.pl/uchwaly-2026/xxii-298', date: '24.09.2026' },
+          ],
+          anchor: 'strona:bip.kamieniec.gov.pl/uchwaly-2026:lista',
+        },
+      ],
+    },
+    {
+      url: 'bip.kamieniec.gov.pl/sesje',
+      title: 'Sesje Rady Miasta – BIP Kamieniec Nadrzeczny',
+      blocks: [
+        { t: 'h1', text: 'Sesje Rady Miasta' },
+        {
+          t: 'links',
+          title: 'Sesje i transmisje',
+          items: [
+            { label: 'XXV sesja – 17.12.2026, transmisja na żywo', url: 'bip.kamieniec.gov.pl/sesje/xxv' },
+            { label: 'XXIV sesja – 26.11.2026, nagranie', url: 'bip.kamieniec.gov.pl/sesje/xxiv' },
+            { label: 'XXIII sesja – 29.10.2026, nagranie', url: 'bip.kamieniec.gov.pl/sesje/xxiii' },
+          ],
+        },
+      ],
+    },
+  ],
+  profiles: [
+    {
+      url: 'x.com/um_kamieniec',
+      platform: 'X',
+      name: 'Urząd Miasta Kamieniec Nadrzeczny',
+      handle: '@UM_Kamieniec',
+      avatar: 'UM',
+      bio: 'Oficjalne konto Urzędu Miasta Kamieniec Nadrzeczny. Komunikaty, wydarzenia i sprawy mieszkańców.',
+      facts: ['Kamieniec Nadrzeczny', 'kamieniec.gov.pl', 'Dołączył: maj 2011'],
+      stats: [
+        { label: 'obserwujących', value: '9 870' },
+        { label: 'wpisów', value: '4 312' },
+      ],
+      about: [{ text: 'Konto założone w maju 2011 r.', anchor: 'profil:x.com/um_kamieniec:zalozone' }, { text: 'Konto zweryfikowane jako konto instytucji publicznej.' }],
+      posts: [
+        { text: 'Jarmark świąteczny na rynku czynny codziennie do 23 grudnia, w godz. 10–20. Zapraszamy!', when: '1 dzień', stats: '12 odpowiedzi · 310 polubień' },
+        { text: 'Przypominamy: urząd będzie zamknięty 24 grudnia.', when: '3 dni', stats: '4 odpowiedzi · 88 polubień' },
       ],
     },
   ],

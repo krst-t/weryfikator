@@ -57,7 +57,7 @@ export type Clip = {
 }
 
 /** Ilustracje rysowane w SVG (src/data/art.tsx). */
-export type ArtId = 'flood' | 'cat-tram' | 'rynkowa' | 'rynek'
+export type ArtId = 'flood' | 'cat-tram' | 'rynkowa' | 'rynek' | 'zrzut-dziennik' | 'zrzut-artykul' | 'zrzut-wpis'
 
 /** Metadane zdjęcia (EXIF), widoczne we Właściwościach pliku na karcie Szczegóły. */
 export type ImageMeta = {

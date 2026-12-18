@@ -57,9 +57,12 @@ describe('losowanie zmiany', () => {
     }
   })
 
-  it('obecna pula 4 spraw daje zmianę z wszystkich spraw, od łatwej', () => {
-    const ids = pickShift(CASES, 6, 0.3, seeded(7))
-    expect(ids).toHaveLength(CASES.length)
-    expect(CASES.find((c) => c.id === ids[0])!.difficulty).toBe(1)
+  it('prawdziwa pula daje zmianę zgodną z zasadami, od łatwej', () => {
+    for (let seed = 1; seed <= 50; seed++) {
+      const ids = pickShift(CASES, 6, 0.3, seeded(seed))
+      const shift = ids.map((id) => CASES.find((c) => c.id === id)!)
+      expect(ids).toHaveLength(Math.min(6, CASES.length))
+      expect(shiftProblems(shift, CASES), `ziarno ${seed}: ${ids}`).toEqual([])
+    }
   })
 })

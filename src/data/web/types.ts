@@ -110,12 +110,14 @@ export type Profile = {
   /** pierwsza litera albo inicjały; brak = konto bez zdjęcia profilowego */
   avatar?: string
   bio?: string
+  /** kotwica na opisie profilu */
+  bioAnchor?: string
   /** np. 'Dołączył(a): listopad 2026' itd. */
   facts: string[]
   stats: { label: string; value: string }[]
   /** „Informacje o profilu” / „Przejrzystość”: historia konta */
   about: { text: string; anchor?: string }[]
-  posts: { text: string; when: string; stats?: string }[]
+  posts: { text: string; when: string; stats?: string; anchor?: string }[]
 }
 
 /** Miejsce w Mapach Google. Współrzędne x, y: procent szerokości i wysokości mapy miasta. */
@@ -148,14 +150,20 @@ export type Dataset = {
   anchors?: Record<number, string>
 }
 
-/** Narzędzie z komunikatem „Brak wyników dla: …”. Inne narzędzia dochodzą razem ze sprawami, które ich potrzebują. */
-export type AbsenceTool = 'google' | 'dane'
+/**
+ * Narzędzie z komunikatem o braku wyników. Inne narzędzia dochodzą razem ze sprawami, które ich potrzebują.
+ * google, dane: „Brak wyników dla: …” po zapytaniu; wayback: „nie ma kopii tego adresu”; strona: strona 404 pod adresem.
+ */
+export type AbsenceTool = 'google' | 'dane' | 'wayback' | 'strona'
 
 /**
- * Kotwica „brak”: gdy zapytanie pasuje do `keywords` (jak wynik wyszukiwania: początki słów po `fold`),
- * a narzędzie nie ma wyników, komunikat o braku wyników jest tą kotwicą.
+ * Kotwica „brak”. W wyszukiwarkach (google, dane): gdy zapytanie pasuje do `keywords` (jak wynik wyszukiwania:
+ * początki słów po `fold`), a narzędzie nie ma wyników, komunikat o braku wyników jest tą kotwicą.
+ * Przy adresach (wayback, strona): komunikat o braku pod tym `url` (z www i bez www to ten sam adres).
  */
-export type Absence = { anchor: string; tool: AbsenceTool; keywords: string[] }
+export type Absence =
+  | { anchor: string; tool: 'google' | 'dane'; keywords: string[] }
+  | { anchor: string; tool: 'wayback' | 'strona'; url: string }
 
 /** Wszystko, co dana sprawa (albo tło miasta) dodaje do internetu. */
 export type WebContent = {

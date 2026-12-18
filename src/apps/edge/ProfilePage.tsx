@@ -28,7 +28,11 @@ export function ProfilePage({ url }: { url: string }) {
         <aside>
           <section className="pf-box">
             <h2>Informacje</h2>
-            {p.bio && <p className="pf-bio">{p.bio}</p>}
+            {p.bio && (
+              <Anchor anchor={p.bioAnchor} className="pf-bio">
+                {p.bio}
+              </Anchor>
+            )}
             <ul>
               {p.facts.map((f) => (
                 <li key={f}>{f}</li>
@@ -46,13 +50,13 @@ export function ProfilePage({ url }: { url: string }) {
         </aside>
         <main>
           {p.posts.map((post) => (
-            <article key={post.text} className="pf-box pf-post">
+            <Anchor key={post.text} anchor={post.anchor} className="pf-box pf-post">
               <span className="pf-post-head">
                 <b>{p.name}</b> · {post.when}
               </span>
               <p>{post.text}</p>
               {post.stats && <span className="pf-post-stats">{post.stats}</span>}
-            </article>
+            </Anchor>
           ))}
         </main>
       </div>

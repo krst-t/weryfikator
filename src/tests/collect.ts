@@ -29,7 +29,11 @@ export function anchorsIn(content: WebContent[]): Set<string> {
       a.snapshots.forEach((s) => blockAnchors(s.blocks).forEach(add))
     })
     c.whois?.forEach((w) => Object.values(w.anchors ?? {}).forEach(add))
-    c.profiles?.forEach((p) => p.about.forEach((a) => add(a.anchor)))
+    c.profiles?.forEach((p) => {
+      add(p.bioAnchor)
+      p.about.forEach((a) => add(a.anchor))
+      p.posts.forEach((x) => add(x.anchor))
+    })
     Object.values(c.lens ?? {}).forEach((list) => list?.forEach((m) => add(m.anchor)))
     Object.values(c.tineye ?? {}).forEach((list) => list?.forEach((m) => add(m.anchor)))
     c.datasets?.forEach((d) => Object.values(d.anchors ?? {}).forEach(add))

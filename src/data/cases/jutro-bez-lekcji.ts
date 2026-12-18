@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const jutroBezLekcji: Case = {
+  id: 'jutro-bez-lekcji',
+  title: 'Jutro nie ma lekcji',
+  brief:
+    'Rodzice z grupy ZST piszą do nas, że uczniowie rozsyłają zrzut z dziennika. W zeszłym roku podobny okazał się żartem. Sprawdź, jak jest tym razem.',
+  claim: 'Sprawdź, czy w piątek 18 grudnia zajęcia w Zespole Szkół Technicznych naprawdę są odwołane.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Monika Zawadzka',
+    posted: '40 min',
+    url: 'www.facebook.com/groups/rodzice-zst/posts/2271',
+    text: 'Dzieci rozsyłają to od rana. Ktoś wie, czy to prawda, czy znowu żart jak w zeszłym roku?',
+    image: {
+      file: 'zrzut_dziennik.png',
+      art: 'zrzut-dziennik',
+      alt: 'Zrzut ekranu z dziennika elektronicznego: zajęcia odwołane z powodu awarii ogrzewania',
+      meta: { width: 1080, height: 675, bytes: 184_220 },
+    },
+    reactions: 86,
+    comments: 41,
+  },
+  difficulty: 1,
+  tags: ['nieaktualna-strona', 'szkola'],
+  correctVerdict: 'prawda',
+  evidence: [
+    {
+      id: 'lekcje-urzad',
+      tool: 'google-search',
+      label: 'Komunikat urzędu miasta: zajęcia w ZST 18 grudnia odwołane z powodu awarii ciepła',
+      grade: 'trafny',
+      reason: 'Urząd, który prowadzi szkołę, potwierdza zamknięcie w oficjalnym komunikacie.',
+      anchors: ['strona:kamieniec.gov.pl/komunikaty/zst-zajecia-odwolane:tresc', 'google:kamieniec.gov.pl/komunikaty/zst-zajecia-odwolane'],
+    },
+    {
+      id: 'lekcje-profil-szkoly',
+      tool: 'profile-analyzer',
+      label: 'Oficjalny profil szkoły opublikował tę samą informację',
+      grade: 'trafny',
+      reason: 'Szkoła sama ogłosiła zamknięcie tam, gdzie zwykle publikuje komunikaty.',
+      anchors: ['profil:facebook.com/zst.kamieniec:wpis-zajecia-odwolane'],
+    },
+    {
+      id: 'lekcje-cieplownia',
+      tool: 'google-search',
+      label: 'Ciepłownia podaje awarię sieci przy ul. Szkolnej, przy której stoi ZST',
+      grade: 'trafny',
+      reason: 'Niezależne źródło potwierdza przyczynę: w szkole naprawdę nie ma ogrzewania.',
+      anchors: ['strona:cieplo-kamieniec.pl/awarie:szkolna'],
+    },
+    {
+      id: 'lekcje-zrzut',
+      tool: 'google-lens',
+      label: 'Zrzut wygląda jak prawdziwy dziennik elektroniczny',
+      grade: 'slaby',
+      reason: 'Zrzut ekranu łatwo przerobić, więc jego wygląd niczego nie dowodzi.',
+      anchors: ['obraz:zrzut-dziennik:komunikat'],
+    },
+    {
+      id: 'lekcje-strona-szkoly',
+      tool: 'google-search',
+      label: 'Na stronie szkoły nie ma nic o zamknięciu',
+      grade: 'bledny',
+      reason: 'Ostatni wpis jest z października: nikt tej strony nie aktualizuje, więc brak wpisu nic nie znaczy.',
+      anchors: ['strona:zst.kamieniec.pl:aktualnosci'],
+    },
+    {
+      id: 'lekcje-zart-2025',
+      tool: 'google-search',
+      label: 'W zeszłym roku uczniowie rozesłali fałszywy komunikat o odwołanych lekcjach',
+      grade: 'bledny',
+      reason: 'Wtedy to był żart, ale to nie mówi nic o dzisiejszym komunikacie.',
+      anchors: ['strona:kamieniec24.pl/2025/12/04/falszywy-komunikat-zst:lead', 'google:kamieniec24.pl/2025/12/04/falszywy-komunikat-zst'],
+    },
+  ],
+  explanation:
+    'Tym razem to prawda: przy ul. Szkolnej pękła rura ciepłownicza, a szkołę zamknięto na piątek. Potwierdzają to urząd miasta, profil szkoły i ciepłownia. Strona szkoły milczy, bo nikt jej nie aktualizuje.',
+  tip: 'Jedna nieaktualna strona i zeszłoroczny żart to nie dowód. Sprawdź, gdzie instytucja naprawdę publikuje komunikaty, i poszukaj niezależnego potwierdzenia przyczyny.',
+  timeLimitSec: 300,
+  virality: { shares: 420, perMinute: 40 },
+}

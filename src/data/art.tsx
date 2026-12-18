@@ -61,6 +61,103 @@ const SCENES: Record<ArtId, () => ReactElement> = {
       <circle cx="302" cy="138" r="7" fill="#f4e7b5" stroke="#444" strokeWidth="2" />
     </>
   ),
+  // zrzut ekranu z dziennika elektronicznego (sprawa „Jutro nie ma lekcji”)
+  'zrzut-dziennik': () => (
+    <>
+      <rect width="400" height="250" fill="#f4f6f9" />
+      <rect width="400" height="34" fill="#2f5d8c" />
+      <text x="14" y="22" fill="#fff" fontSize="14" fontWeight="700" fontFamily="Segoe UI, sans-serif">
+        Dziennik elektroniczny
+      </text>
+      <text x="300" y="22" fill="#cfe0f2" fontSize="11" fontFamily="Segoe UI, sans-serif">
+        Wiadomości (1)
+      </text>
+      <rect x="14" y="48" width="372" height="186" rx="6" fill="#fff" stroke="#d6dde6" />
+      <text x="28" y="72" fill="#333" fontSize="12" fontWeight="700" fontFamily="Segoe UI, sans-serif">
+        Od: Dyrekcja ZST w Kamieńcu Nadrzecznym
+      </text>
+      <text x="28" y="90" fill="#777" fontSize="11" fontFamily="Segoe UI, sans-serif">
+        17.12.2026, 7:42 · do: wszyscy uczniowie i rodzice
+      </text>
+      <path d="M28 100 h344" stroke="#e5e9ef" />
+      <text x="28" y="124" fill="#b3261e" fontSize="13" fontWeight="700" fontFamily="Segoe UI, sans-serif">
+        Piątek 18.12.2026: zajęcia odwołane
+      </text>
+      <text fill="#333" fontSize="12" fontFamily="Segoe UI, sans-serif">
+        <tspan x="28" y="148">Z powodu awarii ogrzewania w budynku szkoły</tspan>
+        <tspan x="28" y="166">w piątek nie odbędą się żadne zajęcia.</tspan>
+        <tspan x="28" y="184">Uczniowie wracają do szkoły w poniedziałek.</tspan>
+      </text>
+      <text x="28" y="214" fill="#555" fontSize="11" fontStyle="italic" fontFamily="Segoe UI, sans-serif">
+        Dyrektor szkoły
+      </text>
+    </>
+  ),
+  // zrzut ekranu „artykułu” udającego Kamieniec24 (sprawa „Burmistrz aresztowany”); podpis inną czcionką
+  'zrzut-artykul': () => (
+    <>
+      <rect width="400" height="250" fill="#fff" />
+      <rect width="400" height="16" fill="#e8e8e8" />
+      <text x="8" y="12" fill="#555" fontSize="9" fontFamily="Segoe UI, sans-serif">
+        kamieniec24.pl/2026/12/17/burmistrz-zatrzymany
+      </text>
+      <rect y="16" width="400" height="34" fill="#c0392b" />
+      <text x="14" y="40" fill="#fff" fontSize="17" fontWeight="700" fontFamily="Georgia, serif">
+        Kamieniec24
+      </text>
+      <text x="14" y="70" fill="#777" fontSize="10" fontFamily="Georgia, serif">
+        Wiadomości · 17 grudnia 2026, 06:58
+      </text>
+      <text fill="#111" fontSize="17" fontWeight="700" fontFamily="Georgia, serif">
+        <tspan x="14" y="94">Burmistrz Kamieńca zatrzymany.</tspan>
+        <tspan x="14" y="116">Funkcjonariusze weszli do ratusza o świcie</tspan>
+      </text>
+      <rect x="14" y="128" width="130" height="86" fill="#9aa5ad" />
+      <rect x="40" y="150" width="78" height="64" fill="#d9c7a5" />
+      <path d="M40 150 l39 -16 l39 16 z" fill="#7d4f3a" />
+      <text fill="#333" fontSize="11" fontFamily="Georgia, serif">
+        <tspan x="156" y="142">Według naszych informacji burmistrz</tspan>
+        <tspan x="156" y="158">Adam Lis został zatrzymany w swoim</tspan>
+        <tspan x="156" y="174">gabinecie. Urząd nie odpowiada na</tspan>
+        <tspan x="156" y="190">pytania dziennikarzy.</tspan>
+      </text>
+      <text x="156" y="214" fill="#444" fontSize="12" fontFamily="'Comic Sans MS', 'Trebuchet MS', sans-serif">
+        Tekst: Tomasz Ryba
+      </text>
+      <text x="14" y="238" fill="#aaa" fontSize="9" fontFamily="Segoe UI, sans-serif">
+        Udostępnij · Komentarze (0)
+      </text>
+    </>
+  ),
+  // zrzut ekranu wpisu z konta udającego urząd (sprawa „Zakaz grillowania”); bez opisu konta
+  'zrzut-wpis': () => (
+    <>
+      <rect width="400" height="250" fill="#fff" />
+      {/* herb: tarcza z mostem */}
+      <path d="M18 18 h40 v26 q0 18 -20 26 q-20 -8 -20 -26 z" fill="#1f4e8c" />
+      <path d="M24 46 q14 -14 28 0" stroke="#f2d16b" strokeWidth="4" fill="none" />
+      <path d="M22 52 h32" stroke="#9cc6ec" strokeWidth="3" />
+      <text x="70" y="34" fill="#0f1419" fontSize="14" fontWeight="700" fontFamily="Segoe UI, sans-serif">
+        Urząd Miasta Kamieniec
+      </text>
+      <text x="70" y="52" fill="#536471" fontSize="12" fontFamily="Segoe UI, sans-serif">
+        @UM_Kamieniec_ · 15 godz.
+      </text>
+      <text fill="#0f1419" fontSize="14" fontFamily="Segoe UI, sans-serif">
+        <tspan x="18" y="96">Komunikat: od 1 kwietnia obowiązuje zakaz</tspan>
+        <tspan x="18" y="116">grillowania na balkonach w parzyste weekendy.</tspan>
+        <tspan x="18" y="136">W nieparzyste grillujemy bez ograniczeń.</tspan>
+        <tspan x="18" y="156">Kara: 500 zł albo trzy kiełbaski.</tspan>
+      </text>
+      <path d="M18 176 h364" stroke="#eff3f4" />
+      <text x="18" y="200" fill="#536471" fontSize="12" fontFamily="Segoe UI, sans-serif">
+        9:12 · 17 gru 2026 · 48 tys. wyświetleń
+      </text>
+      <text x="18" y="230" fill="#536471" fontSize="12" fontFamily="Segoe UI, sans-serif">
+        💬 412    🔁 2 104    ♡ 5 980
+      </text>
+    </>
+  ),
   'cat-tram': () => (
     <>
       <rect width="400" height="250" fill="#e8e2d4" />

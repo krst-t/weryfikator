@@ -3,12 +3,24 @@ import { biletyPodwyzka } from './bilety-podwyzka'
 import { bonEnergetyczny } from './bon-energetyczny'
 import { kotyWTramwajach } from './koty-w-tramwajach'
 import { powodzKamieniec } from './powodz-kamieniec'
+import { burmistrzZrzut } from './burmistrz-zrzut'
+import { jutroBezLekcji } from './jutro-bez-lekcji'
+import { zakazGrillowania } from './zakaz-grillowania'
 
 /**
  * Pula spraw: każda sprawa w osobnym pliku w tym folderze.
  * Na jedną zmianę gra losuje GAME_CONFIG.casesPerShift spraw z tej puli.
  */
-export const CASES: Case[] = [powodzKamieniec, bonEnergetyczny, biletyPodwyzka, kotyWTramwajach]
+export const CASES: Case[] = [
+  powodzKamieniec,
+  bonEnergetyczny,
+  biletyPodwyzka,
+  kotyWTramwajach,
+  // etap 2, sprawy próbne (PLAN_SPRAWY.md: 39, 37, 51)
+  jutroBezLekcji,
+  burmistrzZrzut,
+  zakazGrillowania,
+]
 
 export const CASE_BY_ID: Record<string, Case> = Object.fromEntries(CASES.map((c) => [c.id, c]))
 
