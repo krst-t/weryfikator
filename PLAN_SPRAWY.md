@@ -136,7 +136,12 @@ To nie są nowe narzędzia, tylko strony w symulowanym internecie. Bez nich czę
 - Dowodem może być też: Street View, pojedyncza kopia w Wayback, wpis na profilu, każde pole WHOIS i metadanych.
 - Dowód może należeć do kilku spraw i w każdej mieć inną ocenę.
 - Strony główne miasta i portalu nie mogą podpowiadać rozwiązań spraw.
-- Wiele spraw toczy się w jednym internecie, więc wyszukiwarka nie może na jedno zapytanie zwracać dowodów kilku spraw naraz. Inaczej gracz wytnie dowód z cudzej sprawy, który u niego jest tylko „wycinkiem bez dowodu”. Wyniki trzeba wiązać ze sprawą w toku albo dobierać słowa kluczowe tak, żeby się nie nakładały.
+- **Co widać w symulowanym internecie.** Wszystkie sprawy dzieją się 17.12.2026 w jednym mieście, więc nie mogą być widoczne naraz: miasto wyglądałoby absurdalnie (powódź, ewakuacja, puma i zorza jednego dnia), a strony spraw, które jeszcze nie przyszły, zdradzałyby ich rozwiązanie. Gracz nie może jednak widzieć wyłącznie tego, co mu potrzebne. Dlatego internet składa się z trzech warstw:
+  1. **tło miasta** (`common.ts`, `city.ts`), zawsze widoczne;
+  2. **treść sprawy w toku i spraw, które do niej nawiązują** (np. sprawa 50 nawiązuje do bonu energetycznego); treść pozostałych spraw jest ukryta;
+  3. **stała lista wyników-wypełniaczy:** zwykłe, nieprzydatne wyniki wyszukiwania, widoczne niezależnie od sprawy. Nie mają kotwic, nie dotyczą tematów żadnej sprawy i po kliknięciu pokazują stronę „404 – nie znaleziono strony” w wyglądzie danego serwisu. Dzięki nim każde zapytanie zwraca też rzeczy bez związku ze sprawą.
+
+  Szczegóły wykonania: [PLAN_MECHANIKI.md](PLAN_MECHANIKI.md), zadanie 2.
 
 ## 3. Sprawy
 
@@ -703,7 +708,7 @@ Czego uczy: zjawisko jest prawdziwe, ale wniosek jeszcze nie. Różnica między 
 ## 5. Kolejność prac
 
 0. **Zrobione:** Narzędzie Wycinanie, teczka sprawy, niewidoczne kotwice, ocena każdego wycinka w odpowiedzi szefowej.
-1. **Mechanika:** uzasadnienia, trzy poziomy, punkty z sekcji 1, werdykt „Oszustwo”, teza sprawy, zasady losowania zmiany, wyniki wyszukiwania tylko dla sprawy w toku, kotwice „brak” i „obszar obrazu”, dowody w nowych miejscach, test sprawdzający, czy każdy dowód da się znaleźć. Poprawa 4 obecnych spraw.
+1. **Mechanika:** uzasadnienia, trzy poziomy, punkty z sekcji 1, werdykt „Oszustwo”, teza sprawy, zasady losowania zmiany, trzy warstwy internetu (tło, sprawa w toku z nawiązującymi, wyniki-wypełniacze z 404), kotwice „brak” i „obszar obrazu”, test sprawdzający, czy każdy dowód da się znaleźć. Poprawa 4 obecnych spraw. **Rozpisane krok po kroku w [PLAN_MECHANIKI.md](PLAN_MECHANIKI.md)**, do wykonania przed dodawaniem nowych spraw.
 2. **Sprawy bez nowych narzędzi:** 16, 17, 20, 26, 27, 34, 36–42, 44, 45, 47–52.
 3. **Poczta, telefon, CERT i VirusTotal** oraz sprawy 1, 2, 4–6, 8–10 (z dekoderem QR i bazą wycieków). Tu dochodzi kotwica warunkowa (pasek adresu, nagłówki).
 4. **Sklepy i pieniądze:** Trustpilot, rejestry firm, wykaz VAT, historia cen, biblioteka reklam, sprawy 3, 7, 11–13, 15, 18, 19. Tu dochodzi para wycinków (sprawa 3).
