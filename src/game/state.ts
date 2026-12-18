@@ -126,7 +126,51 @@ export type GameAction =
 const WELCOME =
   'Cześć, witaj na pierwszej zmianie! Zgłoszenia od czytelników będę wrzucać tutaj. Każde sprawdź narzędziami. To, co potwierdza Twój werdykt, wytnij Narzędziem Wycinanie (nożyczki na pasku zadań albo Ctrl+Shift+S). Wycinki trafią do teczki sprawy po prawej. Wybierz z niej najważniejsze, najwyżej trzy, i wyślij mi werdykt. Liczy się nie tylko werdykt, ale i to, czym go uzasadnisz. Pierwsze zgłoszenie już leci.'
 
-/** Losuje sprawy na zmianę: ok. 30% prawdziwych, od łatwiejszych do trudniejszych. */
+/**
+ * Zasady zestawu spraw na jedną zmianę (PLAN_SPRAWY.md, sekcja 1), od najważniejszej.
+ * Gdy w małej puli nie da się spełnić wszystkich, ustępują od końca listy: najpierw haczyki,
+ * na końcu limit Oszustw.
+ */
+export const SHIFT_RULES = ['oszustwa', 'inny-werdykt', 'wykluczenia', 'latwa', 'haczyki'] as const
+export type ShiftRule = (typeof SHIFT_RULES)[number]
+
+/** najwyżej tyle Oszustw na zmianę */
+export const MAX_SCAMS = 2
+/** werdykty spoza par Prawda/Oszustwo; co najmniej jeden na zmianę, jeśli są w puli */
+const OTHER_VERDICTS: Verdict[] = ['satyra', 'niepotwierdzone', 'falsz']
+const mainHook = (c: Case) => c.tags[0]
+
+/** Czy dodanie sprawy do zestawu łamie którąś z zasad parowych (limit Oszustw, wykluczenia, haczyki). */
+function clashes(c: Case, picked: Case[], rules: readonly ShiftRule[]): boolean {
+  if (rules.includes('oszustwa') && c.correctVerdict === 'oszustwo' && picked.filter((p) => p.correctVerdict === 'oszustwo').length >= MAX_SCAMS)
+    return true
+  if (rules.includes('wykluczenia') && picked.some((p) => p.excludeWith?.includes(c.id) || c.excludeWith?.includes(p.id))) return true
+  if (rules.includes('haczyki') && mainHook(c) && picked.some((p) => mainHook(p) === mainHook(c))) return true
+  return false
+}
+
+/**
+ * Zasady, których zestaw (w kolejności zmiany) nie spełnia; `pool` mówi, czego w ogóle można było wymagać.
+ * Pusta lista = zmiana zgodna ze wszystkimi zasadami.
+ */
+export function shiftProblems(shift: Case[], pool: Case[]): ShiftRule[] {
+  const out: ShiftRule[] = []
+  if (shift.filter((c) => c.correctVerdict === 'oszustwo').length > MAX_SCAMS) out.push('oszustwa')
+  if (pool.some((c) => OTHER_VERDICTS.includes(c.correctVerdict)) && !shift.some((c) => OTHER_VERDICTS.includes(c.correctVerdict))) out.push('inny-werdykt')
+  if (shift.some((c, i) => shift.slice(i + 1).some((d) => c.excludeWith?.includes(d.id) || d.excludeWith?.includes(c.id)))) out.push('wykluczenia')
+  if (pool.some((c) => c.difficulty === 1) && shift[0]?.difficulty !== 1) out.push('latwa')
+  if (new Set(shift.map(mainHook)).size < shift.length) out.push('haczyki')
+  return out
+}
+
+/** prób losowania na każdym poziomie zasad, zanim któraś ustąpi */
+const ATTEMPTS = 60
+
+/**
+ * Losuje sprawy na zmianę: ok. `trueShare` spraw prawdziwych, zasady z SHIFT_RULES,
+ * od łatwiejszych do trudniejszych (pierwsza łatwa). Nigdy się nie zawiesza: przy małej puli
+ * zasady ustępują po kolei, a bez żadnej zasady zestaw zawsze się składa.
+ */
 export function pickShift(pool: Case[], size: number, trueShare: number, rand = Math.random): string[] {
   const shuffle = <T,>(a: T[]) =>
     a
@@ -134,14 +178,38 @@ export function pickShift(pool: Case[], size: number, trueShare: number, rand = 
       .sort((x, y) => x[0] - y[0])
       .map(([, v]) => v)
   const n = Math.min(size, pool.length)
-  const trues = shuffle(pool.filter((c) => c.correctVerdict === 'prawda'))
-  const rest = shuffle(pool.filter((c) => c.correctVerdict !== 'prawda'))
-  const t = Math.min(trues.length, Math.round(n * trueShare))
-  const picked = [...trues.slice(0, t), ...rest.slice(0, n - t)]
-  picked.push(...trues.slice(t, t + n - picked.length))
-  return shuffle(picked)
-    .sort((a, b) => a.difficulty - b.difficulty)
-    .map((c) => c.id)
+  const trueTarget = Math.round(n * trueShare)
+
+  const attempt = (rules: readonly ShiftRule[]): Case[] | null => {
+    const order = shuffle(pool)
+    const picked: Case[] = []
+    const add = (c: Case | undefined) => {
+      if (c && picked.length < n && !picked.includes(c) && !clashes(c, picked, rules)) picked.push(c)
+    }
+    if (rules.includes('latwa')) add(order.find((c) => c.difficulty === 1 && !clashes(c, picked, rules)))
+    if (rules.includes('inny-werdykt')) add(order.find((c) => OTHER_VERDICTS.includes(c.correctVerdict) && !picked.includes(c) && !clashes(c, picked, rules)))
+    const trues = order.filter((c) => c.correctVerdict === 'prawda')
+    for (const c of trues) if (picked.filter((p) => p.correctVerdict === 'prawda').length < trueTarget) add(c)
+    for (const c of order) if (c.correctVerdict !== 'prawda') add(c)
+    // za mało spraw innych niż prawdziwe: dobieramy prawdziwe ponad cel
+    for (const c of trues) add(c)
+    if (picked.length < n) return null
+    const shift = inShiftOrder(picked)
+    const problems = shiftProblems(shift, pool)
+    return problems.some((r) => rules.includes(r)) ? null : shift
+  }
+
+  /** od łatwiejszych do trudniejszych */
+  const inShiftOrder = (cases: Case[]) => [...cases].sort((a, b) => a.difficulty - b.difficulty)
+
+  for (let k = SHIFT_RULES.length; k >= 0; k--) {
+    const rules = SHIFT_RULES.slice(0, k)
+    for (let i = 0; i < ATTEMPTS; i++) {
+      const shift = attempt(rules)
+      if (shift) return shift.map((c) => c.id)
+    }
+  }
+  return inShiftOrder(shuffle(pool).slice(0, n)).map((c) => c.id)
 }
 
 /** Tylko w trybie deweloperskim: ?cases=bon-energetyczny,powodz-kamieniec ustala sprawy zmiany. */
