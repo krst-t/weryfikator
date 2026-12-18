@@ -2,7 +2,13 @@
  * Model danych spraw (zgłoszeń do weryfikacji). Sprawy leżą w src/data/cases/ jako dane, nie kod.
  */
 
-export type Verdict = 'prawda' | 'falsz' | 'manipulacja' | 'satyra' | 'niepotwierdzone'
+export type Verdict = 'prawda' | 'falsz' | 'manipulacja' | 'oszustwo' | 'satyra' | 'niepotwierdzone'
+
+/**
+ * Ocena dowodu w sprawie (PLAN_SPRAWY.md, sekcja 1): trafny rozstrzyga albo mocno wspiera werdykt,
+ * słaby jest prawdziwy i na temat, ale sam niczego nie dowodzi, błędny prowadzi do złego wniosku.
+ */
+export type Grade = 'trafny' | 'slaby' | 'bledny'
 
 /** Narzędzie, którym gracz może zdobyć dowód. */
 export type ToolId =
@@ -22,8 +28,10 @@ export type Evidence = {
   tool: ToolId
   /** opis dowodu; gracz widzi go dopiero w odpowiedzi szefowej po werdykcie */
   label: string
-  /** czy dowód rzeczywiście wspiera poprawny werdykt (fałszywe tropy = false) */
-  relevant: boolean
+  /** trafny, słaby albo błędny (fałszywy trop) */
+  grade: Grade
+  /** jedno zdanie: dlaczego dowód jest trafny, słaby albo błędny; gracz widzi je po werdykcie */
+  reason: string
   /**
    * Kotwice w treści (atrybut `anchor` stron, wyników, pól WHOIS i metadanych), których wycinek
    * jest tym dowodem; wystarczy trafić w jedną. Domyślnie [id].
@@ -49,7 +57,29 @@ export type Clip = {
 }
 
 /** Ilustracje rysowane w SVG (src/data/art.tsx). */
-export type ArtId = 'flood' | 'cat-tram' | 'rynkowa' | 'rynek'
+export type ArtId = 'flood' | 'cat-tram' | 'rynkowa' | 'rynek' | 'zrzut-dziennik' | 'zrzut-artykul' | 'zrzut-wpis'
+  | 'puma'
+  | 'apel'
+  | 'ratusz-rozowy'
+  | 'dzik-galeria'
+  | 'dzik-galeria-2'
+  | 'galeria'
+  | 'bus-szkola'
+  | 'apartamentowiec'
+  | 'ewakuacja'
+  | 'torowa'
+  | 'ulotka-piec'
+  | 'koszyk-konkurs'
+  | 'zbiorka'
+  | 'dokument-medyczny'
+  | 'kawalerka'
+  | 'hala-magazyn'
+  | 'dowod-skan'
+  | 'ptaki-maszt'
+  | 'grafika-wybory'
+  | 'grafika-matura'
+  | 'bolid'
+  | 'kamien'
 
 /** Metadane zdjęcia (EXIF), widoczne we Właściwościach pliku na karcie Szczegóły. */
 export type ImageMeta = {
@@ -82,7 +112,7 @@ export type Attachment = {
   art: ArtId
   alt: string
   meta: ImageMeta
-  /** kotwice przy polach metadanych, np. { taken: 'powodz-exif' } */
+  /** kotwice przy polach metadanych, np. { taken: 'exif:ulica_rynkowa_2019.jpg:taken' } */
   anchors?: Partial<Record<keyof ImageMeta, string>>
 }
 
@@ -121,6 +151,8 @@ export type Case = {
   title: string
   /** wiadomość od szefowej w komunikatorze */
   brief: string
+  /** teza: jedno zdanie, które gracz ocenia werdyktem, np. „Sprawdź, czy ewakuacja naprawdę trwa” */
+  claim: string
   material: Material
   difficulty: Difficulty
   /** tematy pomagające losować różnorodny zestaw (np. 'zdjecie', 'domena', 'boty') */
@@ -135,4 +167,8 @@ export type Case = {
   timeLimitSec: number
   /** udostępnienia w chwili zgłoszenia i ich przyrost na minutę */
   virality: { shares: number; perMinute: number }
+  /** sprawy, do których ta nawiązuje: ich treść w internecie jest widoczna razem z tą sprawą */
+  related?: string[]
+  /** sprawy, których nie losujemy na tej samej zmianie co ta */
+  excludeWith?: string[]
 }

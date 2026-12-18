@@ -194,3 +194,5 @@
   .pf-body, .te-body { flex-direction: column; }
   .pf-body aside, .te-query { width: 100%; }
 }
+
+.dg-empty { margin: 8px 0; }

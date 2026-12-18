@@ -41,6 +41,8 @@ function visibleBox(el: Element): Box {
 
 /** Czy w tym punkcie ekranu widać element (a nie np. okno, które go przykrywa). */
 function shownAt(el: Element, x: number, y: number): boolean {
+  // kotwica obszaru na ilustracji ma pointer-events: none, więc elementFromPoint jej nie zwróci: badamy cały rysunek
+  if (el instanceof SVGElement && el.ownerSVGElement) el = el.ownerSVGElement
   const top = document.elementFromPoint(x, y)
   // element z pointer-events: none przepuszcza trafienie do rodzica, a i tak go widać
   return !!top && (el.contains(top) || top.contains(el))
@@ -64,7 +66,7 @@ function shownShare(el: Element, b: Box): number {
 function findAnchor(snip: Box): string | null {
   const snipArea = area(snip)
   const hits = new Set<string>()
-  for (const el of document.querySelectorAll<HTMLElement>('[data-anchor]')) {
+  for (const el of document.querySelectorAll<HTMLElement | SVGElement>('[data-anchor]')) {
     const id = el.dataset.anchor
     if (!id) continue
     const vis = visibleBox(el)
@@ -91,7 +93,9 @@ function captureLines(snip: Box): string[] {
     acceptNode(n) {
       if (n.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT
       const el = n as Element
-      if (el.hasAttribute('data-snip-ignore') || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return NodeFilter.FILTER_REJECT
+      // dekoracje (litery w awatarach i ikonach) nie są treścią wycinka
+      if (el.hasAttribute('data-snip-ignore') || el.getAttribute('aria-hidden') === 'true' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE')
+        return NodeFilter.FILTER_REJECT
       const r = el.getBoundingClientRect()
       // element bez wymiarów (np. display: contents) może mieć dzieci, które je mają
       if (r.width === 0 && r.height === 0) return NodeFilter.FILTER_SKIP

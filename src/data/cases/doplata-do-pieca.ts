@@ -1,0 +1,85 @@
+import type { Case } from '../../game/types'
+
+export const doplataDoPieca: Case = {
+  id: 'doplata-do-pieca',
+  title: 'Miasto dopłaca 8000 zł do wymiany pieca',
+  brief:
+    'Mieszkańcy znaleźli w skrzynkach ulotkę o dopłatach do pieców i pytają, czy to nie ten sam przekręt co z bonem. Sprawdź, zanim odradzimy ludziom wnioski.',
+  claim: 'Sprawdź, czy miasto naprawdę dopłaca do 8000 zł do wymiany pieca.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Zofia Grabowska',
+    posted: '4 godz.',
+    url: 'www.facebook.com/groups/sasiedzi-kamieniec/posts/9902',
+    text: 'Znalazłam to w skrzynce na listy. Czy to nie jest ten sam przekręt co z bonem energetycznym? Ktoś składał?',
+    image: {
+      file: 'ulotka_piec.jpg',
+      art: 'ulotka-piec',
+      alt: 'Ulotka: Wymień piec – dostań do 8000 zł',
+      meta: { width: 1200, height: 750, bytes: 176_210 },
+    },
+    reactions: 180,
+    comments: 74,
+  },
+  difficulty: 2,
+  tags: ['podobny-do-oszustwa', 'instytucja'],
+  correctVerdict: 'prawda',
+  // ulotka przypomina fałszywy bon: przy tej sprawie widać też treść sprawy z bonem
+  related: ['bon-energetyczny'],
+  evidence: [
+    {
+      id: 'piec-program',
+      tool: 'google-search',
+      label: 'Program jest na stronie urzędu i w dane.gov.pl, z numerem uchwały',
+      grade: 'trafny',
+      reason: 'Oficjalne źródła opisują dokładnie ten program, więc ulotka mówi prawdę.',
+      anchors: ['strona:kamieniec.gov.pl/piec:program', 'google:kamieniec.gov.pl/piec', 'dane:programy-wsparcia:wymiana-pieca'],
+    },
+    {
+      id: 'piec-wniosek',
+      tool: 'google-search',
+      label: 'Wniosek składa się w urzędzie albo przez ePUAP, bez danych karty',
+      grade: 'trafny',
+      reason: 'W odróżnieniu od fałszywego bonu nikt nie prosi o numer karty ani kod CVV.',
+      anchors: ['strona:kamieniec.gov.pl/piec:wniosek'],
+    },
+    {
+      id: 'piec-uchwala',
+      tool: 'google-search',
+      label: 'Uchwała Rady Miasta podaje tę samą kwotę i warunki',
+      grade: 'trafny',
+      reason: 'Program ma podstawę prawną, którą każdy może sprawdzić w BIP.',
+      anchors: ['strona:bip.kamieniec.gov.pl/uchwaly-2026/xxii-297:par3'],
+    },
+    {
+      id: 'piec-adres',
+      tool: 'google-lens',
+      label: 'Adres na ulotce prowadzi do kamieniec.gov.pl',
+      grade: 'slaby',
+      reason: 'To dobry znak, ale ulotkę może wydrukować każdy, więc trzeba sprawdzić samą stronę.',
+      anchors: ['obraz:ulotka-piec:adres'],
+    },
+    {
+      id: 'piec-ostrzezenie',
+      tool: 'google-search',
+      label: 'Urząd ostrzega przed fałszywym „bonem energetycznym”',
+      grade: 'bledny',
+      reason: 'Ostrzeżenie dotyczy innego programu, który nie istnieje; ten istnieje.',
+      anchors: ['strona:kamieniec.gov.pl/komunikaty/falszywy-bon:tresc', 'google:kamieniec.gov.pl/komunikaty/falszywy-bon'],
+    },
+    {
+      id: 'piec-przeczucie',
+      tool: 'google-search',
+      label: 'Komentarz: „Nikt nie daje pieniędzy za darmo”',
+      grade: 'bledny',
+      reason: 'To przeczucie, a nie dowód; miasta naprawdę dopłacają do wymiany pieców.',
+      anchors: ['strona:facebook.com/groups/sasiedzi-kamieniec/posts/9902:edward'],
+    },
+  ],
+  explanation:
+    'To prawda: program jest na stronie urzędu, w BIP i w dane.gov.pl, z uchwałą i kwotą 8000 zł. Ulotka przypomina fałszywy bon, ale wniosek składa się w urzędzie albo przez ePUAP i nikt nie prosi o dane karty.',
+  tip: 'Podejrzliwość jest dobra, ale nie wystarczy. Sprawdź program w oficjalnych źródłach i porównaj, o jakie dane prosi: urząd nie chce numeru karty.',
+  timeLimitSec: 360,
+  virality: { shares: 640, perMinute: 45 },
+}

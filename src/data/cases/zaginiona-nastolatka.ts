@@ -1,0 +1,90 @@
+import type { Case } from '../../game/types'
+
+export const zaginionaNastolatka: Case = {
+  id: 'zaginiona-nastolatka',
+  title: 'Zaginęła piętnastolatka',
+  brief:
+    'Ten apel ma 30 tysięcy udostępnień i ludzie pytają, czy mają pomóc w poszukiwaniach. Post nie ma daty. Sprawdź, zanim go podamy dalej.',
+  claim: 'Sprawdź, czy dziewczyna z apelu jest teraz zaginiona.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Anna Pomocna',
+    posted: '5 godz.',
+    url: 'www.facebook.com/anna.pomocna/posts/77120',
+    authorUrl: 'www.facebook.com/anna.pomocna',
+    text: 'PILNE!!! Zaginęła 15-letnia Zuzia z Kamieńca! Udostępnij, każda minuta się liczy! 🙏',
+    image: {
+      file: 'zaginiona_zuzia.jpg',
+      art: 'apel',
+      alt: 'Plakat: zaginęła Zuzanna Malec, 15 lat, numer telefonu',
+      meta: { width: 960, height: 600, bytes: 98_412 },
+    },
+    reactions: 4200,
+    comments: 380,
+  },
+  difficulty: 1,
+  tags: ['stary-apel', 'emocje'],
+  correctVerdict: 'manipulacja',
+  evidence: [
+    {
+      id: 'zaginiona-odnaleziona',
+      tool: 'google-search',
+      label: 'Policja: dziewczyna odnalazła się 16 marca 2023 roku',
+      grade: 'trafny',
+      reason: 'Oficjalny komunikat zamyka sprawę: dziś nikt jej nie szuka.',
+      anchors: [
+        'strona:kamieniec-nadrzeczny.policja.gov.pl/komunikaty/2023-03-odnaleziona:tresc',
+        'google:kamieniec-nadrzeczny.policja.gov.pl/komunikaty/2023-03-odnaleziona',
+      ],
+    },
+    {
+      id: 'zaginiona-pierwszy-apel',
+      tool: 'tineye',
+      label: 'Wyszukiwanie obrazem: plakat był w sieci już 12 marca 2023',
+      grade: 'trafny',
+      reason: 'Apel jest stary, a nowy post po prostu nie ma daty.',
+      anchors: [
+        'tineye:kamieniec-nadrzeczny.policja.gov.pl/zaginieni/2023-03-zuzanna-malec',
+        'lens:kamieniec-nadrzeczny.policja.gov.pl/zaginieni/2023-03-zuzanna-malec',
+      ],
+    },
+    {
+      id: 'zaginiona-rodzina',
+      tool: 'profile-analyzer',
+      label: 'Mama dziewczyny prosi, żeby nie udostępniać starego apelu',
+      grade: 'trafny',
+      reason: 'Rodzina potwierdza, że dziewczyna jest bezpieczna, i mówi, że apel jej szkodzi.',
+      anchors: ['profil:facebook.com/ewa.malec.kamieniec:prosba', 'strona:facebook.com/anna.pomocna/posts/77120:komentarz-mamy'],
+    },
+    {
+      id: 'zaginiona-numer',
+      tool: 'google-search',
+      label: 'Komentarz: numer z posta jest nieaktywny',
+      grade: 'slaby',
+      reason: 'Pasuje do starego apelu, ale numer mógł się zmienić z innego powodu.',
+      anchors: ['strona:facebook.com/anna.pomocna/posts/77120:numer'],
+    },
+    {
+      id: 'zaginiona-prawdziwe-dane',
+      tool: 'google-search',
+      label: 'Policja rzeczywiście szukała Zuzanny Malec',
+      grade: 'bledny',
+      reason: 'Dane były prawdziwe, ale w 2023 roku; sprawa jest zakończona.',
+      anchors: ['strona:kamieniec-nadrzeczny.policja.gov.pl/zaginieni/2023-03-zuzanna-malec:opis'],
+    },
+    {
+      id: 'zaginiona-intencje',
+      tool: 'profile-analyzer',
+      label: 'Autorka posta pomaga szukać zaginionych',
+      grade: 'bledny',
+      reason: 'Dobre intencje nie zmieniają faktów: apel jest nieaktualny.',
+      anchors: ['profil:facebook.com/anna.pomocna:opis'],
+    },
+  ],
+  explanation:
+    'To manipulacja: prawdziwy apel z marca 2023 roku krąży jako nowy. Dziewczyna odnalazła się kilka dni po zaginięciu, a rodzina prosi, żeby nie udostępniać starego posta, bo jej szkodzi.',
+  tip: 'Zanim udostępnisz apel o zaginięciu, sprawdź datę i stronę policji. Nieaktualny apel szkodzi osobie, która już się odnalazła.',
+  timeLimitSec: 300,
+  virality: { shares: 30000, perMinute: 1200 },
+}

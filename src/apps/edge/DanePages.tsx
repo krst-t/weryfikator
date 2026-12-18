@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { datasetById, searchDatasets } from '../../data/web'
+import { useWeb } from '../../game/web'
 import type { Dataset } from '../../data/web/types'
 import { Anchor } from '../../game/Anchor'
 import { Link } from './Link'
@@ -8,7 +8,8 @@ import { daneSearchUrl, datasetUrl } from './url'
 
 /** Portal otwartych danych dane.gov.pl: wyszukiwarka zbiorów i podgląd tabeli. */
 export function DanePage({ q, dataset }: { q: string | null; dataset: string | null }) {
-  const d = dataset ? datasetById(dataset) : undefined
+  const web = useWeb()
+  const d = dataset ? web.datasetById(dataset) : undefined
   return (
     <div className="svc dg">
       <header className="dg-header">
@@ -44,7 +45,8 @@ function DaneSearch({ initial }: { initial: string }) {
 }
 
 function Results({ q }: { q: string }) {
-  const list = searchDatasets(q)
+  const web = useWeb()
+  const list = web.searchDatasets(q)
   return (
     <>
       <p className="dg-count">
@@ -56,7 +58,11 @@ function Results({ q }: { q: string }) {
           'Najnowsze zbiory danych'
         )}
       </p>
-      {list.length === 0 && <p>Nie znaleziono zbiorów danych. Spróbuj innych słów.</p>}
+      {list.length === 0 && (
+        <Anchor anchor={web.absenceFor('dane', q)} className="dg-empty">
+          Brak wyników dla: <b>{q}</b>. Spróbuj innych słów.
+        </Anchor>
+      )}
       {list.map((d) => (
         <article key={d.id} className="dg-item">
           <Link url={datasetUrl(d.id)} className="dg-title">

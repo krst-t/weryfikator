@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
-import { imageUrl, siteOf, webImage } from '../../data/web'
+import { imageUrl, isHiddenPage, siteOf, webImage } from '../../data/web'
+import { useWeb } from '../../game/web'
 import type { WebBlock, WebPage } from '../../data/web/types'
 import type { ArtId } from '../../game/types'
 import { Anchor } from '../../game/Anchor'
+import { useGame } from '../../game/state'
 import { Link } from './Link'
 import { useEdgeNav } from './nav'
 
@@ -36,7 +38,15 @@ export function SitePage({ page }: { page: WebPage }) {
           </Anchor>
         ))}
       </main>
-      <footer className="site-footer">© 2026 {site.name}</footer>
+      <footer className="site-footer">
+        © 2026 {site.name}
+        {site.footer?.map((f) => (
+          <span key={f.url}>
+            {' · '}
+            <Link url={f.url}>{f.label}</Link>
+          </span>
+        ))}
+      </footer>
     </div>
   )
 }
@@ -57,7 +67,7 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
     case 'author':
       return (
         <div className="site-author">
-          <span className="site-avatar">{b.name[0]}</span>
+          <span className="site-avatar" data-snip-ignore>{b.name[0]}</span>
           <div>
             <b>{b.url ? <Link url={b.url}>{b.name}</Link> : b.name}</b>
             <span className="site-when">{b.text}</span>
@@ -67,7 +77,7 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
     case 'comment':
       return (
         <div className="site-comment">
-          <span className="site-avatar">{b.author[0]}</span>
+          <span className="site-avatar" data-snip-ignore>{b.author[0]}</span>
           <div>
             <b>{b.url ? <Link url={b.url}>{b.author}</Link> : b.author}</b> <span className="site-when">{b.when}</span>
             <p>{b.text}</p>
@@ -75,22 +85,30 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
         </div>
       )
     case 'links':
-      return (
-        <section>
-          <h2>{b.title}</h2>
-          <ul>
-            {b.items.map((it) => (
-              <li key={it.label}>
-                <Link url={it.url}>{it.label}</Link>
-                {it.date && <span className="site-when"> · {it.date}</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
+      return <Links title={b.title} items={b.items} />
     case 'form':
-      return <PhishingForm title={b.title} fields={b.fields} button={b.button} />
+      return <PhishingForm title={b.title} fields={b.fields} button={b.button} thanks={b.thanks} pageUrl={pageUrl} />
   }
+}
+
+/** Lista linków. Link do strony ukrytej sprawy znika, jakby tej strony jeszcze nie było. */
+function Links({ title, items }: { title: string; items: { label: string; url: string; date?: string }[] }) {
+  const web = useWeb()
+  const shown = items.filter((it) => !isHiddenPage(it.url, web))
+  if (!shown.length) return null
+  return (
+    <section>
+      <h2>{title}</h2>
+      <ul>
+        {shown.map((it) => (
+          <li key={it.label}>
+            <Link url={it.url}>{it.label}</Link>
+            {it.date && <span className="site-when"> · {it.date}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 }
 
 /** Obraz na stronie: prawy przycisk otwiera menu przeglądarki (m.in. „Zapisz obraz jako…”). */
@@ -104,14 +122,28 @@ function PageImage({ art, file, caption, pageUrl }: { art: ArtId; file: string; 
   )
 }
 
-/** Formularz oszustów: nic nie wysyła, a po kliknięciu wyjaśnia, co by się stało naprawdę. */
-function PhishingForm({ title, fields, button }: { title: string; fields: string[]; button: string }) {
+/**
+ * Formularz na stronie. Działa jak prawdziwy: można wpisać cokolwiek i wysłać. Strona odpowiada tak,
+ * jak odpowiedziałaby strona oszustów, bez żadnych ostrzeżeń, bo ostrzeżenie zdradzałoby werdykt.
+ * Wpisane dane zostają w polach i nigdzie nie trafiają; gra zapisuje tylko fakt wysłania (game.sendForm).
+ */
+function PhishingForm({ title, fields, button, thanks, pageUrl }: { title: string; fields: string[]; button: string; thanks?: string; pageUrl: string }) {
+  const { sendForm } = useGame()
   const [sent, setSent] = useState(false)
+  if (sent) {
+    return (
+      <div className="site-form">
+        <h2>{title}</h2>
+        <p className="site-form-thanks">{thanks ?? 'Dziękujemy. Wniosek został wysłany.'}</p>
+      </div>
+    )
+  }
   return (
     <form
       className="site-form"
       onSubmit={(e) => {
         e.preventDefault()
+        sendForm(pageUrl)
         setSent(true)
       }}
     >
@@ -119,16 +151,10 @@ function PhishingForm({ title, fields, button }: { title: string; fields: string
       {fields.map((f) => (
         <label key={f}>
           {f}
-          <input readOnly placeholder={f} tabIndex={-1} />
+          <input name={f} autoComplete="off" spellCheck={false} />
         </label>
       ))}
       <button>{button}</button>
-      {sent && (
-        <p className="site-form-warning">
-          Stop! W prawdziwym internecie właśnie oddałbyś oszustom dane swojej karty. Nigdy nie podawaj numeru karty ani kodu CVV na
-          stronie, której nie sprawdziłeś.
-        </p>
-      )}
     </form>
   )
 }

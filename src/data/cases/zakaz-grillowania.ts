@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const zakazGrillowania: Case = {
+  id: 'zakaz-grillowania',
+  title: 'Zakaz grillowania w parzyste weekendy',
+  brief:
+    'Ten zrzut krąży po grupach osiedlowych, a ludzie dzwonią do urzędu z pretensjami. Na zrzucie jest herb i nazwa urzędu, ale coś mi tu nie gra.',
+  claim: 'Sprawdź, czy miasto wprowadza zakaz grillowania na balkonach w parzyste weekendy.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Halina Kubiak',
+    posted: '3 godz.',
+    url: 'www.facebook.com/groups/osiedle-sloneczne/posts/8812',
+    text: 'Widzieliście? Od kwietnia nie pogrillujemy w parzyste weekendy. Co za absurd! Dzwoniłam do urzędu, ale nikt nie odbiera.',
+    image: {
+      file: 'zrzut_grill.png',
+      art: 'zrzut-wpis',
+      alt: 'Zrzut ekranu wpisu konta „Urząd Miasta Kamieniec” o zakazie grillowania',
+      meta: { width: 1080, height: 675, bytes: 141_004 },
+    },
+    reactions: 940,
+    comments: 128,
+  },
+  difficulty: 2,
+  tags: ['parodia', 'zrzut'],
+  correctVerdict: 'satyra',
+  evidence: [
+    {
+      id: 'grill-opis-konta',
+      tool: 'profile-analyzer',
+      label: 'Opis konta, którego nie widać na zrzucie: „Konto parodiujące, niezwiązane z Urzędem Miasta”',
+      grade: 'trafny',
+      reason: 'Autor wpisu sam pisze, że to parodia, a zrzut ucina właśnie ten opis.',
+      anchors: ['profil:x.com/um_kamieniec_:opis'],
+    },
+    {
+      id: 'grill-dwa-konta',
+      tool: 'profile-analyzer',
+      label: 'Prawdziwe konto urzędu ma inną nazwę (@UM_Kamieniec) i działa od 2011 roku, parodia od 2023',
+      grade: 'trafny',
+      reason: 'Wpis pochodzi z innego konta niż oficjalne; różni je podkreślnik w nazwie i wiek konta.',
+      anchors: ['profil:x.com/um_kamieniec:zalozone', 'profil:x.com/um_kamieniec_:zalozone'],
+    },
+    {
+      id: 'grill-inne-zarty',
+      tool: 'profile-analyzer',
+      label: 'Inne wpisy tego konta to oczywiste żarty, np. rynek przemianowany na Plac Gołębi',
+      grade: 'trafny',
+      reason: 'Konto regularnie publikuje absurdalne „komunikaty”, więc to jego styl żartu.',
+      anchors: ['profil:x.com/um_kamieniec_:wpis-plac-golebi'],
+    },
+    {
+      id: 'grill-bip',
+      tool: 'google-search',
+      label: 'W wykazie uchwał w BIP nie ma uchwały o grillowaniu',
+      grade: 'slaby',
+      reason: 'Pasuje, ale brak uchwały nie mówi, czy to żart, czy zwykła fałszywka.',
+      anchors: ['strona:bip.kamieniec.gov.pl/uchwaly-2026:lista'],
+    },
+    {
+      id: 'grill-herb',
+      tool: 'google-lens',
+      label: 'Na zrzucie jest herb miasta i nazwa urzędu',
+      grade: 'bledny',
+      reason: 'To pozory oficjalności: parodia używa herbu i nazwy celowo.',
+      anchors: ['obraz:zrzut-wpis:herb'],
+    },
+    {
+      id: 'grill-radny',
+      tool: 'google-search',
+      label: 'Radny skomentował wpis z oburzeniem i zapowiedział interpelację',
+      grade: 'bledny',
+      reason: 'Reakcja polityka nie potwierdza, że zakaz istnieje; radny też dał się nabrać.',
+      anchors: ['strona:facebook.com/groups/osiedle-sloneczne/posts/8812:radny'],
+    },
+  ],
+  explanation:
+    'To satyra: wpis pochodzi z konta, które w opisie przyznaje, że parodiuje urząd. Zrzut ucina ten opis, więc ludzie wzięli żart na serio. Prawdziwe konto urzędu ma inną nazwę i niczego takiego nie ogłosiło.',
+  tip: 'Zrzut ekranu ucina to, co niewygodne. Otwórz profil autora i przeczytaj jego opis, a nazwę konta porównaj z oficjalną, literka po literce.',
+  timeLimitSec: 360,
+  virality: { shares: 1800, perMinute: 120 },
+}

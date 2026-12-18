@@ -55,6 +55,7 @@ export function SnipOverlay({ onClose }: { onClose: () => void }) {
         appName: 'Narzędzie Wycinanie',
         title: 'Wycinek dodany do teczki sprawy',
         body: 'Znajdziesz go w Komunikatorze redakcji, w panelu sprawy. Stamtąd dołączysz go do werdyktu.',
+        duration: 3000,
       })
     } else {
       notify({
@@ -64,6 +65,7 @@ export function SnipOverlay({ onClose }: { onClose: () => void }) {
         body: game.current >= 0 && !game.finished
           ? 'Werdykt w tej sprawie jest już wysłany. Poczekaj na kolejne zgłoszenie od szefowej.'
           : 'Nie masz teraz sprawy w toku.',
+        duration: 3000,
       })
     }
   }

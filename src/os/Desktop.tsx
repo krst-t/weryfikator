@@ -52,10 +52,13 @@ export function Desktop({ windows, dispatchWindows, onLock, onSignOut, onRestart
     setCtx(null)
   }, [])
 
+  const { hideToast } = sys
   const startSnip = useCallback(() => {
     closeAll()
+    // dymek z poprzedniego wycinka nie może przykrywać treści przy następnym
+    hideToast()
     setSnipping(true)
-  }, [closeAll])
+  }, [closeAll, hideToast])
   const stopSnip = useCallback(() => setSnipping(false), [])
 
   useEffect(() => {

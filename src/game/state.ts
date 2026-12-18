@@ -1,16 +1,20 @@
 import { createContext, useContext } from 'react'
 import { CASE_BY_ID, CASES, evidenceAt } from '../data/cases'
 import { GAME_CONFIG } from './config'
-import type { Attachment, Case, Clip, FolderId, ToolId, Verdict } from './types'
+import type { Attachment, Case, Clip, FolderId, Grade, ToolId, Verdict } from './types'
 
 export const VERDICTS: { id: Verdict; label: string; hint: string }[] = [
   { id: 'prawda', label: 'Prawda', hint: 'informacja zgadza się z faktami' },
   { id: 'falsz', label: 'Fałsz', hint: 'informacja jest nieprawdziwa' },
   { id: 'manipulacja', label: 'Manipulacja', hint: 'prawdziwy materiał w fałszywym kontekście albo przekręcony' },
+  { id: 'oszustwo', label: 'Oszustwo', hint: 'ktoś chce wyłudzić pieniądze, dane albo kliknięcie' },
   { id: 'satyra', label: 'Satyra', hint: 'żart, który ktoś wziął na serio' },
   { id: 'niepotwierdzone', label: 'Niepotwierdzone', hint: 'brakuje danych, żeby to rozstrzygnąć' },
 ]
 export const verdictLabel = (v: Verdict) => VERDICTS.find((x) => x.id === v)!.label
+
+/** Jak szefowa nazywa dowód danego poziomu w odpowiedzi na werdykt. */
+export const GRADE_LABELS: Record<Grade, string> = { trafny: 'Trafny dowód', slaby: 'Słaby dowód', bledny: 'Fałszywy trop' }
 
 export const TOOL_NAMES: Record<ToolId, string> = {
   'google-search': 'Wyszukiwarka Google',
@@ -39,6 +43,8 @@ export type SentClip = {
   clip: Clip
   /** dowód, który wskazuje; null = wycinek nic nie wnosi do sprawy */
   evidence: string | null
+  /** ocena tego dowodu w sprawie; null = wycinek bez dowodu */
+  grade: Grade | null
   /** ten sam dowód był już w innym wycinku tego werdyktu (liczy się raz) */
   repeat: boolean
 }
@@ -65,6 +71,8 @@ export type CaseProgress = {
   clips: Clip[]
   /** id wycinków dołączonych do werdyktu, w kolejności */
   attached: number[]
+  /** adresy stron, na których gracz wysłał formularz (bez wpisanych danych); szefowa mówi o tym po werdykcie */
+  formsSent: string[]
   result?: CaseResult
 }
 
@@ -103,6 +111,8 @@ export type GameState = {
   nextClip: number
   /** pliki zapisane przez gracza (nowy zapis pod tą samą nazwą w tym samym folderze zastępuje stary) */
   saved: SavedFile[]
+  /** szefowa już wyjaśniła, co zrobić z wycinkiem (samouczek: raz na zmianę) */
+  clipHintSent: boolean
 }
 
 /** Wycinek prosto z Narzędzia Wycinanie, zanim trafi do teczki. */
@@ -116,11 +126,59 @@ export type GameAction =
   | { type: 'attach' | 'detach' | 'removeClip'; clip: number }
   | { type: 'submit'; verdict: Verdict; now: number }
   | { type: 'read' }
+  | { type: 'form'; url: string }
+
+/** samouczek po pierwszym wycinku w zmianie */
+export const CLIP_HINT = 'Masz wycinek w teczce. Dołącz go do werdyktu przyciskiem „Dołącz” albo przeciągnij go do dowodów werdyktu.'
 
 const WELCOME =
   'Cześć, witaj na pierwszej zmianie! Zgłoszenia od czytelników będę wrzucać tutaj. Każde sprawdź narzędziami. To, co potwierdza Twój werdykt, wytnij Narzędziem Wycinanie (nożyczki na pasku zadań albo Ctrl+Shift+S). Wycinki trafią do teczki sprawy po prawej. Wybierz z niej najważniejsze, najwyżej trzy, i wyślij mi werdykt. Liczy się nie tylko werdykt, ale i to, czym go uzasadnisz. Pierwsze zgłoszenie już leci.'
 
-/** Losuje sprawy na zmianę: ok. 30% prawdziwych, od łatwiejszych do trudniejszych. */
+/**
+ * Zasady zestawu spraw na jedną zmianę (PLAN_SPRAWY.md, sekcja 1), od najważniejszej.
+ * Gdy w małej puli nie da się spełnić wszystkich, ustępują od końca listy: najpierw haczyki,
+ * na końcu limit Oszustw.
+ */
+export const SHIFT_RULES = ['oszustwa', 'inny-werdykt', 'wykluczenia', 'latwa', 'haczyki'] as const
+export type ShiftRule = (typeof SHIFT_RULES)[number]
+
+/** najwyżej tyle Oszustw na zmianę */
+export const MAX_SCAMS = 2
+/** werdykty spoza par Prawda/Oszustwo; co najmniej jeden na zmianę, jeśli są w puli */
+const OTHER_VERDICTS: Verdict[] = ['satyra', 'niepotwierdzone', 'falsz']
+const mainHook = (c: Case) => c.tags[0]
+
+/** Czy dodanie sprawy do zestawu łamie którąś z zasad parowych (limit Oszustw, wykluczenia, haczyki). */
+function clashes(c: Case, picked: Case[], rules: readonly ShiftRule[]): boolean {
+  if (rules.includes('oszustwa') && c.correctVerdict === 'oszustwo' && picked.filter((p) => p.correctVerdict === 'oszustwo').length >= MAX_SCAMS)
+    return true
+  if (rules.includes('wykluczenia') && picked.some((p) => p.excludeWith?.includes(c.id) || c.excludeWith?.includes(p.id))) return true
+  if (rules.includes('haczyki') && mainHook(c) && picked.some((p) => mainHook(p) === mainHook(c))) return true
+  return false
+}
+
+/**
+ * Zasady, których zestaw (w kolejności zmiany) nie spełnia; `pool` mówi, czego w ogóle można było wymagać.
+ * Pusta lista = zmiana zgodna ze wszystkimi zasadami.
+ */
+export function shiftProblems(shift: Case[], pool: Case[]): ShiftRule[] {
+  const out: ShiftRule[] = []
+  if (shift.filter((c) => c.correctVerdict === 'oszustwo').length > MAX_SCAMS) out.push('oszustwa')
+  if (pool.some((c) => OTHER_VERDICTS.includes(c.correctVerdict)) && !shift.some((c) => OTHER_VERDICTS.includes(c.correctVerdict))) out.push('inny-werdykt')
+  if (shift.some((c, i) => shift.slice(i + 1).some((d) => c.excludeWith?.includes(d.id) || d.excludeWith?.includes(c.id)))) out.push('wykluczenia')
+  if (pool.some((c) => c.difficulty === 1) && shift[0]?.difficulty !== 1) out.push('latwa')
+  if (new Set(shift.map(mainHook)).size < shift.length) out.push('haczyki')
+  return out
+}
+
+/** prób losowania na każdym poziomie zasad, zanim któraś ustąpi */
+const ATTEMPTS = 60
+
+/**
+ * Losuje sprawy na zmianę: ok. `trueShare` spraw prawdziwych, zasady z SHIFT_RULES,
+ * od łatwiejszych do trudniejszych (pierwsza łatwa). Nigdy się nie zawiesza: przy małej puli
+ * zasady ustępują po kolei, a bez żadnej zasady zestaw zawsze się składa.
+ */
 export function pickShift(pool: Case[], size: number, trueShare: number, rand = Math.random): string[] {
   const shuffle = <T,>(a: T[]) =>
     a
@@ -128,14 +186,38 @@ export function pickShift(pool: Case[], size: number, trueShare: number, rand = 
       .sort((x, y) => x[0] - y[0])
       .map(([, v]) => v)
   const n = Math.min(size, pool.length)
-  const trues = shuffle(pool.filter((c) => c.correctVerdict === 'prawda'))
-  const rest = shuffle(pool.filter((c) => c.correctVerdict !== 'prawda'))
-  const t = Math.min(trues.length, Math.round(n * trueShare))
-  const picked = [...trues.slice(0, t), ...rest.slice(0, n - t)]
-  picked.push(...trues.slice(t, t + n - picked.length))
-  return shuffle(picked)
-    .sort((a, b) => a.difficulty - b.difficulty)
-    .map((c) => c.id)
+  const trueTarget = Math.round(n * trueShare)
+
+  const attempt = (rules: readonly ShiftRule[]): Case[] | null => {
+    const order = shuffle(pool)
+    const picked: Case[] = []
+    const add = (c: Case | undefined) => {
+      if (c && picked.length < n && !picked.includes(c) && !clashes(c, picked, rules)) picked.push(c)
+    }
+    if (rules.includes('latwa')) add(order.find((c) => c.difficulty === 1 && !clashes(c, picked, rules)))
+    if (rules.includes('inny-werdykt')) add(order.find((c) => OTHER_VERDICTS.includes(c.correctVerdict) && !picked.includes(c) && !clashes(c, picked, rules)))
+    const trues = order.filter((c) => c.correctVerdict === 'prawda')
+    for (const c of trues) if (picked.filter((p) => p.correctVerdict === 'prawda').length < trueTarget) add(c)
+    for (const c of order) if (c.correctVerdict !== 'prawda') add(c)
+    // za mało spraw innych niż prawdziwe: dobieramy prawdziwe ponad cel
+    for (const c of trues) add(c)
+    if (picked.length < n) return null
+    const shift = inShiftOrder(picked)
+    const problems = shiftProblems(shift, pool)
+    return problems.some((r) => rules.includes(r)) ? null : shift
+  }
+
+  /** od łatwiejszych do trudniejszych */
+  const inShiftOrder = (cases: Case[]) => [...cases].sort((a, b) => a.difficulty - b.difficulty)
+
+  for (let k = SHIFT_RULES.length; k >= 0; k--) {
+    const rules = SHIFT_RULES.slice(0, k)
+    for (let i = 0; i < ATTEMPTS; i++) {
+      const shift = attempt(rules)
+      if (shift) return shift.map((c) => c.id)
+    }
+  }
+  return inShiftOrder(shuffle(pool).slice(0, n)).map((c) => c.id)
 }
 
 /** Tylko w trybie deweloperskim: ?cases=bon-energetyczny,powodz-kamieniec ustala sprawy zmiany. */
@@ -163,6 +245,7 @@ export function newGame(): GameState {
     nextId: 1,
     nextClip: 1,
     saved: [],
+    clipHintSent: false,
   }
 }
 
@@ -182,27 +265,33 @@ export function judgeClips(c: Case, clips: Clip[]): SentClip[] {
     const e = evidenceAt(c, clip.anchor)
     const repeat = !!e && seen.has(e.id)
     if (e) seen.add(e.id)
-    return { clip, evidence: e?.id ?? null, repeat }
+    return { clip, evidence: e?.id ?? null, grade: e?.grade ?? null, repeat }
   })
 }
 
 /**
  * Punkty za dowody (PLAN_SPRAWY.md, sekcja 1). Jeden trafny i jeden błędny dowód dają razem plus,
- * ale dołączanie wszystkiego na oślep się nie opłaca. Wycinek bez dowodu daje 0.
+ * ale dołączanie wszystkiego na oślep się nie opłaca. Słaby dowód i wycinek bez dowodu dają 0.
  */
-export const EVIDENCE_POINTS = { good: 30, bad: -20, badReputation: -3 }
+export const EVIDENCE_POINTS = { good: 30, weak: 0, bad: -20, badReputation: -3 }
+
+/** Ile dowodów danego poziomu poszło z werdyktem (każdy dowód liczy się raz). */
+export function gradeCounts(sent: SentClip[]): Record<Grade, number> {
+  const out: Record<Grade, number> = { trafny: 0, slaby: 0, bledny: 0 }
+  for (const s of sent) if (s.grade && !s.repeat) out[s.grade]++
+  return out
+}
 
 export function computeResult(c: Case, verdict: Verdict, attached: Clip[], elapsedMs: number): CaseResult {
   const limit = c.timeLimitSec * 1000
   const correct = verdict === c.correctVerdict
   const sent = judgeClips(c, attached)
   const used = new Set(sent.map((s) => s.evidence).filter((id) => id !== null))
-  const good = c.evidence.filter((e) => used.has(e.id) && e.relevant).length
-  const bad = c.evidence.filter((e) => used.has(e.id) && !e.relevant).length
+  const { trafny: good, slaby: weak, bledny: bad } = gradeCounts(sent)
   const overtime = elapsedMs > limit
   const points = {
     verdict: correct ? 100 : 0,
-    evidence: correct ? good * EVIDENCE_POINTS.good + bad * EVIDENCE_POINTS.bad : 0,
+    evidence: correct ? good * EVIDENCE_POINTS.good + weak * EVIDENCE_POINTS.weak + bad * EVIDENCE_POINTS.bad : 0,
     time: correct ? Math.round(50 * Math.max(0, 1 - elapsedMs / limit)) : 0,
     total: 0,
   }
@@ -216,7 +305,7 @@ export function computeResult(c: Case, verdict: Verdict, attached: Clip[], elaps
     points,
     // błędny dowód w artykule podważa zaufanie także wtedy, gdy werdykt jest dobry
     reputation: (correct ? (good === 0 ? -5 : 0) : -15) + (overtime ? -5 : 0) + bad * EVIDENCE_POINTS.badReputation,
-    missed: c.evidence.filter((e) => e.relevant && !used.has(e.id)).map((e) => e.id),
+    missed: c.evidence.filter((e) => e.grade === 'trafny' && !used.has(e.id)).map((e) => e.id),
   }
 }
 
@@ -246,7 +335,7 @@ function runEvent(s: GameState, ev: GameEvent, now: number): GameState {
       const current = s.current + 1
       const id = s.shift[current]
       if (!id) return say({ ...s, current, finished: true }, { from: 'boss', kind: 'summary' }, now)
-      const progress = { ...s.progress, [id]: { startedAt: s.clock, found: [], clips: [], attached: [] } }
+      const progress = { ...s.progress, [id]: { startedAt: s.clock, found: [], clips: [], attached: [], formsSent: [] } }
       return say({ ...s, current, progress }, { from: 'boss', kind: 'case', caseId: id }, now)
     }
   }
@@ -286,7 +375,11 @@ export function gameReducer(s: GameState, a: GameAction): GameState {
     case 'clip': {
       const clip: Clip = { ...a.clip, id: s.nextClip, at: s.clock }
       const next = withLive(s, (p) => ({ ...p, clips: [...p.clips, clip] }))
-      return next === s ? s : { ...next, nextClip: s.nextClip + 1 }
+      if (next === s) return s
+      const added = { ...next, nextClip: s.nextClip + 1 }
+      return s.clipHintSent
+        ? added
+        : { ...added, clipHintSent: true, queue: [...added.queue, { at: s.clock + 1500, ev: { type: 'say' as const, text: CLIP_HINT } }].sort((x, y) => x.at - y.at) }
     }
     case 'removeClip':
       return withLive(s, (p) =>
@@ -319,6 +412,8 @@ export function gameReducer(s: GameState, a: GameAction): GameState {
     }
     case 'read':
       return s.unread ? { ...s, unread: 0 } : s
+    case 'form':
+      return withLive(s, (p) => (p.formsSent.includes(a.url) ? p : { ...p, formsSent: [...p.formsSent, a.url] }))
     case 'save':
       return {
         ...s,
@@ -342,6 +437,8 @@ export type GameApi = GameState & {
   submit: (verdict: Verdict) => void
   read: () => void
   saveFile: (file: Omit<SavedFile, 'at'>) => void
+  /** gracz wysłał formularz na stronie (zapisujemy tylko adres, nigdy wpisanych danych) */
+  sendForm: (url: string) => void
 }
 
 export const GameContext = createContext<GameApi | null>(null)

@@ -1,6 +1,6 @@
-import { pageAt } from '../../data/web'
+import { useWeb } from '../../game/web'
 import { DanePage } from './DanePages'
-import { NewTabPage, NotFoundPage, OfflinePage } from './EdgePages'
+import { MissingPage, NewTabPage, NotFoundPage, OfflinePage } from './EdgePages'
 import { GoogleHome, GoogleResults } from './GooglePages'
 import { ImagePage } from './ImagePage'
 import { LensHome, LensResults } from './LensPages'
@@ -15,7 +15,8 @@ import './services.css'
 
 /** Strona pod danym adresem (albo strona błędu Edge). */
 export function PageView({ url, online }: { url: string; online: boolean }) {
-  const r = route(url)
+  const web = useWeb()
+  const r = route(url, web)
   if (r.kind === 'newtab') return <NewTabPage />
   if (!online) return <OfflinePage />
   switch (r.kind) {
@@ -28,7 +29,7 @@ export function PageView({ url, online }: { url: string; online: boolean }) {
     case 'lens-results':
       return <LensResults file={r.file} />
     case 'page':
-      return <SitePage page={pageAt(r.url)!} />
+      return <SitePage page={web.pageAt(r.url)!} />
     case 'image':
       return <ImagePage url={r.url} />
     case 'whois':
@@ -45,6 +46,6 @@ export function PageView({ url, online }: { url: string; online: boolean }) {
     case 'profile':
       return <ProfilePage url={r.url} />
     case 'not-found':
-      return <NotFoundPage host={r.host} />
+      return r.known ? <MissingPage url={url} /> : <NotFoundPage host={r.host} />
   }
 }

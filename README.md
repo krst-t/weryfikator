@@ -10,6 +10,7 @@ Aktualne założenia gry są w [PLAN.md](PLAN.md).
 npm install
 npm run dev      # tryb deweloperski: http://localhost:5173
 npm run build    # wersja do udostępnienia: folder dist/
+npm test         # testy (Vitest): kotwice dowodów, sprawy, warstwy internetu, punkty, losowanie
 ```
 
 W trybie deweloperskim można od razu otworzyć wybrany ekran:
@@ -41,6 +42,8 @@ src/
     windows/           menedżer okien: stan (reducer), ramka okna, przyciąganie, warstwa okien
     system/            stan systemu: Wi-Fi/internet, Bluetooth, głośność, jasność, bateria, powiadomienia
     tray/              zasobnik: szybkie ustawienia + lista sieci, centrum powiadomień + kalendarz, ukryte ikony, toast
+    snip/              Narzędzie Wycinanie: nakładka (SnipOverlay) i odczyt wycinka (capture.ts: tekst, fragment ilustracji,
+                       źródło, trafienie w kotwicę); uruchamia je ikona na pasku zadań, Ctrl+Shift+S albo Print Screen
     Wallpaper          tapeta (SVG)
     apps.ts            rejestr aplikacji: gdzie są przypięte i które służą rozgrywce
     icons.tsx          ikony SVG
@@ -51,11 +54,16 @@ src/
     explorer/          Eksplorator plików i okno Właściwości pliku (karta Szczegóły = metadane)
     filedialog/        okno „Otwórz” / „Zapisz jako” (FileDialog); „Zapisywanie jako” otwiera się z menu obrazu w Edge
     photos/, notepad/  Zdjęcia (podgląd obrazu) i Notatnik
-  game/                logika gry: typy spraw, konfiguracja, stan zmiany (state.ts, GameProvider), dowody do przeciągania (EvidenceChip, EvidenceMark)
-  data/cases/          pula spraw, każda w osobnym pliku (dane, nie kod)
-  data/web/            symulowany internet: wyniki Google, strony, wyniki Lens/TinEye, WHOIS, kopie w archiwum, profile,
-                       miejsca na mapie, zbiory danych (common.ts i city.ts = tło miasta, reszta = pliki spraw)
-  data/art.tsx         ilustracje do zgłoszeń (SVG)
+  game/                logika gry: typy spraw, konfiguracja, stan zmiany i punkty (state.ts, GameProvider), losowanie zmiany (pickShift),
+                       Anchor (niewidoczna kotwica dowodu w treści), ClipCard (wycinek w teczce i w odpowiedzi szefowej),
+                       web.ts (useWeb: internet widoczny w tej chwili)
+  data/cases/          pula spraw, każda w osobnym pliku (dane, nie kod); dowód ma poziom (trafny, słaby, błędny),
+                       uzasadnienie i kotwice `narzędzie:obiekt:pole`
+  data/web/            symulowany internet z trzech warstw (index.ts): tło miasta (common.ts, city.ts) widoczne zawsze,
+                       treść sprawy w toku i spraw z jej `related` (pliki spraw, CASE_WEB), wyniki-wypełniacze (filler.ts)
+                       bez kotwic i stron; ukryta strona sprawy zachowuje się jak nieistniejąca (404 w wyglądzie serwisu)
+  data/art.tsx         ilustracje do zgłoszeń (SVG); artAnchors.ts = kotwice obszarów na ilustracjach
+  tests/               testy Vitest (`npm test`): kotwice, sprawy, wypełniacze, warstwy, punkty, losowanie, samouczek
   styles/global.css
 ```
 

@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const meteorytPodKamiencem: Case = {
+  id: 'meteoryt',
+  title: 'Meteoryt spadł pod Kamieńcem',
+  brief:
+    'Nagranie z kamerki samochodowej robi furorę, a ludzie już jadą do lasu szukać kamieni. Sprawdź, co z tego jest pewne.',
+  claim: 'Sprawdź, czy pod Kamieńcem spadł meteoryt.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Tomek Drogowiec',
+    posted: '5 godz.',
+    url: 'www.facebook.com/tomek.drogowiec/posts/4471',
+    text: 'Meteoryt spadł pod Kamieńcem!!! Nagrała mi to kamerka w aucie, wracałem w nocy z trasy. Szukajcie kamieni w lesie za Leśną! ☄️',
+    image: {
+      file: 'kamerka_bolid.jpg',
+      art: 'bolid',
+      alt: 'Klatka z kamery samochodowej: jasny błysk nad lasem, data 17.12.2026 01:42:13',
+      meta: { width: 1920, height: 1080, bytes: 402_330 },
+    },
+    reactions: 2400,
+    comments: 610,
+  },
+  difficulty: 2,
+  tags: ['wniosek-za-daleko', 'nauka'],
+  correctVerdict: 'niepotwierdzone',
+  evidence: [
+    {
+      id: 'meteoryt-bolidy',
+      tool: 'google-search',
+      label: 'Sieć kamer bolidowych: jasny bolid o 01:42:13, możliwy spadek w promieniu ok. 30 km',
+      grade: 'trafny',
+      reason: 'Zjawisko było prawdziwe, ale miejsce spadku to obszar 30 km, a nie konkretny las.',
+      anchors: ['strona:siec-bolidow.pl/zdarzenia/2026-12-17-0142:tor', 'google:siec-bolidow.pl/zdarzenia/2026-12-17-0142'],
+    },
+    {
+      id: 'meteoryt-obserwatorium',
+      tool: 'google-search',
+      label: 'Astronomowie: spadek możliwy, poszukiwania trwają, fragmentów nie znaleziono',
+      grade: 'trafny',
+      reason: 'Specjaliści sami mówią, że jeszcze nie wiadomo, czy coś spadło.',
+      anchors: ['strona:obserwatorium-borowiec.pl/aktualnosci/bolid-17-grudnia:poszukiwania', 'google:obserwatorium-borowiec.pl/aktualnosci/bolid-17-grudnia'],
+    },
+    {
+      id: 'meteoryt-godzina',
+      tool: 'google-lens',
+      label: 'Godzina na nagraniu (01:42:13) zgadza się z godziną bolidu',
+      grade: 'trafny',
+      reason: 'Nagranie jest prawdziwe, ale pokazuje błysk na niebie, a nie miejsce spadku.',
+      anchors: ['obraz:bolid:godzina'],
+    },
+    {
+      id: 'meteoryt-inne-miasta',
+      tool: 'google-search',
+      label: 'Błysk widzieli też mieszkańcy innych miast',
+      grade: 'slaby',
+      reason: 'To potwierdza bolid, ale nie mówi, czy i gdzie coś spadło.',
+      anchors: ['strona:kamieniec24.pl/2026/12/17/blysk-nad-regionem:lead'],
+    },
+    {
+      id: 'meteoryt-kamien',
+      tool: 'google-lens',
+      label: 'Zdjęcie „meteorytu” znalezionego w polu',
+      grade: 'bledny',
+      reason: 'To zwykły kamień ozdobny: Google Lens znajduje go w sklepie ogrodniczym.',
+      anchors: ['strona:facebook.com/tomek.drogowiec/posts/4471:kamien', 'lens:ogrodnik-sklep.pl/kamienie-ozdobne/bazalt-czarny'],
+    },
+    {
+      id: 'meteoryt-ai',
+      tool: 'google-search',
+      label: 'Wykrywacz AI: „nagranie prawdziwe w 88%”',
+      grade: 'bledny',
+      reason: 'Wykrywacz zgaduje, a nawet prawdziwe nagranie nie pokazuje miejsca spadku.',
+      anchors: ['strona:facebook.com/tomek.drogowiec/posts/4471:wykrywacz-ai'],
+    },
+  ],
+  explanation:
+    'Na razie nie wiadomo: bolid był prawdziwy i nagranie też, ale spadek meteorytu jest tylko możliwy w promieniu 30 km. Astronomowie szukają i jeszcze niczego nie znaleźli. Wniosek z posta nie jest fałszywy, tylko niesprawdzony.',
+  tip: 'Prawdziwe nagranie nie potwierdza każdego wniosku, który ktoś do niego dopisał. Oddziel to, co widać, od tego, co autor z tego wywnioskował.',
+  timeLimitSec: 360,
+  virality: { shares: 2900, perMinute: 190 },
+}

@@ -1,0 +1,83 @@
+import type { Case } from '../../game/types'
+
+export const bialyBus: Case = {
+  id: 'bialy-bus',
+  title: 'Biały bus porywa dzieci',
+  brief:
+    'Rodzice wysyłają nam wiadomość o białym busie pod szkołami i panikują. Jedna mama dołączyła zdjęcie busa pod „dwójką”. Sprawdź, czy coś takiego się wydarzyło.',
+  claim: 'Sprawdź, czy pod szkołami w Kamieńcu biały bus próbował porwać dziecko.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Beata Wiśniewska',
+    posted: '2 godz.',
+    url: 'www.facebook.com/groups/rodzice-sp2-kamieniec/posts/4410',
+    text: 'UWAGA RODZICE! Biały bus bez tablic kręci się pod szkołami, próbowali wciągnąć dziewczynkę! Prześlij dalej wszystkim rodzicom!',
+    image: {
+      file: 'bus_pod_szkola.jpg',
+      art: 'bus-szkola',
+      alt: 'Biały bus stoi przed szkołą podstawową',
+      meta: { width: 1600, height: 1000, bytes: 402_118 },
+    },
+    reactions: 310,
+    comments: 96,
+  },
+  difficulty: 1,
+  tags: ['lancuszek', 'dzieci'],
+  correctVerdict: 'falsz',
+  evidence: [
+    {
+      id: 'bus-policja',
+      tool: 'google-search',
+      label: 'Policja: nie było żadnego zgłoszenia próby porwania',
+      grade: 'trafny',
+      reason: 'Gdyby ktoś próbował porwać dziecko, policja miałaby zgłoszenie, a nie ma żadnego.',
+      anchors: ['strona:kamieniec-nadrzeczny.policja.gov.pl/komunikaty/bialy-bus:tresc', 'google:kamieniec-nadrzeczny.policja.gov.pl/komunikaty/bialy-bus'],
+    },
+    {
+      id: 'bus-inne-miasta',
+      tool: 'google-search',
+      label: 'Ten sam tekst krążył w innych miastach, zmieniała się tylko nazwa',
+      grade: 'trafny',
+      reason: 'Identyczna wiadomość z Radomia, Elbląga, Chełma i Gniezna to łańcuszek, a nie relacja świadka.',
+      anchors: ['google:forum.radomskie24.pl/watek/bialy-bus', 'google:elblag-info.pl/forum/bialy-bus-pod-szkola', 'google:chelmskie.net/forum/uwaga-bus', 'google:gniezno-forum.pl/t/bialy-bus'],
+    },
+    {
+      id: 'bus-2017',
+      tool: 'google-search',
+      label: 'Najstarsza wersja łańcuszka pochodzi z 2017 roku',
+      grade: 'trafny',
+      reason: 'Tekst krąży od lat, więc nie opisuje niczego, co stało się dziś w Kamieńcu.',
+      anchors: ['strona:forum.mamyirodzice.pl/watek/bialy-bus-2017:pierwszy-wpis'],
+    },
+    {
+      id: 'bus-bez-szczegolow',
+      tool: 'google-search',
+      label: 'Wiadomość nie podaje daty, ulicy ani źródła',
+      grade: 'slaby',
+      reason: 'To typowe dla łańcuszków, ale prawdziwe ostrzeżenia też bywają ogólne.',
+      anchors: ['strona:facebook.com/groups/rodzice-sp2-kamieniec/posts/4410:tresc'],
+    },
+    {
+      id: 'bus-zdjecie',
+      tool: 'google-lens',
+      label: 'Zdjęcie białego busa pod szkołą',
+      grade: 'bledny',
+      reason: 'To dostawca stołówki: ma logo na drzwiach i stoi tam codziennie.',
+      anchors: ['obraz:bus-szkola:bus'],
+    },
+    {
+      id: 'bus-dyrekcja',
+      tool: 'profile-analyzer',
+      label: 'Szkoła prosi rodziców o ostrożność',
+      grade: 'bledny',
+      reason: 'Szkoła napisała to po łańcuszku i nie potwierdza go; to zwykła przezorność.',
+      anchors: ['profil:facebook.com/sp2kamieniec:ostroznosc'],
+    },
+  ],
+  explanation:
+    'To fałsz: to stary łańcuszek, który od 2017 roku krąży po Polsce i zmienia tylko nazwę miasta. Policja nie ma żadnego zgłoszenia, a bus ze zdjęcia to dostawca szkolnej stołówki.',
+  tip: 'Wiadomość „prześlij dalej” bez daty, ulicy i źródła to sygnał ostrzegawczy. Wpisz jej fragment w wyszukiwarkę: łańcuszki krążą latami.',
+  timeLimitSec: 300,
+  virality: { shares: 5200, perMinute: 400 },
+}

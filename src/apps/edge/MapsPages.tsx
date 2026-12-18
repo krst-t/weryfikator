@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Art } from '../../data/art'
-import { allPlaces, placeById, searchPlaces } from '../../data/web'
+import { useWeb } from '../../game/web'
+import { Anchor } from '../../game/Anchor'
 import type { Place } from '../../data/web/types'
 import { SearchGlyph } from '../../os/icons'
 import { Link } from './Link'
@@ -9,10 +10,11 @@ import { mapsSearchUrl, placeUrl } from './url'
 
 /** Mapy Google: plan Kamieńca Nadrzecznego, wyszukiwanie miejsc i Street View. */
 export function MapsPage({ q, place, street }: { q: string | null; place: string | null; street: boolean }) {
-  const p = place ? placeById(place) : undefined
+  const web = useWeb()
+  const p = place ? web.placeById(place) : undefined
   if (p && street && p.street) return <StreetView place={p} />
-  const results = q ? searchPlaces(q) : []
-  const pins = p ? [p] : q ? results : allPlaces()
+  const results = q ? web.searchPlaces(q) : []
+  const pins = p ? [p] : q ? results : web.allPlaces()
   return (
     <div className="svc mp">
       <aside className="mp-panel">
@@ -58,7 +60,7 @@ function MapsSearch({ initial }: { initial: string }) {
 
 function PlaceCard({ place }: { place: Place }) {
   return (
-    <div className="mp-card">
+    <Anchor anchor={place.anchor} className="mp-card">
       {place.street && (
         <Link url={placeUrl(place.id, true)} className="mp-card-photo">
           <Art id={place.street.art} alt={place.name} />
@@ -76,7 +78,7 @@ function PlaceCard({ place }: { place: Place }) {
       ) : (
         <p className="mp-muted">Brak zdjęć Street View w tym miejscu.</p>
       )}
-    </div>
+    </Anchor>
   )
 }
 
@@ -142,7 +144,7 @@ function CityMap({ pins, selected }: { pins: Place[]; selected?: string }) {
 /** Street View: zdjęcie ulicy z datą wykonania. Porównaj je ze zgłoszonym zdjęciem. */
 function StreetView({ place }: { place: Place }) {
   return (
-    <div className="svc mp-street">
+    <Anchor anchor={place.street!.anchor} className="svc mp-street">
       <Art id={place.street!.art} alt={`Street View: ${place.name}`} />
       <div className="mp-street-box">
         <Link url={placeUrl(place.id)} className="mp-street-back">
@@ -155,6 +157,6 @@ function StreetView({ place }: { place: Place }) {
         </div>
       </div>
       <span className="mp-attrib">Google Street View</span>
-    </div>
+    </Anchor>
   )
 }

@@ -79,6 +79,7 @@ function ActiveCase({ caseId }: { caseId: string }) {
           Sprawa {game.current + 1} z {game.shift.length}
         </span>
         <h2>{c.title}</h2>
+        <p className="case-claim">{c.claim}</p>
       </div>
 
       <div className={`case-viral${left < 0 ? ' late' : left < limit / 4 ? ' soon' : ''}`}>
@@ -214,7 +215,7 @@ function DevEvidence({ caseId }: { caseId: string }) {
       <ul>
         {c.evidence.map((e) => (
           <li key={e.id}>
-            {e.relevant ? '✔' : '✖'} {e.label} <code>{anchorsOf(e).join(', ')}</code>{' '}
+            {{ trafny: '✔', slaby: '○', bledny: '✖' }[e.grade]} {e.label} <code>{anchorsOf(e).join(', ')}</code>{' '}
             <button
               onClick={() =>
                 game.addClip({ anchor: anchorsOf(e)[0], source: { title: 'Tryb deweloperski' }, lines: [e.label], ratio: 3 })

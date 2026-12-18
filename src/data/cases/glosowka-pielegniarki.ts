@@ -1,0 +1,77 @@
+import type { Case } from '../../game/types'
+
+export const glosowkaPielegniarki: Case = {
+  id: 'glosowka-pielegniarki',
+  title: 'Głosówka od „koleżanki pielęgniarki”',
+  brief:
+    'Krąży nagranie o zamkniętym oddziale i „nieznanym wirusie”. Ludzie pytają, czy omijać szpital. Sprawdź, co wiemy na pewno, a czego jeszcze nie.',
+  claim: 'Sprawdź, czy w szpitalu zamknięto oddział z powodu nieznanego wirusa.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Iwona Szczepańska',
+    posted: '4 godz.',
+    url: 'www.facebook.com/groups/kamieniec/posts/glosowka-szpital',
+    text: 'Posłuchajcie tego 😱 Koleżanka pielęgniarka mówi, jak jest naprawdę! [wiadomość głosowa 1:12: „W szpitalu zamknęli cały oddział, jakiś nieznany wirus, a media milczą”]',
+    reactions: 1300,
+    comments: 410,
+  },
+  difficulty: 3,
+  tags: ['anonimowe-nagranie', 'zdrowie'],
+  correctVerdict: 'niepotwierdzone',
+  evidence: [
+    {
+      id: 'glosowka-szpital',
+      tool: 'google-search',
+      label: 'Szpital potwierdza wstrzymanie odwiedzin na jednym oddziale, nie podaje przyczyny',
+      grade: 'trafny',
+      reason: 'Coś się naprawdę dzieje, ale szpital nie mówi o „wirusie” ani o zamknięciu oddziału.',
+      anchors: ['strona:szpital-kamieniec.pl/komunikaty/odwiedziny:tresc', 'google:szpital-kamieniec.pl/komunikaty/odwiedziny'],
+    },
+    {
+      id: 'glosowka-sanepid',
+      tool: 'google-search',
+      label: 'Sanepid: trwają badania, wyniki jutro',
+      grade: 'trafny',
+      reason: 'Instytucja, która to bada, sama mówi, że jeszcze nie wiadomo.',
+      anchors: ['strona:psse-kamieniec.gov.pl/komunikaty/szpital-powiatowy:badania', 'google:psse-kamieniec.gov.pl/komunikaty/szpital-powiatowy'],
+    },
+    {
+      id: 'glosowka-przekazana',
+      tool: 'google-search',
+      label: 'Głosówka ma oznaczenie „Przekazana wiele razy”, a autorka posta „dostała od znajomej”',
+      grade: 'trafny',
+      reason: 'Nie wiadomo, kto ją nagrał, więc nie można jej traktować jako relacji pielęgniarki.',
+      anchors: ['strona:facebook.com/groups/kamieniec/posts/glosowka-szpital:przekazana', 'strona:facebook.com/groups/kamieniec/posts/glosowka-szpital:od-znajomej'],
+    },
+    {
+      id: 'glosowka-echo',
+      tool: 'google-search',
+      label: 'Kamieniec24 cytuje treść głosówki',
+      grade: 'slaby',
+      reason: 'To echo, a nie źródło: portal powtarza nagranie, nie dodaje faktów.',
+      anchors: ['strona:kamieniec24.pl/2026/12/17/glosowka-szpital:lead'],
+    },
+    {
+      id: 'glosowka-2020',
+      tool: 'google-search',
+      label: 'Ta sama treść krążyła w 2020 roku w innym mieście i była fałszywa',
+      grade: 'bledny',
+      reason: 'Tamta była fałszywa, ale tu odwiedziny naprawdę wstrzymano, więc to nie rozstrzyga sprawy.',
+      anchors: ['strona:nowiny-podlasia.pl/2020/03/glosowka-pielegniarki-falszywa:lead'],
+    },
+    {
+      id: 'glosowka-braki',
+      tool: 'google-search',
+      label: 'W szpitalu brakuje pielęgniarek',
+      grade: 'bledny',
+      reason: 'To prawda, ale nie na temat: braki kadrowe nie mówią nic o wirusie.',
+      anchors: ['strona:kamieniec24.pl/2026/11/03/brakuje-pielegniarek:lead'],
+    },
+  ],
+  explanation:
+    'Na razie nie wiadomo: szpital rzeczywiście wstrzymał odwiedziny na jednym oddziale, a sanepid czeka na wyniki badań. Nie ma jednak żadnego potwierdzenia „nieznanego wirusa”, a autor głosówki jest nieznany.',
+  tip: '„Jeszcze nie wiem” to też porządny werdykt. Napisz, co potwierdzono, czego nie i kiedy będą wyniki. Nagranie „od znajomej znajomej” to nie źródło.',
+  timeLimitSec: 420,
+  virality: { shares: 3800, perMinute: 260 },
+}

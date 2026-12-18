@@ -1,0 +1,86 @@
+import type { Case } from '../../game/types'
+
+export const bombaNaBudowie: Case = {
+  id: 'bomba-na-budowie',
+  title: 'Bomba na budowie, ewakuacja 2000 osób',
+  brief:
+    'Świeża strona „Info Kamieniec 24h” pisze o bombie i ewakuacji przy Torowej. Ktoś w komentarzach twierdzi, że zdjęcie jest stare. Sprawdź, czy ewakuacja naprawdę trwa.',
+  claim: 'Sprawdź, czy przy ul. Torowej naprawdę trwa ewakuacja.',
+  material: {
+    kind: 'post',
+    platform: 'Facebook',
+    author: 'Info Kamieniec 24h',
+    posted: '3 godz.',
+    url: 'www.facebook.com/infokamieniec24h/posts/1203',
+    authorUrl: 'www.facebook.com/infokamieniec24h',
+    text: 'EWAKUACJA! Na budowie przy Torowej znaleźli bombę, ewakuują 2000 osób! Omijajcie okolicę dworca!',
+    image: {
+      file: 'ewakuacja_torowa.jpg',
+      art: 'ewakuacja',
+      alt: 'Policyjna taśma, ludzie i koparka na placu budowy',
+      meta: { width: 960, height: 600, bytes: 118_330 },
+    },
+    reactions: 1600,
+    comments: 520,
+  },
+  difficulty: 3,
+  tags: ['zdjecie-obok', 'kontekst'],
+  correctVerdict: 'prawda',
+  // stare zdjęcie jak w powodzi, a werdykt odwrotny: obie sprawy na jednej zmianie wyglądałyby na sprzeczne
+  excludeWith: ['powodz-kamieniec'],
+  evidence: [
+    {
+      id: 'bomba-urzad',
+      tool: 'google-search',
+      label: 'Komunikat miasta z dziś: ewakuacja ok. 2000 osób, lista ulic i miejsca zbiórki',
+      grade: 'trafny',
+      reason: 'Urząd sam ogłasza ewakuację i podaje szczegóły, których nie ma w poście.',
+      anchors: ['strona:kamieniec.gov.pl/komunikaty/ewakuacja-torowa:ulice', 'google:kamieniec.gov.pl/komunikaty/ewakuacja-torowa'],
+    },
+    {
+      id: 'bomba-policja',
+      tool: 'google-search',
+      label: 'Policja i saperzy wojska potwierdzają znalezienie niewybuchu',
+      grade: 'trafny',
+      reason: 'Drugie, niezależne źródło potwierdza, co i gdzie znaleziono.',
+      anchors: ['strona:kamieniec-nadrzeczny.policja.gov.pl/komunikaty/niewybuch-torowa:saperzy', 'google:kamieniec-nadrzeczny.policja.gov.pl/komunikaty/niewybuch-torowa'],
+    },
+    {
+      id: 'bomba-mpk',
+      tool: 'google-search',
+      label: 'MPK zmieniło trasy autobusów z powodu ewakuacji',
+      grade: 'trafny',
+      reason: 'Przewoźnik nie zmieniałby tras bez prawdziwej akcji; to trzecie potwierdzenie.',
+      anchors: ['strona:mpk-kamieniec.pl/komunikaty/objazdy-torowa:objazd'],
+    },
+    {
+      id: 'bomba-stare-zdjecie',
+      tool: 'google-lens',
+      label: 'Zdjęcie w poście pochodzi z 2019 roku, z ewakuacji w Borowcu',
+      grade: 'slaby',
+      reason: 'Warto to zaznaczyć w artykule, ale ewakuacja i tak trwa: teza nie opiera się na zdjęciu.',
+      anchors: ['lens:borowiec-news.pl/2019/06/ewakuacja-centrum', 'tineye:borowiec-news.pl/2019/06/ewakuacja-centrum'],
+    },
+    {
+      id: 'bomba-nowe-konto',
+      tool: 'profile-analyzer',
+      label: 'Strona autora posta ma miesiąc',
+      grade: 'bledny',
+      reason: 'Nowe konto też może podać prawdę; tu źródła oficjalne potwierdzają informację.',
+      anchors: ['profil:facebook.com/infokamieniec24h:utworzono'],
+    },
+    {
+      id: 'bomba-streetview',
+      tool: 'google-maps',
+      label: 'Na Street View przy ul. Torowej nie widać budowy',
+      grade: 'bledny',
+      reason: 'Zdjęcie jest z sierpnia 2025, a budowa ruszyła później.',
+      anchors: ['streetview:torowa:zdjecie'],
+    },
+  ],
+  explanation:
+    'To prawda: ewakuację potwierdzają urząd, policja i MPK. Zdjęcie w poście pochodzi z 2019 roku z innego miasta, ale tu to tylko usterka. W sprawie powodzi stare zdjęcie było jedynym dowodem tezy, więc wynikała z niego manipulacja. Tutaj teza ma niezależne potwierdzenie.',
+  tip: 'Oceniaj tezę, a nie sam post. Złe zdjęcie nie oznacza, że informacja jest fałszywa: sprawdź, czy źródła potwierdzają ją niezależnie od zdjęcia.',
+  timeLimitSec: 420,
+  virality: { shares: 6400, perMinute: 500 },
+}

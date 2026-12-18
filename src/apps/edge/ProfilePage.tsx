@@ -1,16 +1,16 @@
-import { profileAt } from '../../data/web'
+import { useWeb } from '../../game/web'
 import { Anchor } from '../../game/Anchor'
 
 /** Profil w serwisie społecznościowym: kim jest autor, od kiedy ma konto i co zwykle publikuje. */
 export function ProfilePage({ url }: { url: string }) {
-  const p = profileAt(url)!
+  const p = useWeb().profileAt(url)!
   const x = p.platform === 'X'
   return (
     <div className={`svc pf ${x ? 'pf-x' : 'pf-fb'}`}>
       <header className="pf-top">{x ? <b className="pf-brand">𝕏</b> : <b className="pf-brand">facebook</b>}</header>
       <div className="pf-cover" />
       <div className="pf-head">
-        <span className={`pf-avatar${p.avatar ? '' : ' empty'}`} aria-label={p.avatar ? 'Zdjęcie profilowe' : 'Brak zdjęcia profilowego'}>
+        <span className={`pf-avatar${p.avatar ? '' : ' empty'}`} aria-label={p.avatar ? 'Zdjęcie profilowe' : 'Brak zdjęcia profilowego'} data-snip-ignore>
           {p.avatar ?? (
             <svg viewBox="0 0 40 40" width="60" height="60" aria-hidden>
               <circle cx="20" cy="15" r="8" fill="#fff" />
@@ -28,7 +28,11 @@ export function ProfilePage({ url }: { url: string }) {
         <aside>
           <section className="pf-box">
             <h2>Informacje</h2>
-            {p.bio && <p className="pf-bio">{p.bio}</p>}
+            {p.bio && (
+              <Anchor anchor={p.bioAnchor} className="pf-bio">
+                {p.bio}
+              </Anchor>
+            )}
             <ul>
               {p.facts.map((f) => (
                 <li key={f}>{f}</li>
@@ -46,13 +50,13 @@ export function ProfilePage({ url }: { url: string }) {
         </aside>
         <main>
           {p.posts.map((post) => (
-            <article key={post.text} className="pf-box pf-post">
+            <Anchor key={post.text} anchor={post.anchor} className="pf-box pf-post">
               <span className="pf-post-head">
                 <b>{p.name}</b> · {post.when}
               </span>
               <p>{post.text}</p>
               {post.stats && <span className="pf-post-stats">{post.stats}</span>}
-            </article>
+            </Anchor>
           ))}
         </main>
       </div>

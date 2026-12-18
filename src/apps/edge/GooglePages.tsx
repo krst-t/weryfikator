@@ -1,5 +1,7 @@
 import { useState, type DragEvent } from 'react'
-import { hostOf, search, siteOf } from '../../data/web'
+import { hostOf, siteOf } from '../../data/web'
+import type { SearchResult } from '../../data/web/types'
+import { useWeb } from '../../game/web'
 import { Anchor } from '../../game/Anchor'
 import { FILE_MIME } from '../../game/state'
 import { SearchGlyph } from '../../os/icons'
@@ -67,9 +69,15 @@ export function GoogleHome() {
   )
 }
 
-/** Wyniki wyszukiwania. */
+/**
+ * Wyniki wyszukiwania. Między wyniki z tła i spraw wplatamy nieprzydatne wypełniacze,
+ * a gdy nic nie pasuje, pokazujemy komunikat o braku wyników i wypełniacze pod nim.
+ */
 export function GoogleResults({ q }: { q: string }) {
-  const results = search(q)
+  const web = useWeb()
+  const main = web.search(q)
+  const filler = web.fillerFor(q)
+  const results = main.length ? interleave(main, filler) : []
   const count = results.length ? results.length * 1_873_000 + q.length * 13_000 : 0
   return (
     <div className="g-results-page">
@@ -92,48 +100,73 @@ export function GoogleResults({ q }: { q: string }) {
             <p className="g-count">
               Około {count.toLocaleString('pl-PL')} wyników ({(0.2 + q.length / 100).toFixed(2).replace('.', ',')} s)
             </p>
-            {results.map((r) => {
-              const site = siteOf(r.url)
-              const path = r.url.slice(hostOf(r.url).length).split('/').filter(Boolean).join(' › ')
-              return (
-                <Anchor key={r.url} anchor={r.anchor} className="g-result">
-                  <div className="g-result-site">
-                    <span className="g-favicon" style={{ background: site.color }}>
-                      {site.name[0]}
-                    </span>
-                    <div>
-                      <span className="g-result-name">{site.name}</span>
-                      <span className="g-result-url">
-                        https://{hostOf(r.url)}
-                        {path && ` › ${path}`}
-                      </span>
-                    </div>
-                  </div>
-                  <Link url={r.url} className="g-result-title">
-                    {r.title}
-                  </Link>
-                  <p className="g-result-snippet">
-                    {r.date && <span className="g-result-date">{r.date} — </span>}
-                    {r.snippet}
-                  </p>
-                </Anchor>
-              )
-            })}
+            {results.map((r) => (
+              <Result key={r.url} r={r} />
+            ))}
           </>
         ) : (
-          <div className="g-empty">
-            <p>
-              Nie znaleziono żadnych wyników dla zapytania <b>{q}</b>.
-            </p>
-            <p>Sugestie:</p>
-            <ul>
-              <li>Sprawdź, czy wszystkie słowa zostały poprawnie napisane.</li>
-              <li>Spróbuj użyć innych słów kluczowych, np. nazwy miasta i tematu.</li>
-              <li>Spróbuj użyć bardziej ogólnych słów kluczowych.</li>
-            </ul>
-          </div>
+          <>
+            <div className="g-empty">
+              <Anchor anchor={web.absenceFor('google', q)} className="g-empty-msg">
+                Brak wyników dla: <b>{q}</b>
+              </Anchor>
+              {filler.length === 0 && (
+                <>
+                  <p>Sugestie:</p>
+                  <ul>
+                    <li>Sprawdź, czy wszystkie słowa zostały poprawnie napisane.</li>
+                    <li>Spróbuj użyć innych słów kluczowych, np. nazwy miasta i tematu.</li>
+                    <li>Spróbuj użyć bardziej ogólnych słów kluczowych.</li>
+                  </ul>
+                </>
+              )}
+            </div>
+            {filler.length > 0 && (
+              <>
+                <p className="g-count">Wyniki dla podobnych zapytań</p>
+                {filler.map((r) => (
+                  <Result key={r.url} r={r} />
+                ))}
+              </>
+            )}
+          </>
         )}
       </main>
     </div>
+  )
+}
+
+/** Wypełniacze trafiają na stałe miejsca listy (3., 6., 9. …), żeby nie odróżniały się położeniem. */
+function interleave(main: SearchResult[], filler: SearchResult[]): SearchResult[] {
+  const out = [...main]
+  filler.forEach((f, i) => out.splice(Math.min(out.length, 2 + i * 3), 0, f))
+  return out
+}
+
+function Result({ r }: { r: SearchResult }) {
+  const site = siteOf(r.url)
+  const path = r.url.slice(hostOf(r.url).length).split('/').filter(Boolean).join(' › ')
+  return (
+    <Anchor anchor={r.anchor} className="g-result">
+      <div className="g-result-site">
+        <span className="g-favicon" style={{ background: site.color }} data-snip-ignore>
+          {site.name[0]}
+        </span>
+        <div>
+          <span className="g-result-name">{site.name}</span>
+          <span className="g-result-url">
+            https://{hostOf(r.url)}
+            {path && ` › ${path}`}
+          </span>
+        </div>
+      </div>
+      <Link url={r.url} className="g-result-title">
+        {r.title}
+      </Link>
+      <p className="g-result-snippet">
+        {r.date && <span className="g-result-date">{r.date} — </span>}
+        {r.snippet}
+      </p>
+    </Anchor>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import type { Attachment } from '../../game/types'
+import { useWeb } from '../../game/web'
 import { ContextMenu, type MenuAnchor, type MenuItem } from '../../os/ContextMenu'
 import { useSystem } from '../../os/system/state'
 import { BackGlyph, CloseGlyph, RefreshGlyph, SearchGlyph } from '../../os/icons'
@@ -28,6 +29,7 @@ const urlOf = (t: Tab) => t.history[t.index]
 export function Edge({ win }: AppProps) {
   const { online } = useSystem()
   const { openApp } = useOs()
+  const web = useWeb()
   const [menu, setMenu] = useState<{ items: MenuItem[]; anchor: MenuAnchor } | null>(null)
   const [tabs, setTabs] = useState<Tab[]>(() => [newTab(1, win.params?.url ? canonical(win.params.url) : NEW_TAB)])
   const [currentId, setCurrentId] = useState(1)
@@ -170,7 +172,7 @@ export function Edge({ win }: AppProps) {
     >
       <div className="edge-tabs" role="tablist">
         {tabs.map((t) => {
-          const info = tabInfo(urlOf(t))
+          const info = tabInfo(urlOf(t), web)
           return (
             <div
               key={t.id}
@@ -184,7 +186,7 @@ export function Edge({ win }: AppProps) {
               {t.loading !== null ? (
                 <span className="edge-tab-spinner" />
               ) : (
-                <span className="edge-favicon" style={{ background: info.color }}>
+                <span className="edge-favicon" style={{ background: info.color }} data-snip-ignore>
                   {info.letter}
                 </span>
               )}
@@ -270,7 +272,7 @@ export function Edge({ win }: AppProps) {
             onAuxClick={(e) => e.button === 1 && openTab(f.url)}
             onMouseDown={(e) => e.button === 1 && e.preventDefault()}
           >
-            <span className="edge-favicon" style={{ background: f.color }}>
+            <span className="edge-favicon" style={{ background: f.color }} data-snip-ignore>
               {f.letter}
             </span>
             {f.label}

@@ -6,26 +6,21 @@ import type { Snapshot, WebBlock, WebContent } from './types'
  * Same narzędzia (strony WHOIS, archiwum itd.) leżą w src/apps/edge/.
  */
 
-const cennik = (price: string, extra: WebBlock[] = []): WebBlock[] => [
+/** Cennik MPK; sprawa „Droższe bilety” podmienia stronę cennika na wersję z nową ceną. */
+export const cennik = (price: string, extra: WebBlock[] = [], priceAnchor?: string): WebBlock[] => [
   { t: 'h1', text: 'Cennik biletów komunikacji miejskiej' },
-  { t: 'p', text: `Bilet jednorazowy normalny: ${price}` },
+  { t: 'p', text: `Bilet jednorazowy normalny: ${price}`, anchor: priceAnchor },
   { t: 'p', text: 'Bilet 24-godzinny: 14,00 zł · Bilet miesięczny imienny: 110,00 zł' },
   ...extra,
   { t: 'note', text: 'Bilety kupisz w automatach na przystankach, w pojazdach i w aplikacji MPK.' },
 ]
 
-const CENNIK_NOWY: WebBlock[] = cennik('4,40 zł (do 31 grudnia 2026 r.)', [
-  {
-    t: 'p',
-    text: 'Aktualizacja 02.12.2026: od 1 stycznia 2027 r. bilet jednorazowy normalny kosztuje 5,20 zł, a ulgowy 2,60 zł (uchwała Rady Miasta nr XXIV/312/2026).',
-    anchor: 'bilety-cennik',
-  },
-])
-
-const snap = (at: string, title: string, blocks: WebBlock[]): Snapshot => ({ at, title, blocks })
+export const snap = (at: string, title: string, blocks: WebBlock[]): Snapshot => ({ at, title, blocks })
 
 export const city: WebContent = {
   sites: [
+    // regionalny portal, który przepisuje cudze teksty (sprawy „Opłata za ławkę” i „Tysiące przeciw ścieżce”)
+    { host: 'wiescizpowiatu.pl', name: 'Wieści z Powiatu', tagline: 'Portal informacyjny powiatu kamienieckiego', color: '#37474f', font: 'serif' },
     {
       host: 'www.mpk-kamieniec.pl',
       name: 'MPK Kamieniec Nadrzeczny',
@@ -44,13 +39,6 @@ export const city: WebContent = {
       title: 'Cennik biletów – MPK Kamieniec Nadrzeczny',
       snippet: 'Bilet jednorazowy normalny, 24-godzinny i miesięczny. Ceny obowiązujące w komunikacji miejskiej w Kamieńcu Nadrzecznym.',
       keywords: ['bilet', 'cen', 'cennik', 'mpk', 'komunikac', 'kamien', 'tramwaj', 'autobus', 'przewoz'],
-    },
-    {
-      url: 'dane.gov.pl/pl/dataset/stany-wod-wierna',
-      title: 'Stany wód – rzeka Wierna, wodowskaz Kamieniec Nadrzeczny – dane.gov.pl',
-      date: 'dzisiaj',
-      snippet: 'Dobowe pomiary stanu wody (IMGW-PIB). Stan ostrzegawczy: 380 cm, stan alarmowy: 450 cm.',
-      keywords: ['stan', 'wod', 'wiern', 'rzek', 'imgw', 'hydrolog', 'wodowskaz', 'pomiar'],
     },
     {
       url: 'www.whois.com/whois',
@@ -96,10 +84,20 @@ export const city: WebContent = {
     {
       url: 'www.mpk-kamieniec.pl/cennik',
       title: 'Cennik – MPK Kamieniec Nadrzeczny',
-      blocks: cennik('4,40 zł (do 31 grudnia 2026 r.), od 1 stycznia 2027 r.: 5,20 zł'),
+      blocks: cennik('4,40 zł'),
     },
   ],
   whois: [
+    {
+      domain: 'wiescizpowiatu.pl',
+      registrar: 'Domeny Regionalne sp. z o.o.',
+      created: '02.03.2015',
+      updated: '01.03.2026',
+      expires: '02.03.2027',
+      registrant: 'Wydawnictwo Powiatowe sp. z o.o.',
+      nameservers: ['ns1.regionhost.pl', 'ns2.regionhost.pl'],
+      anchors: { created: 'whois:wiescizpowiatu.pl:created' },
+    },
     {
       domain: 'kamieniec.gov.pl',
       registrar: 'Naukowa i Akademicka Sieć Komputerowa',
@@ -108,6 +106,7 @@ export const city: WebContent = {
       expires: '11.05.2027',
       registrant: 'Gmina Miejska Kamieniec Nadrzeczny',
       nameservers: ['ns1.kamieniec.gov.pl', 'ns2.kamieniec.gov.pl'],
+      anchors: { registrant: 'whois:kamieniec.gov.pl:registrant' },
     },
     {
       domain: 'kamieniec24.pl',
@@ -139,17 +138,6 @@ export const city: WebContent = {
   ],
   archive: [
     {
-      url: 'www.mpk-kamieniec.pl/cennik',
-      snapshots: [
-        snap('2025-01-08 10:12', 'Cennik – MPK Kamieniec Nadrzeczny', cennik('4,40 zł')),
-        snap('2025-08-19 07:55', 'Cennik – MPK Kamieniec Nadrzeczny', cennik('4,40 zł')),
-        snap('2026-06-03 14:40', 'Cennik – MPK Kamieniec Nadrzeczny', cennik('4,40 zł')),
-        snap('2026-11-30 19:02', 'Cennik – MPK Kamieniec Nadrzeczny', cennik('4,40 zł')),
-        snap('2026-12-02 08:14', 'Cennik – MPK Kamieniec Nadrzeczny', CENNIK_NOWY),
-        snap('2026-12-11 16:31', 'Cennik – MPK Kamieniec Nadrzeczny', CENNIK_NOWY),
-      ],
-    },
-    {
       url: 'www.kamieniec.gov.pl',
       snapshots: ['2012-04-02 11:20', '2018-10-15 09:03', '2023-03-21 13:45', '2026-12-01 08:00'].map((at) =>
         snap(at, 'Urząd Miasta Kamieniec Nadrzeczny', [
@@ -180,7 +168,7 @@ export const city: WebContent = {
       y: 56,
       keywords: ['rynkow', 'ulic', 'centrum', 'star', 'kamien'],
       description: 'Ulica Starego Miasta prowadząca od rynku w stronę rzeki Wierna.',
-      street: { art: 'rynkowa', date: 'sierpień 2025' },
+      street: { art: 'rynkowa', date: 'sierpień 2025', anchor: 'streetview:rynkowa:zdjecie' },
     },
     {
       id: 'most',
@@ -201,6 +189,17 @@ export const city: WebContent = {
       y: 70,
       keywords: ['wodowskaz', 'imgw', 'hydrolog', 'wiern', 'rzek', 'stan', 'wod'],
       description: 'Pomiar poziomu wody w rzece Wierna. Aktualne dane publikuje IMGW-PIB (także w portalu dane.gov.pl).',
+    },
+    {
+      id: 'torowa',
+      name: 'ul. Torowa',
+      kind: 'Ulica',
+      address: 'ul. Torowa, Kamieniec Nadrzeczny',
+      x: 26,
+      y: 24,
+      keywords: ['torow', 'ulic', 'dworzec', 'dworc', 'kamien', 'budow'],
+      description: 'Ulica przy torach kolejowych, między dworcem a zajezdnią tramwajową.',
+      street: { art: 'torowa', date: 'sierpień 2025', anchor: 'streetview:torowa:zdjecie' },
     },
     {
       id: 'zajezdnia',
@@ -233,25 +232,6 @@ export const city: WebContent = {
   ],
   datasets: [
     {
-      id: 'stany-wod-wierna',
-      title: 'Stany wód – rzeka Wierna, wodowskaz Kamieniec Nadrzeczny',
-      publisher: 'Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy',
-      updated: '17.12.2026',
-      description: 'Dobowe pomiary stanu wody (o godz. 6:00) na wodowskazie Kamieniec Nadrzeczny.',
-      keywords: ['stan', 'wod', 'wiern', 'rzek', 'imgw', 'hydrolog', 'powod', 'wodowskaz', 'kamien'],
-      columns: ['Data', 'Stan wody [cm]', 'Ocena'],
-      rows: [
-        ['11.12.2026', '218', 'poniżej ostrzegawczego'],
-        ['12.12.2026', '216', 'poniżej ostrzegawczego'],
-        ['13.12.2026', '215', 'poniżej ostrzegawczego'],
-        ['14.12.2026', '213', 'poniżej ostrzegawczego'],
-        ['15.12.2026', '212', 'poniżej ostrzegawczego'],
-        ['16.12.2026', '212', 'poniżej ostrzegawczego'],
-        ['17.12.2026', '211', 'poniżej ostrzegawczego'],
-      ],
-      note: 'Stan ostrzegawczy: 380 cm · stan alarmowy: 450 cm. Najwyższy stan w ostatnich latach: 512 cm (15.04.2019).',
-    },
-    {
       id: 'ludnosc',
       title: 'Ludność miasta Kamieniec Nadrzeczny',
       publisher: 'Główny Urząd Statystyczny',
@@ -266,37 +246,6 @@ export const city: WebContent = {
         ['2024', '48 105'],
         ['2025', '47 890'],
       ],
-    },
-    {
-      id: 'ceny-biletow',
-      title: 'Ceny biletów komunikacji miejskiej',
-      publisher: 'MPK Kamieniec Nadrzeczny sp. z o.o.',
-      updated: '02.12.2026',
-      description: 'Ceny biletów obowiązujące w komunikacji miejskiej, z datą wejścia w życie.',
-      keywords: ['bilet', 'cen', 'cennik', 'mpk', 'komunikac', 'tramwaj', 'autobus', 'kamien'],
-      columns: ['Bilet', 'Cena [zł]', 'Obowiązuje od'],
-      rows: [
-        ['jednorazowy normalny', '4,40', '01.01.2024'],
-        ['jednorazowy ulgowy', '2,20', '01.01.2024'],
-        ['jednorazowy normalny', '5,20', '01.01.2027'],
-        ['jednorazowy ulgowy', '2,60', '01.01.2027'],
-      ],
-      note: 'Podstawa: uchwała Rady Miasta nr XXIV/312/2026 z 28.11.2026.',
-    },
-    {
-      id: 'programy-wsparcia',
-      title: 'Programy wsparcia dla mieszkańców',
-      publisher: 'Urząd Miasta Kamieniec Nadrzeczny',
-      updated: '01.12.2026',
-      description: 'Wykaz programów, w których miasto wypłaca świadczenia lub dofinansowania mieszkańcom.',
-      keywords: ['program', 'wsparci', 'dofinans', 'swiadcz', 'bon', 'doplat', 'energet', 'urzad', 'kamien'],
-      columns: ['Program', 'Dla kogo', 'Jak złożyć wniosek'],
-      rows: [
-        ['Dofinansowanie wymiany pieca', 'właściciele domów i mieszkań', 'w urzędzie lub przez ePUAP'],
-        ['Dodatek mieszkaniowy', 'osoby o niskich dochodach', 'w urzędzie'],
-        ['Karta Mieszkańca', 'mieszkańcy płacący podatki w mieście', 'w urzędzie lub przez ePUAP'],
-      ],
-      note: 'Miasto nigdy nie prosi o numer karty płatniczej ani kod CVV.',
     },
   ],
 }
