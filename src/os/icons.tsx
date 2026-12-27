@@ -160,6 +160,26 @@ export function NotepadIcon({ size = 24 }: P) {
   )
 }
 
+export function MailIcon({ size = 24 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>
+      <rect x="5" y="11" width="38" height="28" rx="4" fill="#1b6ec2" />
+      <path d="M7 14l17 14 17-14" fill="none" stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export function PhoneIcon({ size = 24 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>
+      <rect x="6" y="10" width="30" height="22" rx="3" fill="#6aa9e0" />
+      <rect x="9" y="13" width="24" height="16" fill="#dcecfa" />
+      <rect x="25" y="14" width="17" height="29" rx="3.5" fill="#2b4a78" />
+      <rect x="27.5" y="18" width="12" height="19" fill="#9fd0ff" />
+    </svg>
+  )
+}
+
 export function CalculatorIcon({ size = 24 }: P) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>

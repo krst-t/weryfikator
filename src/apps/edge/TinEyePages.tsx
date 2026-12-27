@@ -117,7 +117,11 @@ export function TinEyeResults({ file }: { file: string }) {
               </label>
             )}
           </div>
-          {matches.length === 0 && <p className="te-none">TinEye nie znalazł tego obrazu na żadnej innej stronie.</p>}
+          {matches.length === 0 && (
+            <Anchor anchor={image && web.imageAbsence(image.art)} className="te-none">
+              TinEye nie znalazł tego obrazu na żadnej innej stronie.
+            </Anchor>
+          )}
           {matches.map((m) => (
             <Anchor key={m.url} anchor={m.anchor} className="te-match">
               {image && (

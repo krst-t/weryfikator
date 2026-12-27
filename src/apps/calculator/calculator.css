@@ -1,0 +1,10 @@
+.calc { height: 100%; padding: 6px; display: flex; flex-direction: column; background: #f3f3f3; outline: 0; }
+.calc-mode { margin: 6px 10px; font-size: 18px; font-weight: 600; }
+.calc-screen { padding: 8px 12px; display: flex; flex-direction: column; align-items: flex-end; min-height: 96px; justify-content: flex-end; }
+.calc-screen small { color: #666; font-size: 14px; }
+.calc-screen output { font-weight: 600; line-height: 1.25; }
+.calc-keys { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.calc-keys button { border: 1px solid #e5e5e5; border-radius: 4px; background: #fff; font-size: 18px; }
+.calc-keys button.op { background: #f9f9f9; }
+.calc-keys button.eq { background: #0f6cbd; color: #fff; }
+.calc-keys button:hover { filter: brightness(0.95); }

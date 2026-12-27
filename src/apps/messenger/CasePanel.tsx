@@ -22,6 +22,9 @@ export function CasePanel() {
     return (
       <section className="case-panel">
         <div className="case-empty">Zmiana zakończona. Podsumowanie znajdziesz w rozmowie.</div>
+        <button className="case-send" onClick={game.newShift}>
+          Zacznij następną zmianę
+        </button>
       </section>
     )
   }

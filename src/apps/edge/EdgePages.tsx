@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { SearchGlyph } from '../../os/icons'
 import { Link } from './Link'
 import { useEdgeNav } from './nav'
-import { FAVORITES } from './favorites'
+import { FAVORITES, FAVORITE_FOLDERS, type Favorite } from './favorites'
 import { googleSearchUrl } from './url'
 import { hostOf, siteOf } from '../../data/web'
 import { SitePage } from './SitePage'
@@ -30,16 +30,28 @@ export function NewTabPage() {
         <SearchGlyph size={18} />
         <input name="q" placeholder="Wyszukaj w Google" autoComplete="off" />
       </form>
-      <div className="edge-ntp-links">
-        {QUICK_LINKS.map((l) => (
-          <Link key={l.url} url={l.url} className="edge-ntp-link">
-            <span className="edge-ntp-icon" style={{ background: l.color }} data-snip-ignore>
-              {l.letter}
-            </span>
-            <span>{l.label}</span>
-          </Link>
-        ))}
-      </div>
+      <QuickLinks items={QUICK_LINKS} />
+      {FAVORITE_FOLDERS.map((f) => (
+        <section key={f.label} className="edge-ntp-group">
+          <h2>{f.label}</h2>
+          <QuickLinks items={f.items} />
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function QuickLinks({ items }: { items: Favorite[] }) {
+  return (
+    <div className="edge-ntp-links">
+      {items.map((l) => (
+        <Link key={l.url} url={l.url} className="edge-ntp-link">
+          <span className="edge-ntp-icon" style={{ background: l.color }} data-snip-ignore>
+            {l.letter}
+          </span>
+          <span>{l.label}</span>
+        </Link>
+      ))}
     </div>
   )
 }

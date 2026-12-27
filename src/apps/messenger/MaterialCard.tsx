@@ -9,10 +9,15 @@ const compact = new Intl.NumberFormat('pl-PL', { notation: 'compact', maximumFra
  * Zdjęcie ze zgłoszenia. W Komunikatorze nie da się go zapisać ani przeciągnąć: żeby sprawdzić plik,
  * trzeba otworzyć wpis w przeglądarce i zapisać obraz stamtąd.
  */
-function Picture({ a }: { a: Attachment }) {
+function Picture({ a, video }: { a: Attachment; video?: boolean }) {
   return (
     <figure className="material-image" onContextMenu={(e) => e.preventDefault()}>
       <Art id={a.art} alt={a.alt} />
+      {video && (
+        <span className="material-play" data-snip-ignore>
+          ▶
+        </span>
+      )}
     </figure>
   )
 }
@@ -20,8 +25,36 @@ function Picture({ a }: { a: Attachment }) {
 /** Zgłoszony materiał tak, jak wygląda w sieci: wpis z serwisu społecznościowego albo artykuł. */
 export function MaterialCard({ c }: { c: Case }) {
   const shares = useShares(c.id)
-  const { openUrl } = useOs()
+  const { openUrl, openApp } = useOs()
   const m = c.material
+  if (m.kind === 'mail') {
+    return (
+      <div className="material forwarded">
+        <button className="material-url" onClick={() => openApp('mail', { item: m.mail })}>
+          Otwórz w Poczcie
+        </button>
+        <b>{m.subject}</b>
+        <span className="material-sub">
+          {m.from} &lt;{m.address}&gt;
+        </span>
+        <p className="material-text">{m.preview}</p>
+      </div>
+    )
+  }
+  if (m.kind === 'sms') {
+    return (
+      <div className="material forwarded">
+        <button className="material-url" onClick={() => openApp('phone', { item: m.thread })}>
+          Otwórz w Łączu z telefonem
+        </button>
+        <span className="material-sub">
+          {m.app} · {m.sender}
+        </span>
+        {m.image && <Picture a={m.image} />}
+        <p className="material-text">{m.text}</p>
+      </div>
+    )
+  }
   if (m.kind === 'post') {
     return (
       <div className="material post">
@@ -47,7 +80,7 @@ export function MaterialCard({ c }: { c: Case }) {
           </div>
         </div>
         <p className="material-text">{m.text}</p>
-        {m.image && <Picture a={m.image} />}
+        {m.image && <Picture a={m.image} video={m.video} />}
         <div className="material-stats">
           <span>{compact.format(m.reactions)} reakcji</span>
           <span>{compact.format(m.comments)} komentarzy</span>

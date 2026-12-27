@@ -1,3 +1,4 @@
+import { gameNow } from '../../game/clock'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { TASKBAR_PINNED } from '../apps'
 import { SystemContext, type SystemApi, type SystemState, type SysNotification } from './state'
@@ -32,7 +33,7 @@ export function SystemProvider({ children }: { children: ReactNode }) {
   // koniec sesji Fokus wyłącza „Nie przeszkadzać”
   useEffect(() => {
     if (!s.focusUntil) return
-    const t = setTimeout(() => setS((p) => ({ ...p, focusUntil: null, dnd: false })), s.focusUntil - Date.now())
+    const t = setTimeout(() => setS((p) => ({ ...p, focusUntil: null, dnd: false })), s.focusUntil - gameNow())
     return () => clearTimeout(t)
   }, [s.focusUntil])
 
@@ -65,7 +66,7 @@ export function SystemProvider({ children }: { children: ReactNode }) {
       disconnect: () => setS((p) => ({ ...p, network: null, lastNetwork: null })),
       notify: (n) =>
         setS((p) => {
-          const full: SysNotification = { ...n, id: nextId.current++, time: new Date() }
+          const full: SysNotification = { ...n, id: nextId.current++, time: new Date(gameNow()) }
           return {
             ...p,
             notifications: [full, ...p.notifications],

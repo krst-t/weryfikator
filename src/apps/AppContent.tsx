@@ -1,10 +1,14 @@
 import type { ComponentType } from 'react'
-import { APPS } from '../os/apps'
 import type { Win } from '../os/windows/state'
 import { Edge } from './edge/Edge'
 import { Explorer } from './explorer/Explorer'
 import { SaveAs } from './filedialog/SaveAs'
 import { Properties } from './explorer/Properties'
+import { Calculator } from './calculator/Calculator'
+import { Mail } from './mail/Mail'
+import { Phone } from './phone/Phone'
+import { Settings } from './system/Settings'
+import { TaskManager } from './system/TaskManager'
 import { Messenger } from './messenger/Messenger'
 import { Notepad } from './notepad/Notepad'
 import { Photos } from './photos/Photos'
@@ -13,7 +17,7 @@ import { Photos } from './photos/Photos'
 export type AppProps = { win: Win; active: boolean; setTitle: (title: string) => void; close: () => void }
 
 /** Zawartość okien. Kolejne aplikacje dopisujemy tutaj. */
-const CONTENT: Partial<Record<Win['app'], ComponentType<AppProps>>> = {
+const CONTENT: Record<Exclude<Win['app'], 'snip'>, ComponentType<AppProps>> = {
   edge: Edge,
   explorer: Explorer,
   thispc: Explorer,
@@ -23,17 +27,16 @@ const CONTENT: Partial<Record<Win['app'], ComponentType<AppProps>>> = {
   photos: Photos,
   notepad: Notepad,
   messenger: Messenger,
+  mail: Mail,
+  phone: Phone,
+  calculator: Calculator,
+  settings: Settings,
+  taskmgr: TaskManager,
 }
 
 export function AppContent(props: AppProps) {
-  const { win } = props
-  const Content = CONTENT[win.app]
-  if (Content) return <Content {...props} />
-  const { Icon } = APPS[win.app]
-  return (
-    <div className="app-placeholder">
-      <Icon size={72} />
-      <p>Ta aplikacja jest jeszcze w przygotowaniu.</p>
-    </div>
-  )
+  // Narzędzie Wycinanie nie ma okna (src/os/snip)
+  if (props.win.app === 'snip') return null
+  const Content = CONTENT[props.win.app]
+  return <Content {...props} />
 }

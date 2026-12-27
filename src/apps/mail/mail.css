@@ -1,0 +1,30 @@
+.ml { height: 100%; display: grid; grid-template-columns: 200px 270px minmax(0, 1fr); background: #fff; font-size: 14px; color: #1f1f1f; }
+.ml button { font: inherit; color: inherit; cursor: pointer; }
+.ml-folders { padding: 14px 8px; display: flex; flex-direction: column; gap: 2px; background: #f0f0f0; }
+.ml-folders b { padding: 0 8px 10px; font-size: 12px; overflow-wrap: anywhere; }
+.ml-folders button { display: flex; justify-content: space-between; padding: 8px; border: 0; border-radius: 4px; background: none; text-align: left; }
+.ml-folders button.active { background: #dbe9f8; font-weight: 600; }
+.ml-folders span { color: #0f6cbd; }
+.ml-list { overflow: auto; border-right: 1px solid #e2e2e2; }
+.ml-list button { width: 100%; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; border: 0; border-bottom: 1px solid #eee; background: #fff; text-align: left; }
+.ml-list button:hover { background: #f7f7f7; }
+.ml-list button.active { background: #e5f1fb; box-shadow: inset 3px 0 #0f6cbd; }
+.ml-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ml-list small { color: #666; }
+.ml-read { overflow: auto; padding: 18px 24px; }
+.ml-read h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; }
+.ml-meta { padding-bottom: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border-bottom: 1px solid #e6e6e6; }
+.ml-meta > span { color: #666; font-size: 13px; }
+.ml-from { overflow-wrap: anywhere; }
+.ml-toggle { padding: 0; border: 0; background: none; color: #0f6cbd !important; font-size: 13px !important; }
+.ml-headers { margin: 10px 0; padding: 4px 12px; border-radius: 4px; background: #f6f6f6; font: 12.5px/1.5 Consolas, 'Courier New', monospace; }
+.ml-header { padding: 5px 0; display: grid; grid-template-columns: 170px 1fr; gap: 10px; overflow-wrap: anywhere; }
+.ml-header span:first-child { color: #555; }
+.ml-body, .ml-preview { padding: 14px 0; line-height: 1.55; --site-color: #0f6cbd; }
+.ml-preview { padding: 16px 20px; border: 1px solid #ddd; background: #fcfcfc; }
+.ml-file { margin: 4px 8px 8px 0; padding: 8px 12px; border: 1px solid #d5d5d5; border-radius: 4px; background: #fafafa; }
+.ml-file.active { border-color: #0f6cbd; }
+.ml-file span { margin-left: 8px; color: #0f6cbd; font-size: 12px; }
+.ml-empty { padding: 20px; color: #666; }
+.ml .site-block { margin: 0 0 12px; }
+.ml .site-block p, .ml .site-block h1, .ml .site-block h2 { margin: 0; white-space: pre-line; }

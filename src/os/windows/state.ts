@@ -67,6 +67,8 @@ export type WinParams = {
   path?: string
   /** obraz do zapisania (okno „Zapisz jako”, otwierane z menu obrazu w Edge) */
   image?: Attachment
+  /** wiadomość (Poczta) albo rozmowa (Łącze z telefonem) do pokazania */
+  item?: string
 }
 
 export type WindowsState = {
@@ -175,7 +177,11 @@ export function windowsReducer(s: WindowsState, a: WindowsAction): WindowsState 
   switch (a.type) {
     case 'open':
     case 'show': {
-      if (!createsWindow(s, a)) return focus(s, topOf(s, a.app)!.id)
+      if (!createsWindow(s, a)) {
+        const { id } = topOf(s, a.app)!
+        // ponowne otwarcie jedynego okna z nowymi danymi (np. inna wiadomość) przekazuje je temu oknu
+        return focus(a.type === 'open' && a.params ? { ...s, wins: patch(s.wins, id, { params: a.params }) } : s, id)
+      }
       const id = s.opened + 1
       const rect = initialRect(a.app, a.area, s.opened)
       return {

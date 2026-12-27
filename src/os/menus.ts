@@ -17,15 +17,15 @@ import {
 } from './icons'
 
 /** Pulpit: prawy przycisk na tle. */
-export const DESKTOP_MENU: MenuItem[] = [
+export const desktopMenu = (openApp: (id: AppId) => void): MenuItem[] => [
   { label: 'Widok', Icon: ViewGlyph, sub: [] },
   { label: 'Sortuj według', Icon: SortGlyph, sub: [] },
   { label: 'Odśwież', Icon: RefreshGlyph },
   { sep: true },
   { label: 'Nowy', Icon: NewGlyph, sub: [] },
   { sep: true },
-  { label: 'Ustawienia ekranu', Icon: DisplayGlyph },
-  { label: 'Personalizuj', Icon: BrushGlyph },
+  { label: 'Ustawienia ekranu', Icon: DisplayGlyph, onClick: () => openApp('settings') },
+  { label: 'Personalizuj', Icon: BrushGlyph, onClick: () => openApp('settings') },
   { sep: true },
   { label: 'Otwórz w terminalu', Icon: TerminalGlyph },
   { sep: true },

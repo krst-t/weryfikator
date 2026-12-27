@@ -409,3 +409,11 @@
 }
 
 .msgr-form-sent { margin: 8px 0 0; padding: 8px 10px; border-radius: 6px; background: #fdecea; color: #8e1f15; font-size: 13px; }
+
+.msgr-missed { margin: 4px 0 0; padding-left: 18px; }
+.msgr-shift { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.msgr-shift li { padding: 3px 0; }
+.msgr-shift .ok { color: #0e6b0d; }
+.msgr-shift .wrong { color: #b3261e; }
+.material-image { position: relative; }
+.material-play, .site-video-play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 22px; pointer-events: none; }

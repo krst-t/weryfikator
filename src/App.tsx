@@ -2,6 +2,8 @@ import { useCallback, useReducer, useState } from 'react'
 import { APPS, type AppId } from './os/apps'
 import { Desktop } from './os/Desktop'
 import { SystemProvider } from './os/system/SystemProvider'
+import { SHIFT_START, setGameNow } from './game/clock'
+import { loadShift } from './game/save'
 import { GameProvider } from './game/GameProvider'
 import { NO_WINDOWS, windowsReducer, workArea, type WindowsState } from './os/windows/state'
 import { BootScreen } from './screens/BootScreen'
@@ -35,34 +37,42 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>(initialScreen)
   // okna są tutaj, a nie w <Desktop>, żeby przetrwały zablokowanie ekranu
   const [windows, dispatchWindows] = useReducer(windowsReducer, null, initialWindows)
-  // każde uruchomienie systemu i każde logowanie po wylogowaniu zaczyna nową zmianę
-  const [session, setSession] = useState(0)
+  // nowa sesja = nowa albo wznowiona zmiana; ponowne uruchomienie i wylogowanie w systemie jej nie przerywają
+  const [session, setSession] = useState({ id: 0, resume: false })
   const activeApp = windows.wins.find((w) => w.id === windows.active)?.app
 
   const toMenu = useCallback(() => {
     dispatchWindows({ type: 'reset' })
     setScreen('menu')
   }, [])
-  const toBoot = useCallback(() => {
+  const start = useCallback((resume: boolean) => {
+    const saved = resume ? loadShift() : null
+    setGameNow(saved?.at ?? SHIFT_START)
     dispatchWindows({ type: 'reset' })
-    setSession((n) => n + 1)
+    setSession((s) => ({ id: s.id + 1, resume: saved !== null }))
+    setScreen('boot')
+  }, [])
+  const newShift = useCallback(() => start(false), [start])
+  const restart = useCallback(() => {
+    dispatchWindows({ type: 'reset' })
     setScreen('boot')
   }, [])
   const toLock = useCallback(() => setScreen('lock'), [])
   const signOut = useCallback(() => {
     dispatchWindows({ type: 'reset' })
-    setSession((n) => n + 1)
     setScreen('lock')
   }, [])
   const toDesktop = useCallback(() => setScreen('desktop'), [])
 
-  if (screen === 'menu') return <StartScreen onNewGame={toBoot} />
+  if (screen === 'menu') return <StartScreen onNewGame={newShift} onContinue={() => start(true)} />
 
   // stan systemu (sieć, jasność, powiadomienia) żyje od uruchomienia do zamknięcia „komputera”
   return (
     <SystemProvider>
       <GameProvider
-        key={session}
+        key={session.id}
+        resume={session.resume}
+        onNewShift={newShift}
         paused={screen !== 'desktop'}
         chatVisible={screen === 'desktop' && activeApp === 'messenger'}
       >
@@ -74,7 +84,7 @@ export default function App() {
             dispatchWindows={dispatchWindows}
             onLock={toLock}
             onSignOut={signOut}
-            onRestart={toBoot}
+            onRestart={restart}
             onShutdown={toMenu}
           />
         )}

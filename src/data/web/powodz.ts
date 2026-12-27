@@ -90,7 +90,7 @@ export const powodz: WebContent = {
         { t: 'meta', text: '8,4 tys. reakcji · 1,3 tys. komentarzy' },
         { t: 'comment', author: 'Magda K.', text: 'Boże, to przy rynku?! Mama tam mieszka, dzwonię do niej', when: '8 godz.' },
         { t: 'comment', author: 'Tomasz W.', text: 'Udostępniłem, niech wszyscy wiedzą', when: '7 godz.' },
-        { t: 'comment', author: 'Ewa S.', text: 'Czy ktoś ma jakieś oficjalne informacje?', when: '6 godz.' },
+        { t: 'comment', author: 'Ewa S.', text: 'Czy ktoś ma jakieś oficjalne informacje? Dostał ktoś Alert RCB?', when: '6 godz.' },
       ],
     },
     { url: ARTYKUL_2019, title: 'Woda zalała centrum Kamieńca – Kamieniec24', blocks: artykul2019(true) },

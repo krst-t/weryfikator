@@ -24,11 +24,13 @@ import { zaginiona } from './zaginiona'
 import { grill } from './grill'
 import { lekcje } from './lekcje'
 import { city } from './city'
+import { office } from './office'
 import { common } from './common'
 import { filler } from './filler'
 import { koty } from './koty'
 import { powodz } from './powodz'
-import type { AbsenceTool, ArchivedUrl, Dataset, LensMatch, Place, Profile, SearchResult, Site, TinEyeMatch, WebContent, WebPage, WhoisRecord } from './types'
+import { REGISTRIES, REGISTRY_RESULTS } from './registries'
+import type { AbsenceTool, ArchivedUrl, Dataset, LensMatch, Mail, Place, Profile, RegistryId, RegistryRecord, SearchResult, Site, Thread, TinEyeMatch, WebBlock, WebContent, WebPage, WhoisRecord } from './types'
 
 /**
  * Symulowany internet ma trzy warstwy (PLAN_SPRAWY.md, sekcja 2):
@@ -38,7 +40,13 @@ import type { AbsenceTool, ArchivedUrl, Dataset, LensMatch, Place, Profile, Sear
  * Gdy dwie warstwy mają stronę (profil, wpis WHOIS, kopię w archiwum…) pod tym samym adresem,
  * wygrywa późniejsza: sprawa może podmienić stronę tła na wersję ze swoją treścią.
  */
-export const BACKGROUND: WebContent[] = [common, city]
+export const BACKGROUND: WebContent[] = [
+  // strony rejestrów (bez Facebooka, którego wygląd opisuje common.ts) i ich wyniki w Google
+  { sites: REGISTRIES.filter((r) => r.site.host !== 'www.facebook.com').map((r) => r.site), results: REGISTRY_RESULTS },
+  common,
+  city,
+  office,
+]
 export const FILLER: WebContent = filler
 
 /** Treść internetu każdej sprawy (klucz = id sprawy z src/data/cases/). */
@@ -165,6 +173,32 @@ export function rank<T extends { keywords: string[] }>(query: string, items: T[]
 /** Czy zapytanie pasuje do słów kluczowych (tak jak wynik w wyszukiwarce, który pasuje do wszystkich słów). */
 export const queryMatches = (query: string, keywords: string[]) => rank(query, [{ keywords }]).length > 0
 
+/**
+ * Słowa zapytania do rejestru: bez https:// i www, a numery (telefon, NIP, konto) sklejone w całość,
+ * więc „526 10 40 567” i „5261040567” to to samo.
+ */
+export function registryWords(q: string): string[] {
+  const s = q.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '')
+  const digits = s.replace(/[\s-]/g, '').replace(/^(\+48|pl)(?=\d{9})/i, '')
+  if (/^\+?\d{6,}$/.test(digits)) return [digits]
+  return fold(s)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => w.length >= 2)
+}
+
+/** „Procent” wykrywacza AI dla zwykłych obrazów: stały dla obrazu, ale bez związku z prawdą, bo automat zgaduje. */
+const guessScore = (art: string) => 18 + ([...art].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 997, 7) % 47)
+
+type VideoBlock = Extract<WebBlock, { t: 'video' }>
+/** Nazwa pliku klatki zapisanej z nagrania. */
+export const frameFile = (file: string, i: number) => `${file}_klatka_${i + 1}.jpg`
+export const frameImage = (v: VideoBlock, i: number): Attachment => ({
+  file: frameFile(v.file, i),
+  art: v.frames[i].art,
+  alt: `Klatka z nagrania „${v.title}”`,
+  meta: { width: 1280, height: 800, bytes: 188_000 + i * 7_310 },
+})
+
 /** ile wypełniaczy najwyżej dokładamy do jednego zapytania */
 const MAX_FILLER = 4
 
@@ -193,8 +227,26 @@ export type Web = {
   searchPlaces: (query: string) => Place[]
   searchDatasets: (query: string) => Dataset[]
   allPlaces: () => Place[]
+  /** wpisy rejestru pasujące do zapytania (każde słowo zapytania zaczyna się od któregoś z `keys`) */
+  recordsFor: (registry: RegistryId, query: string) => RegistryRecord[]
+  /** poczta redakcji i rozmowy z telefonów czytelników: sprawa w toku i tło, od najnowszych */
+  mails: Mail[]
+  threads: Thread[]
+  /** wynik wykrywacza AI; dla obrazów bez opisu stały, przypadkowo wyglądający procent */
+  aiFor: (art: ArtId) => { score: number; anchor?: string }
+  qrFor: (art: ArtId) => { text: string; anchor?: string } | undefined
+  /** kotwica wyniku na wyświetlaczu Kalkulatora */
+  calcAnchor: (value: number) => string | undefined
+  /** kotwica wyniku SunCalc dla daty 'RRRR-MM-DD' i godziny (ułamkowo) */
+  sunAnchor: (date: string, hour: number) => string | undefined
+  /** pliki, które można zapisać ze stron, nagrań, maili i rozmów */
+  savable: Attachment[]
+  /** kotwice wyników, które gracz sam wylicza (Kalkulator) albo ustawia (SunCalc) */
+  handmade: string[]
   /** kotwica komunikatu o braku wyników w danym narzędziu dla zapytania albo adresu (undefined = zwykły komunikat) */
   absenceFor: (tool: AbsenceTool, query: string) => string | undefined
+  /** kotwica komunikatu „TinEye nie znalazł tego obrazu” */
+  imageAbsence: (art: ArtId) => string | undefined
 }
 
 /** Lista bez powtórzeń: element o tym samym kluczu z późniejszej warstwy zastępuje wcześniejszy. */
@@ -232,8 +284,21 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
   const tineye = byArt((c) => c.tineye)
   const images = new Map<string, Attachment>(
     [...pages.values(), ...archive.flatMap((a) => a.snapshots.map((s) => ({ url: a.url, blocks: s.blocks })))].flatMap((p) =>
-      p.blocks.flatMap((b) => (b.t === 'img' ? [[imageUrl(p.url, b.file), webImage(b.file, b.art, b.caption ?? '')] as const] : [])),
+      p.blocks.flatMap((b): (readonly [string, Attachment])[] =>
+        b.t === 'img'
+          ? [[imageUrl(p.url, b.file), webImage(b.file, b.art, b.caption ?? '')]]
+          : b.t === 'video'
+            ? b.frames.map((_, i) => [imageUrl(p.url, frameFile(b.file, i)), frameImage(b, i)] as const)
+            : [],
+      ),
     ),
+  )
+  const records = content.flatMap((c) => c.records ?? [])
+  const mails = [...content].reverse().flatMap((c) => c.mails ?? [])
+  const threads = [...content].reverse().flatMap((c) => c.threads ?? [])
+  const threadImages: Attachment[] = threads.flatMap((t) => t.messages.flatMap((m) => (m.image ? [webImage(m.image.file, m.image.art, '')] : [])))
+  const mailImages: Attachment[] = mails.flatMap((m) =>
+    [...m.body, ...(m.attachments ?? []).flatMap((a) => a.blocks)].flatMap((b) => (b.t === 'img' ? [webImage(b.file, b.art, b.caption ?? '')] : [])),
   )
 
   return {
@@ -250,7 +315,7 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
     },
     pageAt: (url) => pages.get(url),
     imageAt: (url) => images.get(url),
-    imageByFile: (file) => CASE_IMAGES.find((a) => a.file === file) ?? [...images.values()].find((a) => a.file === file),
+    imageByFile: (file) => CASE_IMAGES.find((a) => a.file === file) ?? [...images.values(), ...threadImages, ...mailImages].find((a) => a.file === file),
     lensMatches: (art) => lens[art] ?? [],
     tineyeMatches: (art) => tineye[art] ?? [],
     whoisFor: (domain) => whois.get(registrableDomain(domain)),
@@ -262,7 +327,21 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
     searchDatasets: (q) => (q.trim() ? rank(q, datasets) : datasets),
     allPlaces: () => places,
     absenceFor: (tool, q) =>
-      absences.find((a) => a.tool === tool && ('url' in a ? bare(a.url) === bare(q) : queryMatches(q, a.keywords)))?.anchor,
+      absences.find((a) => a.tool === tool && ('url' in a ? bare(a.url) === bare(q) : 'keywords' in a && queryMatches(q, a.keywords)))?.anchor,
+    imageAbsence: (art) => absences.find((a) => a.tool === 'tineye' && 'art' in a && a.art === art)?.anchor,
+    recordsFor(registry, q) {
+      const words = registryWords(q)
+      if (!words.length) return []
+      return records.filter((r) => r.registry === registry && words.every((w) => r.keys.some((k) => w.startsWith(k))))
+    },
+    mails,
+    threads,
+    savable: [...images.values(), ...threadImages, ...mailImages],
+    handmade: content.flatMap((c) => [...(c.calc ?? []), ...(c.sun ?? [])].map((x) => x.anchor)),
+    aiFor: (art) => content.map((c) => c.ai?.[art]).findLast((x) => x) ?? { score: guessScore(art) },
+    qrFor: (art) => content.map((c) => c.qr?.[art]).findLast((x) => x),
+    calcAnchor: (value) => content.flatMap((c) => c.calc ?? []).find((c) => Math.abs(c.value - value) <= c.tolerance)?.anchor,
+    sunAnchor: (date, hour) => content.flatMap((c) => c.sun ?? []).find((s) => s.date === date && hour >= s.from && hour <= s.to)?.anchor,
   }
 }
 

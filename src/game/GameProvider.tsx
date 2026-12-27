@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react'
 import { CASE_BY_ID } from '../data/cases'
 import { webForCase } from '../data/web'
+import { gameNow } from './clock'
+import { loadCareer, loadShift, recordShift, saveShift } from './save'
 import { useSystem } from '../os/system/state'
 import {
   BOSS,
@@ -28,6 +30,10 @@ type Props = {
   paused: boolean
   /** okno komunikatora jest na wierzchu, więc wiadomości nie wyskakują jako powiadomienia */
   chatVisible: boolean
+  /** wznów zapisaną zmianę zamiast zaczynać nową */
+  resume: boolean
+  /** gracz chce zacząć kolejną zmianę */
+  onNewShift: () => void
   children: ReactNode
 }
 
@@ -52,8 +58,8 @@ function preview(m: ChatMessage, s: GameState): string {
 }
 
 /** Rozgrywka jednej zmiany: sprawy, dowody, werdykty, punkty i zegar wirusowości. */
-export function GameProvider({ paused, chatVisible, children }: Props) {
-  const [state, dispatch] = useReducer(gameReducer, null, newGame)
+export function GameProvider({ paused, chatVisible, resume, onNewShift, children }: Props) {
+  const [state, dispatch] = useReducer(gameReducer, null, () => (resume && loadShift()?.state) || newGame(loadCareer().seen))
   const { notify } = useSystem()
 
   useEffect(() => {
@@ -61,14 +67,15 @@ export function GameProvider({ paused, chatVisible, children }: Props) {
     let last = performance.now()
     const t = setInterval(() => {
       const now = performance.now()
-      dispatch({ type: 'tick', dt: now - last, now: Date.now() })
+      dispatch({ type: 'tick', dt: now - last, now: gameNow() })
       last = now
     }, TICK)
     return () => clearInterval(t)
   }, [paused])
 
   // nowe wiadomości od szefowej wyskakują jako powiadomienia, chyba że gracz ma komunikator przed sobą
-  const notified = useRef(0)
+  // po wznowieniu zmiany stare wiadomości nie wyskakują drugi raz
+  const notified = useRef(state.messages.at(-1)?.id ?? 0)
   useEffect(() => {
     const fresh = state.messages.filter((m) => m.id > notified.current && m.from === 'boss')
     notified.current = state.messages.at(-1)?.id ?? 0
@@ -78,6 +85,30 @@ export function GameProvider({ paused, chatVisible, children }: Props) {
     }
   }, [state, chatVisible, notify])
 
+  // zapis: po każdej wiadomości i zmianie w teczce od razu, a sam upływ czasu co kilka sekund i przy zamykaniu karty
+  const latest = useRef(state)
+  useEffect(() => {
+    latest.current = state
+  })
+  useEffect(() => saveShift(latest.current), [state.messages, state.progress, state.saved])
+  useEffect(() => {
+    const save = () => saveShift(latest.current)
+    const t = setInterval(save, 5000)
+    window.addEventListener('pagehide', save)
+    return () => {
+      clearInterval(t)
+      window.removeEventListener('pagehide', save)
+      save()
+    }
+  }, [])
+  // koniec zmiany: dorobek zapisujemy raz
+  const recorded = useRef(state.finished)
+  useEffect(() => {
+    if (!state.finished || recorded.current) return
+    recorded.current = true
+    recordShift(state)
+  }, [state])
+
   const actions = useMemo(
     () => ({
       discover: (anchor: string) => dispatch({ type: 'discover', anchor }),
@@ -85,15 +116,15 @@ export function GameProvider({ paused, chatVisible, children }: Props) {
       removeClip: (clip: number) => dispatch({ type: 'removeClip', clip }),
       attach: (clip: number) => dispatch({ type: 'attach', clip }),
       detach: (clip: number) => dispatch({ type: 'detach', clip }),
-      submit: (verdict: Verdict) => dispatch({ type: 'submit', verdict, now: Date.now() }),
+      submit: (verdict: Verdict) => dispatch({ type: 'submit', verdict, now: gameNow() }),
       read: () => dispatch({ type: 'read' }),
-      saveFile: (file: Omit<SavedFile, 'at'>) => dispatch({ type: 'save', file: { ...file, at: Date.now() } }),
+      saveFile: (file: Omit<SavedFile, 'at'>) => dispatch({ type: 'save', file: { ...file, at: gameNow() } }),
       sendForm: (url: string) => dispatch({ type: 'form', url }),
     }),
     [],
   )
 
-  const api = useMemo<GameApi>(() => ({ ...state, ...actions, typing: isTyping(state) }), [state, actions])
+  const api = useMemo<GameApi>(() => ({ ...state, ...actions, newShift: onNewShift, typing: isTyping(state) }), [state, actions, onNewShift])
   // widoczny internet zmienia się tylko z nową sprawą (webForCase zapamiętuje zbiory)
   const web = webForCase(currentCaseId(state))
 

@@ -111,6 +111,7 @@
 .edge-tool:hover:not(:disabled) { background: #f0f0f0; }
 .edge-tool:disabled { color: #b8b8b8; }
 .edge-tool.flip svg { transform: scaleX(-1); }
+.edge-address-wrap { flex: 1; min-width: 0; display: flex; }
 .edge-address {
   flex: 1;
   height: 30px;
@@ -469,3 +470,56 @@
 .image-page { min-height: 100%; display: grid; place-items: center; padding: 16px; background: #0e0e0e; }
 .image-page figure { margin: 0; width: min(100%, 960px); }
 .image-page svg { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
+
+/* okienko informacji o witrynie (klik w kłódkę) i foldery ulubionych */
+.edge-toolbar { position: relative; }
+.edge-lock { padding: 0; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.edge-siteinfo { position: absolute; z-index: 5; top: 100%; left: 130px; width: 320px; padding: 12px 16px; border: 1px solid #d5d5d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); font-size: 13px; }
+.edge-siteinfo p { margin: 6px 0 0; }
+.edge-siteinfo b { overflow-wrap: anywhere; }
+.edge-ntp-group { margin-top: 18px; text-align: center; }
+.edge-ntp-group h2 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #444; }
+
+/* nowe bloki stron */
+.site-linkbtn { display: inline-block; padding: 10px 22px; border-radius: 4px; background: var(--site-color, #0f6cbd); color: #fff !important; font-weight: 700; text-decoration: none; }
+.site-table { border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+.site-tr { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; padding: 9px 12px; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
+.site-tr:last-child { border-bottom: 0; }
+.site-th { background: #f5f5f5; font-weight: 700; }
+.site-stars { color: #ccc; letter-spacing: 1px; }
+.site-stars i { font-style: normal; }
+.site-stars .on { color: #00a071; }
+.site-stars .half { color: #8fd3bb; }
+.site-rating { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.site-rating b { font-size: 30px; }
+.site-review { padding: 12px 0; border-top: 1px solid #eee; }
+.site-review-head { display: flex; align-items: center; gap: 10px; }
+.site-review p { margin: 6px 0; }
+.site-review-reply { margin-left: 20px !important; padding: 8px 12px; border-left: 3px solid #ddd; background: #fafafa; }
+.site-chart { margin: 0; max-width: 620px; }
+.site-chart figcaption { margin-bottom: 6px; font-weight: 600; }
+.site-chart svg { width: 100%; height: auto; }
+.site-chart text { font: 11px 'Segoe UI', sans-serif; fill: #444; }
+.site-video { max-width: 620px; border-radius: 6px; overflow: hidden; background: #111; color: #eee; }
+.site-video figure { position: relative; margin: 0; cursor: pointer; }
+.site-video figure svg { display: block; width: 100%; height: auto; }
+.site-video-say { padding: 10px 14px; min-height: 42px; font: 15px/1.45 'Segoe UI', sans-serif; text-align: center; }
+.site-video-bar { padding: 6px 10px; display: flex; align-items: center; gap: 8px; background: #222; font: 12px 'Segoe UI', sans-serif; }
+.site-video-bar input { flex: 1; min-width: 60px; accent-color: #e53935; }
+.site-video-bar button { min-width: 28px; height: 28px; border: 0; border-radius: 4px; background: #333; color: #fff; cursor: pointer; }
+.site-video-bar button:disabled { opacity: 0.35; }
+.site-video-bar .save { padding: 0 10px; }
+
+/* rejestry */
+.reg-h1 { margin: 0 0 6px; }
+.reg-intro { margin: 0 0 14px; color: #555; }
+.reg-search { display: flex; margin: 12px 0 20px; }
+.reg-search input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1px solid #bbb; border-right: 0; border-radius: 4px 0 0 4px; font: inherit; }
+.reg-search button { height: 42px; padding: 0 22px; border: 0; border-radius: 0 4px 4px 0; background: var(--site-color); color: #fff; font-weight: 700; cursor: pointer; }
+.reg-card { margin-bottom: 18px; padding: 16px 20px; border: 1px solid #ddd; border-radius: 6px; }
+.reg-card h2 { margin: 0 0 4px; font-size: 19px; }
+.reg-card .site-block { margin: 10px 0 0; }
+.reg-card .site-block p, .reg-card .site-block h2 { margin: 0; }
+.reg-sub { margin: 0; color: #666; font-size: 14px; }
+.reg-none { padding: 16px 20px; border-radius: 6px; background: #f5f5f5; }
+.reg-none p { margin: 0 0 4px; }

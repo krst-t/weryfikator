@@ -5,6 +5,7 @@ import { Anchor } from '../../game/Anchor'
 import type { Place } from '../../data/web/types'
 import { SearchGlyph } from '../../os/icons'
 import { Link } from './Link'
+import { Stars } from './Figures'
 import { useEdgeNav } from './nav'
 import { mapsSearchUrl, placeUrl } from './url'
 
@@ -14,7 +15,7 @@ export function MapsPage({ q, place, street }: { q: string | null; place: string
   const p = place ? web.placeById(place) : undefined
   if (p && street && p.street) return <StreetView place={p} />
   const results = q ? web.searchPlaces(q) : []
-  const pins = p ? [p] : q ? results : web.allPlaces()
+  const pins = p ? (p.outside ? [] : [p]) : q ? results.filter((x) => !x.outside) : web.allPlaces().filter((x) => !x.outside)
   return (
     <div className="svc mp">
       <aside className="mp-panel">
@@ -71,6 +72,12 @@ function PlaceCard({ place }: { place: Place }) {
       <p className="mp-kind">{place.kind}</p>
       <p>📍 {place.address}</p>
       {place.description && <p>{place.description}</p>}
+      {place.reviews?.map((r) => (
+        <Anchor key={r.author} anchor={r.anchor} className="mp-review">
+          <b>{r.author}</b> <Stars n={r.stars} /> <span className="mp-muted">{r.when}</span>
+          <p>{r.text}</p>
+        </Anchor>
+      ))}
       {place.street ? (
         <Link url={placeUrl(place.id, true)} className="mp-button">
           Zobacz w Street View

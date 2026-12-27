@@ -1,3 +1,4 @@
+import { gameNow } from '../../game/clock'
 import { useEffect, useState } from 'react'
 import { APPS, type AppId } from '../apps'
 import {
@@ -197,7 +198,7 @@ function CalendarCard() {
                 +
               </button>
             </span>
-            <button className="win-btn" onClick={() => sys.set({ focusUntil: Date.now() + focusMin * 60000, dnd: true })}>
+            <button className="win-btn" onClick={() => sys.set({ focusUntil: gameNow() + focusMin * 60000, dnd: true })}>
               Fokus
             </button>
           </>

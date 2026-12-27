@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState, type Dispatch } from 'react'
-import type { AppId } from './apps'
+import { APPS, type AppId } from './apps'
 import { useGameUnread } from '../game/state'
 import { EDGE_OPEN_URL, OsContext, type EdgeOpenUrlDetail, type OsApi } from './os'
 import { ContextMenu, type MenuAnchor, type MenuItem } from './ContextMenu'
 import { DesktopIcons } from './DesktopIcons'
-import { DESKTOP_MENU, startButtonMenu, taskbarAppMenu, taskbarMenu } from './menus'
+import { desktopMenu, startButtonMenu, taskbarAppMenu, taskbarMenu } from './menus'
 import { SnipOverlay } from './snip/SnipOverlay'
 import { StartMenu } from './StartMenu'
 import { useSystem, type SysNotification } from './system/state'
@@ -115,10 +115,12 @@ export function Desktop({ windows, dispatchWindows, onLock, onSignOut, onRestart
       window.dispatchEvent(new CustomEvent<EdgeOpenUrlDetail>(EDGE_OPEN_URL, { detail: { id: edge.id, url } }))
     },
     startSnip,
+    windows: windows.wins.map((w) => ({ id: w.id, app: w.app, title: w.title ?? APPS[w.app].name })),
+    closeWindow: (id) => dispatchWindows({ type: 'close', id }),
   }
 
   const menuItems = (target: Menu['target']): MenuItem[] => {
-    if (target === 'desktop') return DESKTOP_MENU
+    if (target === 'desktop') return desktopMenu(openApp)
     if (target === 'bar') return taskbarMenu(openApp)
     if (target === 'start') {
       return startButtonMenu({

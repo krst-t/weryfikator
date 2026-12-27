@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { GAME_CONFIG } from '../game/config'
+import { loadCareer, loadShift, rankOf } from '../game/save'
 import './StartScreen.css'
 
-type Props = { onNewGame: () => void }
+type Props = { onNewGame: () => void; onContinue: () => void }
 
-export function StartScreen({ onNewGame }: Props) {
+export function StartScreen({ onNewGame, onContinue }: Props) {
+  const [saved] = useState(loadShift)
+  const [career] = useState(loadCareer)
   const [panel, setPanel] = useState<'none' | 'howto' | 'about'>('none')
 
   return (
@@ -18,11 +21,13 @@ export function StartScreen({ onNewGame }: Props) {
         <p className="start-sub">Symulator pracy fact-checkera</p>
 
         <nav className="start-menu">
-          <button className="start-btn primary" onClick={onNewGame}>
-            Rozpocznij zmianę
-          </button>
-          <button className="start-btn" disabled title="Brak zapisanej gry">
-            Kontynuuj
+          {saved && (
+            <button className="start-btn primary" onClick={onContinue}>
+              Kontynuuj zmianę (sprawa {Math.max(1, saved.state.current + 1)} z {saved.state.shift.length})
+            </button>
+          )}
+          <button className={`start-btn${saved ? '' : ' primary'}`} onClick={onNewGame} title={saved ? 'Zapisana zmiana przepadnie' : undefined}>
+            {saved ? 'Nowa zmiana' : 'Rozpocznij zmianę'}
           </button>
           <button className="start-btn" onClick={() => setPanel('howto')}>
             Jak grać
@@ -33,7 +38,9 @@ export function StartScreen({ onNewGame }: Props) {
         </nav>
 
         <p className="start-foot">
-          Zmiana: {GAME_CONFIG.casesPerShift} zgłoszeń · presja czasu włączona
+          {career.shifts > 0
+            ? `${rankOf(career.correct)} · trafne werdykty: ${career.correct} z ${career.cases} · najlepsza zmiana: ${career.best} pkt`
+            : `Zmiana: ${GAME_CONFIG.casesPerShift} zgłoszeń, około 30 minut · gra zapisuje się sama`}
         </p>
       </div>
 
@@ -45,15 +52,18 @@ export function StartScreen({ onNewGame }: Props) {
                 <h2>Jak grać</h2>
                 <ol>
                   <li>Zaczynasz zmianę w redakcji. Komputer służbowy działa jak zwykły Windows 11.</li>
-                  <li>W <b>Komunikatorze redakcji</b> dostajesz zgłoszenia do sprawdzenia: posty, artykuły, zdjęcia.</li>
+                  <li>W <b>Komunikatorze redakcji</b> dostajesz zgłoszenia do sprawdzenia: posty, zdjęcia, maile, SMS-y. Każde ma jedno zdanie, które oceniasz.</li>
                   <li>
-                    Weryfikujesz je prawdziwymi narzędziami w <b>Microsoft Edge</b>: Google, Google Lens, TinEye,
-                    Wayback Machine, WHOIS, Google Maps i bazy danych publicznych.
+                    Sprawdzasz je narzędziami z paska ulubionych w <b>Microsoft Edge</b>: Google, Google Lens, TinEye, WHOIS,
+                    Wayback Machine, Mapy, rejestry firm i leków, opinie, ceny. Maile są w <b>Poczcie</b>, SMS-y w <b>Łączu z telefonem</b>.
                   </li>
                   <li>Metadane zdjęć sprawdzasz tak jak w Windows: <b>prawy przycisk → Właściwości → Szczegóły</b>.</li>
-                  <li>Przeciągasz znalezione dowody do komunikatora i wydajesz werdykt, zanim fałszywka się rozejdzie.</li>
+                  <li>
+                    Dowody <b>wycinasz z ekranu</b> (nożyczki na pasku zadań albo Ctrl+Shift+S). Do werdyktu dołączasz najwyżej trzy
+                    najważniejsze. Liczy się nie tylko werdykt, ale i to, czym go uzasadnisz.
+                  </li>
                 </ol>
-                <p className="muted">Uwaga: nie każde zgłoszenie jest fałszywe.</p>
+                <p className="muted">Uwaga: nie każde zgłoszenie jest fałszywe, a część narzędzi podsuwa mylące tropy.</p>
               </>
             ) : (
               <>

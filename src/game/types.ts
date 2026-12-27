@@ -21,6 +21,14 @@ export type ToolId =
   | 'profile-analyzer'
   | 'public-data'
   | 'file-properties' // Właściwości → Szczegóły (metadane) w Eksploratorze
+  | 'mail'
+  | 'phone'
+  | 'registry' // rejestry i wyszukiwarki: CEIDG, KRS, CERT, VirusTotal, Trustpilot, leki…
+  | 'video'
+  | 'calculator'
+  | 'suncalc'
+  | 'qr'
+  | 'ai-detector'
 
 export type Evidence = {
   /** unikalne w całej puli, np. 'powodz-lens' */
@@ -132,6 +140,8 @@ export type Material =
       /** profil autora (nazwa autora w Komunikatorze otwiera go w Edge) */
       authorUrl?: string
       image?: Attachment
+      /** zdjęcie to pierwsza klatka nagrania (znak odtwarzania w Komunikatorze) */
+      video?: boolean
       reactions: number
       comments: number
     }
@@ -144,6 +154,11 @@ export type Material =
       image?: Attachment
     }
 
+/** Zgłoszenie z Poczty albo z telefonu: w Komunikatorze widać skrót, a całość w aplikacji. */
+export type ForwardedMaterial =
+  | { kind: 'mail'; /** id wiadomości w treści sprawy */ mail: string; from: string; address: string; subject: string; preview: string; image?: undefined }
+  | { kind: 'sms'; /** id rozmowy w treści sprawy */ thread: string; app: 'SMS' | 'WhatsApp'; sender: string; text: string; image?: Attachment }
+
 export type Difficulty = 1 | 2 | 3
 
 export type Case = {
@@ -153,7 +168,7 @@ export type Case = {
   brief: string
   /** teza: jedno zdanie, które gracz ocenia werdyktem, np. „Sprawdź, czy ewakuacja naprawdę trwa” */
   claim: string
-  material: Material
+  material: Material | ForwardedMaterial
   difficulty: Difficulty
   /** tematy pomagające losować różnorodny zestaw (np. 'zdjecie', 'domena', 'boty') */
   tags: string[]

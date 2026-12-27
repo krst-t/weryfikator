@@ -8,6 +8,9 @@ import { MapsPage } from './MapsPages'
 import { ProfilePage } from './ProfilePage'
 import { SitePage } from './SitePage'
 import { TinEyeHome, TinEyeResults } from './TinEyePages'
+import { AiPage, QrPage } from './ImageToolPages'
+import { RegistryPage } from './RegistryPage'
+import { SunCalcPage } from './SunCalcPage'
 import { route } from './url'
 import { WaybackCalendar, WaybackHome, WaybackSnapshot } from './WaybackPages'
 import { WhoisPage } from './WhoisPages'
@@ -45,6 +48,14 @@ export function PageView({ url, online }: { url: string; online: boolean }) {
       return <DanePage q={r.q} dataset={r.dataset} />
     case 'profile':
       return <ProfilePage url={r.url} />
+    case 'registry':
+      return <RegistryPage id={r.id} q={r.q} />
+    case 'qr':
+      return <QrPage file={r.file} />
+    case 'ai':
+      return <AiPage file={r.file} />
+    case 'suncalc':
+      return <SunCalcPage />
     case 'not-found':
       return r.known ? <MissingPage url={url} /> : <NotFoundPage host={r.host} />
   }

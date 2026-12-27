@@ -26,6 +26,14 @@ export const TOOL_NAMES: Record<ToolId, string> = {
   'profile-analyzer': 'Analizator profili',
   'public-data': 'Dane publiczne',
   'file-properties': 'Właściwości pliku',
+  mail: 'Poczta',
+  phone: 'Łącze z telefonem',
+  registry: 'Rejestry i bazy',
+  video: 'Podgląd klatek nagrania',
+  calculator: 'Kalkulator',
+  suncalc: 'SunCalc',
+  qr: 'Dekoder kodów QR',
+  'ai-detector': 'Wykrywacz AI',
 }
 
 /** najwyżej tyle wycinków można dołączyć do werdyktu */
@@ -132,7 +140,7 @@ export type GameAction =
 export const CLIP_HINT = 'Masz wycinek w teczce. Dołącz go do werdyktu przyciskiem „Dołącz” albo przeciągnij go do dowodów werdyktu.'
 
 const WELCOME =
-  'Cześć, witaj na pierwszej zmianie! Zgłoszenia od czytelników będę wrzucać tutaj. Każde sprawdź narzędziami. To, co potwierdza Twój werdykt, wytnij Narzędziem Wycinanie (nożyczki na pasku zadań albo Ctrl+Shift+S). Wycinki trafią do teczki sprawy po prawej. Wybierz z niej najważniejsze, najwyżej trzy, i wyślij mi werdykt. Liczy się nie tylko werdykt, ale i to, czym go uzasadnisz. Pierwsze zgłoszenie już leci.'
+  'Cześć, witaj na zmianie! Zgłoszenia od czytelników będę wrzucać tutaj. Każde sprawdź narzędziami. To, co potwierdza Twój werdykt, wytnij Narzędziem Wycinanie (nożyczki na pasku zadań albo Ctrl+Shift+S). Wycinki trafią do teczki sprawy po prawej. Wybierz z niej najważniejsze, najwyżej trzy, i wyślij mi werdykt. Liczy się nie tylko werdykt, ale i to, czym go uzasadnisz. Pierwsze zgłoszenie już leci.'
 
 /**
  * Zasady zestawu spraw na jedną zmianę (PLAN_SPRAWY.md, sekcja 1), od najważniejszej.
@@ -227,10 +235,21 @@ function devShift(): string[] | null {
   return ids?.length ? ids : null
 }
 
-export function newGame(): GameState {
+/**
+ * Pula na następną zmianę: najpierw sprawy, których gracz jeszcze nie widział. Gdy zostało ich za mało,
+ * żeby ułożyć zmianę zgodną z zasadami, wracają wszystkie.
+ */
+export function freshPool(cases: Case[], seen: string[], size: number): Case[] {
+  const fresh = cases.filter((c) => !seen.includes(c.id))
+  if (fresh.length < size) return cases
+  const shift = pickShift(fresh, size, GAME_CONFIG.trueShare).map((id) => fresh.find((c) => c.id === id)!)
+  return shiftProblems(shift, cases).length ? cases : fresh
+}
+
+export function newGame(seen: string[] = []): GameState {
   return {
     clock: 0,
-    shift: devShift() ?? pickShift(CASES, GAME_CONFIG.casesPerShift, GAME_CONFIG.trueShare),
+    shift: devShift() ?? pickShift(freshPool(CASES, seen, GAME_CONFIG.casesPerShift), GAME_CONFIG.casesPerShift, GAME_CONFIG.trueShare),
     current: -1,
     progress: {},
     messages: [],
@@ -439,6 +458,8 @@ export type GameApi = GameState & {
   saveFile: (file: Omit<SavedFile, 'at'>) => void
   /** gracz wysłał formularz na stronie (zapisujemy tylko adres, nigdy wpisanych danych) */
   sendForm: (url: string) => void
+  /** zaczyna następną zmianę (po skończonej) */
+  newShift: () => void
 }
 
 export const GameContext = createContext<GameApi | null>(null)

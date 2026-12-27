@@ -17,7 +17,7 @@ export const burmistrzZrzut: Case = {
     image: {
       file: 'zrzut_burmistrz.png',
       art: 'zrzut-artykul',
-      alt: 'Zrzut ekranu artykułu: „Burmistrz Kamieńca zatrzymany”',
+      alt: 'Zrzut ekranu artykułu „Burmistrz Kamieńca zatrzymany” pod adresem kamieniec24.pl/2026/12/17/burmistrz-zatrzymany',
       meta: { width: 1170, height: 731, bytes: 352_908, software: 'Adobe Photoshop 25.1' },
     },
     reactions: 1900,

@@ -1,4 +1,6 @@
 import { isKnownHost, siteOf, type Web } from '../../data/web'
+import { REGISTRY_BY_ID, registryAt } from '../../data/web/registries'
+import type { RegistryId } from '../../data/web/types'
 
 /** Adresy przechowujemy bez https://, np. 'www.google.com/search?q=powodz'. */
 export const NEW_TAB = 'edge://newtab'
@@ -19,6 +21,17 @@ const HOST_ALIASES: Record<string, string> = {
   'www.tineye.com': 'tineye.com',
   'www.dane.gov.pl': 'dane.gov.pl',
   'mpk-kamieniec.pl': 'www.mpk-kamieniec.pl',
+  'virustotal.com': 'www.virustotal.com',
+  'www.haveibeenpwned.com': 'haveibeenpwned.com',
+  'trustpilot.com': 'pl.trustpilot.com',
+  'www.trustpilot.com': 'pl.trustpilot.com',
+  'ceneo.pl': 'www.ceneo.pl',
+  'knf.gov.pl': 'www.knf.gov.pl',
+  'gif.gov.pl': 'www.gif.gov.pl',
+  'www.ceidg.gov.pl': 'ceidg.gov.pl',
+  'www.cert.pl': 'cert.pl',
+  'suncalc.org': 'www.suncalc.org',
+  'podatki.gov.pl': 'www.podatki.gov.pl',
 }
 
 /** Ujednolica adres: bez https://, małe litery w domenie, bez ukośnika na końcu. */
@@ -50,6 +63,9 @@ export const waybackUrl = (url: string) => `web.archive.org/web/*/${canonical(ur
 export const snapshotUrl = (url: string, at: string) => `web.archive.org/web/${at.replace(/\D/g, '').padEnd(14, '0')}/${url}`
 export const mapsSearchUrl = (q: string) => `www.google.com/maps/search/${enc(q)}`
 export const placeUrl = (id: string, street = false) => `www.google.com/maps/place/${id}${street ? '/streetview' : ''}`
+export const registryUrl = (id: RegistryId, q = '') => REGISTRY_BY_ID[id].url + (q.trim() ? `?q=${enc(q)}` : '')
+export const qrUrl = (file: string) => `dekoder-qr.pl/wynik?file=${encodeURIComponent(file)}`
+export const aiUrl = (file: string) => `wykrywacz-ai.pl/wynik?file=${encodeURIComponent(file)}`
 export const daneSearchUrl = (q: string) => `dane.gov.pl/pl/search?q=${enc(q)}`
 export const datasetUrl = (id: string) => `dane.gov.pl/pl/dataset/${id}`
 
@@ -88,6 +104,9 @@ export type Route =
   | { kind: 'maps'; q: string | null; place: string | null; street: boolean }
   | { kind: 'dane'; q: string | null; dataset: string | null }
   | { kind: 'profile'; url: string }
+  | { kind: 'registry'; id: RegistryId; q: string }
+  | { kind: 'qr' | 'ai'; file: string | null }
+  | { kind: 'suncalc' }
   /** sam obraz otwarty w karcie (menu „Otwórz obraz w nowej karcie”) */
   | { kind: 'image'; url: string }
   /** strona nie istnieje: `known` = serwis jest znany (strona 404 w jego wyglądzie), inaczej błąd DNS */
@@ -120,12 +139,18 @@ export function route(url: string, web: Web): Route {
     if (parts[1] === 'search') return { kind: 'dane', q: u.searchParams.get('q') ?? '', dataset: null }
     return { kind: 'dane', q: null, dataset: null }
   }
+  if (web.pageAt(url)) return { kind: 'page', url }
+  const registry = registryAt(u.hostname + u.pathname.replace(/\/+$/, ''))
+  if (registry) return { kind: 'registry', id: registry.id, q: u.searchParams.get('q') ?? '' }
+  if (u.hostname === 'dekoder-qr.pl' || u.hostname === 'wykrywacz-ai.pl') {
+    return { kind: u.hostname === 'dekoder-qr.pl' ? 'qr' : 'ai', file: u.pathname === '/wynik' ? u.searchParams.get('file') : null }
+  }
+  if (u.hostname === 'www.suncalc.org') return { kind: 'suncalc' }
   if (web.profileAt(url)) return { kind: 'profile', url }
   if (u.hostname === 'lens.google.com') {
     const file = u.searchParams.get('file')
     return file ? { kind: 'lens-results', file } : { kind: 'lens' }
   }
-  if (web.pageAt(url)) return { kind: 'page', url }
   if (web.imageAt(url)) return { kind: 'image', url }
   return { kind: 'not-found', host: u.hostname, known: isKnownHost(u.hostname) }
 }
@@ -167,6 +192,16 @@ export function tabInfo(url: string, web: Web): { title: string; letter: string;
       const p = web.profileAt(url)!
       return { title: p.platform === 'X' ? `${p.name} (${p.handle}) / X` : `${p.name} | Facebook`, letter: p.platform === 'X' ? 'X' : 'f', color: siteOf(url).color }
     }
+    case 'registry': {
+      const reg = REGISTRY_BY_ID[r.id]
+      return { title: r.q ? `${r.q} – ${reg.site.name}` : reg.site.name, letter: reg.letter, color: reg.site.color }
+    }
+    case 'qr':
+      return { title: 'Dekoder kodów QR', letter: 'Q', color: '#37474f' }
+    case 'ai':
+      return { title: 'Wykrywacz AI', letter: 'AI', color: '#6a1b9a' }
+    case 'suncalc':
+      return { title: 'SunCalc – położenie Słońca', letter: '☀', color: '#ef8f00' }
     case 'image': {
       const image = web.imageAt(url)!
       const site = siteOf(url)

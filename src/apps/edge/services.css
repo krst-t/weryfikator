@@ -196,3 +196,37 @@
 }
 
 .dg-empty { margin: 8px 0; }
+
+.mp-review { padding: 8px 0; border-top: 1px solid #eee; }
+.mp-review p { margin: 2px 0 0; }
+.mp-review .site-stars .on { color: #f9ab00; }
+
+/* dekoder QR, wykrywacz AI */
+.it { background: #fafafa; }
+.it-head { padding: 16px 28px; background: #37474f; color: #fff; font-size: 20px; font-weight: 700; }
+.it-ai .it-head { background: #6a1b9a; }
+.it-body { max-width: 760px; margin: 0 auto; padding: 20px 24px; }
+.it-input { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.it-input form { flex: 1; min-width: 260px; display: flex; gap: 6px; }
+.it-input input { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 1px solid #bbb; border-radius: 4px; }
+.it-input button { height: 38px; padding: 0 18px; border: 0; border-radius: 4px; background: #37474f; color: #fff; cursor: pointer; }
+.it-input button:disabled { opacity: 0.45; }
+.it-ai .it-input button { background: #6a1b9a; }
+.it-error { color: #b3261e; }
+.it-result { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+.it-frame svg { display: block; width: 100%; border-radius: 6px; }
+.it-out { padding: 16px; border: 1px solid #ddd; border-radius: 6px; background: #fff; overflow-wrap: anywhere; }
+.it-out b { font-size: 18px; }
+.it-bar { display: block; height: 10px; margin-top: 10px; border-radius: 5px; background: #e6e6e6; overflow: hidden; }
+.it-bar i { display: block; height: 100%; background: #6a1b9a; }
+
+/* SunCalc */
+.sc-head { padding: 14px 24px; background: #fff4d6; font-size: 18px; }
+.sc-head span { color: #666; font-size: 14px; }
+.sc-body { padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.sc-dial { width: 380px; max-width: 100%; }
+.sc-side { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 16px; }
+.sc-side label { display: flex; flex-direction: column; gap: 6px; }
+.sc-side input[type='date'] { width: 170px; height: 34px; font: inherit; }
+.sc-out { padding: 14px 16px; border: 1px solid #e4d9b8; border-radius: 6px; background: #fffdf5; }
+.sc-out p { margin: 0 0 6px; }

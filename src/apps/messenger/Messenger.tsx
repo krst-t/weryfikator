@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { CASE_BY_ID } from '../../data/cases'
 import { ClipCard } from '../../game/ClipCard'
-import { BOSS, GRADE_LABELS, gradeCounts, useGame, verdictLabel, type ChatMessage } from '../../game/state'
+import { loadCareer, nextRank, rankOf } from '../../game/save'
+import { BOSS, GRADE_LABELS, gradeCounts, TOOL_NAMES, useGame, verdictLabel, type ChatMessage } from '../../game/state'
 import { fmtTime } from '../../os/useClock'
 import { USER_NAME } from '../../os/user'
 import { CasePanel } from './CasePanel'
@@ -22,6 +23,9 @@ const CHATS = [
       { from: 'Kuba Nowak', text: 'Zdjęcia sprawdzamy w Google Lens i TinEye. Metadane pliku znajdziesz w Eksploratorze: prawy przycisk → Właściwości → karta Szczegóły.' },
       { from: 'Ola Wiśniewska', text: 'WHOIS powie Ci, ile lat ma domena. Świeża domena i obietnica pieniędzy to czerwona lampka.' },
       { from: 'Ola Wiśniewska', text: 'A jak strona zniknęła albo ktoś ją po cichu zmienił, zajrzyj do Wayback Machine.' },
+      { from: 'Kuba Nowak', text: 'Nagranie? Zatrzymaj klatkę, zapisz ją i wrzuć do Google Lens. Tak samo jak zdjęcie.' },
+      { from: 'Ola Wiśniewska', text: 'Rejestry firm i leków, CERT, opinie, ceny i dekoder QR masz w folderach na pasku ulubionych. Mail obejrzyj w Poczcie razem z nagłówkami.' },
+      { from: 'Kuba Nowak', text: 'I pamiętaj: że coś jest w rejestrze, to jeszcze nic nie znaczy. A „0 wykryć” to nie „bezpieczne”.' },
     ],
   },
   {
@@ -257,9 +261,18 @@ function Feedback({ caseId, time }: { caseId: string; time: number }) {
         )}
         {r.correct && r.sent.length === 0 && <p>Werdykt dobry, ale bez dowodów nie mogę go opublikować. Następnym razem dołącz to, co znalazłeś.</p>}
         {r.missed.length > 0 && (
-          <p className="msgr-muted">
-            Przydałoby się też: {r.missed.map((id) => c.evidence.find((e) => e.id === id)!.label).join('; ')}.
-          </p>
+          <div className="msgr-muted">
+            Przydałoby się też:
+            <ul className="msgr-missed">
+              {c.evidence
+                .filter((e) => r.missed.includes(e.id))
+                .map((e) => (
+                  <li key={e.id}>
+                    {e.label} <i>({TOOL_NAMES[e.tool]})</i>
+                  </li>
+                ))}
+            </ul>
+          </div>
         )}
         <p className="msgr-tip">
           <b>Na przyszłość:</b> {c.tip}
@@ -301,6 +314,9 @@ function Summary({ time }: { time: number }) {
   const results = game.shift.map((id) => game.progress[id]?.result).filter((r) => r !== undefined)
   const correct = results.filter((r) => r.correct).length
   const grades = gradeCounts(results.flatMap((r) => r.sent))
+  // dorobek jest już zapisany z tą zmianą (GameProvider)
+  const career = loadCareer()
+  const next = nextRank(career.correct)
   return (
     <Bubble mine={false} author={BOSS.name} time={time}>
       <div className="msgr-summary">
@@ -322,9 +338,23 @@ function Summary({ time }: { time: number }) {
         <p className="msgr-muted">
           Dowody: trafne {grades.trafny}, słabe {grades.slaby}, fałszywe tropy {grades.bledny}.
         </p>
+        <ul className="msgr-shift">
+          {game.shift.map((id) => {
+            const r = game.progress[id]?.result
+            return (
+              <li key={id} className={r?.correct ? 'ok' : 'wrong'}>
+                {r?.correct ? '✓' : '✗'} {CASE_BY_ID[id].title}: <b>{verdictLabel(CASE_BY_ID[id].correctVerdict)}</b>
+              </li>
+            )
+          })}
+        </ul>
+        <p>
+          Twój stopień: <b>{rankOf(career.correct)}</b>
+          {next && ` (do następnego brakuje ${next[0] - career.correct} trafnych werdyktów)`}
+        </p>
         <p>
           {correct === game.shift.length
-            ? 'Bezbłędnie. Jeszcze kilka takich zmian i przestaniesz być stażystą.'
+            ? 'Bezbłędnie, brawo.'
             : 'Nie wszystko poszło idealnie, ale tak się uczy tej pracy. Przeczytaj jeszcze raz moje uwagi powyżej.'}
         </p>
       </div>

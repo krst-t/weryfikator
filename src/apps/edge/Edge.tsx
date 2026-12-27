@@ -6,7 +6,9 @@ import { useSystem } from '../../os/system/state'
 import { BackGlyph, CloseGlyph, RefreshGlyph, SearchGlyph } from '../../os/icons'
 import { EDGE_OPEN_URL, useOs, type EdgeOpenUrlDetail } from '../../os/os'
 import type { AppProps } from '../AppContent'
-import { FAVORITES } from './favorites'
+import { FAVORITES, FAVORITE_FOLDERS } from './favorites'
+import { Anchor } from '../../game/Anchor'
+import { hostOf } from '../../data/web'
 import { EdgeNavContext, type EdgeNav } from './nav'
 import { PageView } from './PageView'
 import { canonical, displayUrl, NEW_TAB, resolveInput, tabInfo } from './url'
@@ -39,6 +41,9 @@ export function Edge({ win }: AppProps) {
   const address = useRef<HTMLInputElement>(null)
   const tab = tabs.find((t) => t.id === currentId) ?? tabs[0]
   const url = urlOf(tab)
+  // pasek adresu i okienko połączenia mogą być dowodem (np. nazwa xn--… zamiast nazwy banku)
+  const page = web.pageAt(url)
+  const [siteInfo, setSiteInfo] = useState<string | null>(null)
 
   const update = (id: number, change: (t: Tab) => Tab) => setTabs((ts) => ts.map((t) => (t.id === id ? change(t) : t)))
 
@@ -224,6 +229,7 @@ export function Edge({ win }: AppProps) {
         <button className="edge-tool" title="Odśwież (F5)" onClick={reload}>
           <RefreshGlyph size={16} />
         </button>
+        <Anchor key={url} anchor={draft === null && tab.loading === null ? page?.addressAnchor : undefined} className="edge-address-wrap">
         <form
           className="edge-address"
           onSubmit={(e) => {
@@ -236,10 +242,18 @@ export function Edge({ win }: AppProps) {
           {url === NEW_TAB || draft !== null ? (
             <SearchGlyph size={14} />
           ) : (
-            <svg className="edge-lock" width="14" height="14" viewBox="0 0 16 16" aria-label="Połączenie jest bezpieczne">
-              <rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-              <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
+            <button
+              type="button"
+              className="edge-lock"
+              title="Wyświetl informacje o witrynie"
+              aria-label="Wyświetl informacje o witrynie"
+              onClick={() => setSiteInfo(siteInfo === url ? null : url)}
+            >
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden>
+                <rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+            </button>
           )}
           <input
             ref={address}
@@ -260,6 +274,14 @@ export function Edge({ win }: AppProps) {
             }}
           />
         </form>
+        </Anchor>
+        {siteInfo === url && url !== NEW_TAB && (
+          <Anchor anchor={page?.lockAnchor} className="edge-siteinfo">
+            <b>{hostOf(url)}</b>
+            <p>Połączenie jest bezpieczne. Certyfikat jest ważny.</p>
+            <p>Dane wysyłane do tej witryny są szyfrowane.</p>
+          </Anchor>
+        )}
       </div>
 
       <nav className="edge-favs" aria-label="Pasek ulubionych">
@@ -276,6 +298,21 @@ export function Edge({ win }: AppProps) {
               {f.letter}
             </span>
             {f.label}
+          </button>
+        ))}
+        {FAVORITE_FOLDERS.map((f) => (
+          <button
+            key={f.label}
+            className="edge-fav folder"
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect()
+              setMenu({
+                anchor: { from: 'cursor', x: r.left, y: r.bottom + 2 },
+                items: f.items.map((it) => ({ label: it.label, onClick: () => navigate(tab.id, it.url) })),
+              })
+            }}
+          >
+            {f.label} <span aria-hidden="true">▾</span>
           </button>
         ))}
       </nav>

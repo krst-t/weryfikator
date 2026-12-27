@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import { gameNow } from '../game/clock'
 
-/** Aktualny czas, odświeżany co sekundę. */
+/** Czas w świecie gry (src/game/clock.ts), odświeżany co sekundę. */
 export function useClock() {
-  const [now, setNow] = useState(() => new Date())
+  const [now, setNow] = useState(() => new Date(gameNow()))
   useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 1000)
+    const t = setInterval(() => setNow(new Date(gameNow())), 1000)
     return () => clearInterval(t)
   }, [])
   return now

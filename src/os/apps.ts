@@ -3,8 +3,10 @@ import {
   CalculatorIcon,
   EdgeIcon,
   FolderIcon,
+  MailIcon,
   MessengerIcon,
   NotepadIcon,
+  PhoneIcon,
   PhotosIcon,
   RecycleBinIcon,
   SettingsIcon,
@@ -18,13 +20,18 @@ import {
  *  - edge       → Microsoft Edge z prawdziwymi stronami do weryfikacji (Google, Google Lens,
  *                 TinEye, Wayback Machine, WHOIS, Google Maps, GUS…)
  *  - messenger  → komunikator redakcji: zlecenia, przeciąganie dowodów, werdykt
+ *  - mail       → Poczta: maile przesłane przez czytelników, z nagłówkami i załącznikami
+ *  - phone      → Łącze z telefonem: SMS-y i czaty czytelników
+ *  - calculator → Kalkulator: wynik działania też może być dowodem
  *  - explorer   → Eksplorator plików z Właściwościami pliku (karta „Szczegóły” = metadane)
  *  - snip       → Narzędzie Wycinanie: nie ma okna, przyciemnia ekran i dodaje wycinek do teczki sprawy
- * Pozostałe są tłem systemu i mogą zostać nieaktywne.
+ * Pozostałe są tłem systemu.
  */
 export type AppId =
   | 'edge'
   | 'messenger'
+  | 'mail'
+  | 'phone'
   | 'explorer'
   | 'thispc'
   | 'recycle'
@@ -56,12 +63,14 @@ export type AppDef = {
 export const APPS: Record<AppId, AppDef> = {
   edge: { id: 'edge', name: 'Microsoft Edge', Icon: EdgeIcon, gameplay: true, size: { w: 1200, h: 760 } },
   messenger: { id: 'messenger', name: 'Komunikator redakcji', Icon: MessengerIcon, gameplay: true, size: { w: 1160, h: 720 } },
+  mail: { id: 'mail', name: 'Poczta', Icon: MailIcon, gameplay: true, size: { w: 1120, h: 700 }, single: true },
+  phone: { id: 'phone', name: 'Łącze z telefonem', Icon: PhoneIcon, gameplay: true, size: { w: 900, h: 660 }, single: true },
   explorer: { id: 'explorer', name: 'Eksplorator plików', Icon: FolderIcon, gameplay: true, size: { w: 1000, h: 640 } },
   thispc: { id: 'thispc', name: 'Ten komputer', Icon: ThisPcIcon, gameplay: false, size: { w: 1000, h: 640 }, taskbarApp: 'explorer' },
   recycle: { id: 'recycle', name: 'Kosz', Icon: RecycleBinIcon, gameplay: false, size: { w: 1000, h: 640 }, taskbarApp: 'explorer' },
   settings: { id: 'settings', name: 'Ustawienia', Icon: SettingsIcon, gameplay: false, size: { w: 1040, h: 700 }, single: true },
   notepad: { id: 'notepad', name: 'Notatnik', Icon: NotepadIcon, gameplay: false, size: { w: 760, h: 540 } },
-  calculator: { id: 'calculator', name: 'Kalkulator', Icon: CalculatorIcon, gameplay: false, size: { w: 340, h: 540 } },
+  calculator: { id: 'calculator', name: 'Kalkulator', Icon: CalculatorIcon, gameplay: true, size: { w: 340, h: 540 } },
   taskmgr: { id: 'taskmgr', name: 'Menedżer zadań', Icon: TaskManagerIcon, gameplay: false, size: { w: 900, h: 600 }, single: true },
   photos: { id: 'photos', name: 'Zdjęcia', Icon: PhotosIcon, gameplay: false, size: { w: 960, h: 660 } },
   properties: {
@@ -86,16 +95,18 @@ export const APPS: Record<AppId, AppDef> = {
   snip: { id: 'snip', name: 'Narzędzie Wycinanie', Icon: SnipIcon, gameplay: true, size: { w: 0, h: 0 } },
 }
 
-export const DESKTOP_ICONS: AppId[] = ['recycle', 'thispc', 'edge', 'messenger']
+export const DESKTOP_ICONS: AppId[] = ['recycle', 'thispc', 'edge', 'messenger', 'mail', 'phone']
 /** przypięte na początku; gracz może je odpiąć i przypiąć inne (stan: taskbarPinned) */
-export const TASKBAR_PINNED: AppId[] = ['explorer', 'edge', 'messenger', 'snip']
+export const TASKBAR_PINNED: AppId[] = ['explorer', 'edge', 'messenger', 'mail', 'phone', 'snip']
 export const START_PINNED: AppId[] = [
   'edge',
   'messenger',
+  'mail',
+  'phone',
   'explorer',
   'snip',
+  'calculator',
   'settings',
   'photos',
   'notepad',
-  'calculator',
 ]
