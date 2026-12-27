@@ -10,6 +10,17 @@ export type ArtBox = [number, number, number, number]
  */
 export const ART_ANCHORS: Partial<Record<ArtId, { anchor: string; box: ArtBox }[]>> = {
   'paragon-dol': [{ anchor: 'obraz:paragon-dol:zagiecie', box: [104, 62, 192, 40] }],
+  'lek-pudelko': [{ anchor: 'obraz:lek-pudelko:seria', box: [66, 156, 150, 24] }],
+  'wykres-bezrobocie': [
+    { anchor: 'obraz:wykres-bezrobocie:os', box: [22, 48, 60, 176] },
+    { anchor: 'obraz:wykres-bezrobocie:slupki', box: [108, 44, 226, 170] },
+  ],
+  'pociag-czolgi': [{ anchor: 'obraz:pociag-czolgi:drzewa', box: [0, 62, 400, 92] }],
+  nalot: [{ anchor: 'obraz:nalot:licznik', box: [344, 216, 56, 34] }],
+  'kon-z-chleba': [
+    { anchor: 'obraz:kon-z-chleba:dlon', box: [170, 150, 72, 44] },
+    { anchor: 'obraz:kon-z-chleba:szyld', box: [18, 14, 174, 38] },
+  ],
   parkometr: [
     { anchor: 'obraz:parkometr:herb', box: [148, 66, 108, 24] },
     { anchor: 'obraz:parkometr:naklejka', box: [146, 92, 114, 76] },

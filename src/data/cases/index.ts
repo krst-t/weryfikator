@@ -22,6 +22,20 @@ import { prezenterInwestycja } from './prezenter-inwestycja'
 import { sluchawkiMinus70 } from './sluchawki-minus-70'
 import { zakazGotowki } from './zakaz-gotowki'
 import { paragonGrozy } from './paragon-grozy'
+import { glikostopKrople } from './glikostop-krople'
+import { pasy60Procent } from './pasy-60-procent'
+import { czekoladaOdchudza } from './czekolada-odchudza'
+import { wodaColi } from './woda-coli'
+import { lekPresolan } from './lek-presolan'
+import { zorzaNadKamiencem } from './zorza-nad-kamiencem'
+import { emeryciKlip } from './emeryci-klip'
+import { wykresBezrobocie } from './wykres-bezrobocie'
+import { osrodek300Procent } from './osrodek-300-procent'
+import { czolgiNaGranice } from './czolgi-na-granice'
+import { nalotZTelefonu } from './nalot-z-telefonu'
+import { poselStrazacy } from './posel-strazacy'
+import { konZChleba } from './kon-z-chleba'
+import { dymNadFabryka } from './dym-nad-fabryka'
 import { bialyBus } from './bialy-bus'
 import { bonyKoszyk } from './bony-koszyk'
 import { glosowkaPielegniarki } from './glosowka-pielegniarki'
@@ -76,6 +90,21 @@ export const CASES: Case[] = [
   wyboryDwaDni,
   maturaMatematyka,
   meteorytPodKamiencem,
+  // etap 5: zdrowie, liczby, polityka, nagrania (21–25, 28–33, 35, 43, 46)
+  glikostopKrople,
+  pasy60Procent,
+  czekoladaOdchudza,
+  wodaColi,
+  lekPresolan,
+  zorzaNadKamiencem,
+  emeryciKlip,
+  wykresBezrobocie,
+  osrodek300Procent,
+  czolgiNaGranice,
+  nalotZTelefonu,
+  poselStrazacy,
+  konZChleba,
+  dymNadFabryka,
   // etap 4: sklepy, reklamy, pieniądze (11–15, 18, 19)
   rodzinnaPracownia,
   sklepTechokazja,

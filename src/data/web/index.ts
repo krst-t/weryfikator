@@ -21,6 +21,20 @@ import { inwestycja } from './inwestycja'
 import { sluchawki } from './sluchawki'
 import { gotowka } from './gotowka'
 import { paragon } from './paragon'
+import { glikostop } from './glikostop'
+import { pasy } from './pasy'
+import { czekolada } from './czekolada'
+import { woda } from './woda'
+import { lek } from './lek'
+import { zorza } from './zorza'
+import { klip } from './klip'
+import { bezrobocie } from './bezrobocie'
+import { osrodek } from './osrodek'
+import { czolgi } from './czolgi'
+import { nalot } from './nalot'
+import { posel } from './posel'
+import { kon } from './kon'
+import { dym } from './dym'
 import { bomba } from './bomba'
 import { glosowka } from './glosowka'
 import { kawalerka } from './kawalerka'
@@ -110,6 +124,20 @@ export const CASE_WEB: Record<string, WebContent> = {
   'sluchawki-minus-70': sluchawki,
   'zakaz-gotowki': gotowka,
   'paragon-grozy': paragon,
+  'glikostop-krople': glikostop,
+  'pasy-60-procent': pasy,
+  'czekolada-odchudza': czekolada,
+  'woda-coli': woda,
+  'lek-presolan': lek,
+  'zorza-nad-kamiencem': zorza,
+  'emeryci-klip': klip,
+  'wykres-bezrobocie': bezrobocie,
+  'osrodek-300-procent': osrodek,
+  'czolgi-na-granice': czolgi,
+  'nalot-z-telefonu': nalot,
+  'posel-strazacy': posel,
+  'kon-z-chleba': kon,
+  'dym-nad-fabryka': dym,
 }
 
 /** Cała treść, także ukryta: do wyglądu serwisów i rozpoznawania znanych adresów. */
