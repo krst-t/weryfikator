@@ -34,6 +34,7 @@ export const TOOL_NAMES: Record<ToolId, string> = {
   suncalc: 'SunCalc',
   qr: 'Dekoder kodów QR',
   'ai-detector': 'Wykrywacz AI',
+  observation: 'uważne oglądanie',
 }
 
 /** najwyżej tyle wycinków można dołączyć do werdyktu */

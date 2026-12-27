@@ -144,6 +144,8 @@ export function crawl(c: Case): Set<string> {
       ask(m[0])
       domain(m[0].split('@')[1])
     }
+    // długie identyfikatory, np. adres portfela
+    for (const m of text.matchAll(/\b[a-z\d]{20,}\b/g)) ask(m[0])
     // nazwy własne: dwa kolejne słowa wielką literą (firma, osoba, lek), także w cudzysłowie
     for (const m of text.matchAll(/\p{Lu}[\p{L}\d-]+(?:\s+(?:i\s+)?\p{Lu}[\p{L}\d-]+)+/gu)) ask(m[0])
     for (const m of text.matchAll(/„([^”]{3,40})”/g)) ask(m[1])

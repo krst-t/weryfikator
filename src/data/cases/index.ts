@@ -5,6 +5,23 @@ import { kotyWTramwajach } from './koty-w-tramwajach'
 import { powodzKamieniec } from './powodz-kamieniec'
 import { burmistrzZrzut } from './burmistrz-zrzut'
 import { dzikWGalerii } from './dzik-w-galerii'
+import { doplataDoPaczki } from './doplata-do-paczki'
+import { bankCyrylica } from './bank-cyrylica'
+import { fakturaZaKrzesla } from './faktura-za-krzesla'
+import { twojeDaneWyciekly } from './twoje-dane-wyciekly'
+import { nowyNumerCorki } from './nowy-numer-corki'
+import { kodQrParkometr } from './kod-qr-parkometr'
+import { pracaZaLajki } from './praca-za-lajki'
+import { nagranieZKamerki } from './nagranie-z-kamerki'
+import { wylaczenie3g } from './wylaczenie-3g'
+import { alertRcb } from './alert-rcb'
+import { rodzinnaPracownia } from './rodzinna-pracownia'
+import { sklepTechokazja } from './sklep-techokazja'
+import { sklepSzprycha } from './sklep-szprycha'
+import { prezenterInwestycja } from './prezenter-inwestycja'
+import { sluchawkiMinus70 } from './sluchawki-minus-70'
+import { zakazGotowki } from './zakaz-gotowki'
+import { paragonGrozy } from './paragon-grozy'
 import { bialyBus } from './bialy-bus'
 import { bonyKoszyk } from './bony-koszyk'
 import { glosowkaPielegniarki } from './glosowka-pielegniarki'
@@ -59,6 +76,25 @@ export const CASES: Case[] = [
   wyboryDwaDni,
   maturaMatematyka,
   meteorytPodKamiencem,
+  // etap 4: sklepy, reklamy, pieniądze (11–15, 18, 19)
+  rodzinnaPracownia,
+  sklepTechokazja,
+  sklepSzprycha,
+  prezenterInwestycja,
+  sluchawkiMinus70,
+  zakazGotowki,
+  paragonGrozy,
+  // etap 3: SMS-y i maile (PLAN_SPRAWY.md: 1–10)
+  doplataDoPaczki,
+  bankCyrylica,
+  fakturaZaKrzesla,
+  twojeDaneWyciekly,
+  nowyNumerCorki,
+  kodQrParkometr,
+  pracaZaLajki,
+  nagranieZKamerki,
+  wylaczenie3g,
+  alertRcb,
 ]
 
 export const CASE_BY_ID: Record<string, Case> = Object.fromEntries(CASES.map((c) => [c.id, c]))

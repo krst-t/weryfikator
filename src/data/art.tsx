@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import type { ArtId } from '../game/types'
 import { ART_ANCHORS } from './artAnchors'
+import { SCENES_3 } from './artMore'
 import { ART_SIZE } from './artSize'
 
 type ArtProps = {
@@ -33,6 +34,7 @@ export function Art({ id, alt, box }: ArtProps) {
 }
 
 const SCENES: Record<ArtId, () => ReactElement> = {
+  ...SCENES_3,
   flood: () => <Street wet />,
   rynkowa: () => <Street wet={false} />,
   rynek: () => <Rynek walls="#d9c7a5" tower="#cdb894" />,

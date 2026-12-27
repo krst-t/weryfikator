@@ -4,6 +4,23 @@ import { bilety } from './bilety'
 import { bon } from './bon'
 import { burmistrz } from './burmistrz'
 import { dzik } from './dzik'
+import { paczka } from './paczka'
+import { bank } from './bank'
+import { faktura } from './faktura'
+import { wyciek } from './wyciek'
+import { blik } from './blik'
+import { parking } from './qr'
+import { praca } from './praca'
+import { kamerka } from './kamerka'
+import { siec3g } from './siec3g'
+import { alert } from './alert'
+import { pracownia } from './pracownia'
+import { techokazja } from './techokazja'
+import { szprycha } from './szprycha'
+import { inwestycja } from './inwestycja'
+import { sluchawki } from './sluchawki'
+import { gotowka } from './gotowka'
+import { paragon } from './paragon'
 import { bomba } from './bomba'
 import { glosowka } from './glosowka'
 import { kawalerka } from './kawalerka'
@@ -76,6 +93,23 @@ export const CASE_WEB: Record<string, WebContent> = {
   'wybory-dwa-dni': wybory,
   'matura-matematyka': matura,
   meteoryt,
+  'doplata-do-paczki': paczka,
+  'bank-cyrylica': bank,
+  'faktura-za-krzesla': faktura,
+  'twoje-dane-wyciekly': wyciek,
+  'nowy-numer-corki': blik,
+  'kod-qr-parkometr': parking,
+  'praca-za-lajki': praca,
+  'nagranie-z-kamerki': kamerka,
+  'wylaczenie-3g': siec3g,
+  'alert-rcb': alert,
+  'rodzinna-pracownia': pracownia,
+  'sklep-techokazja': techokazja,
+  'sklep-szprycha': szprycha,
+  'prezenter-inwestycja': inwestycja,
+  'sluchawki-minus-70': sluchawki,
+  'zakaz-gotowki': gotowka,
+  'paragon-grozy': paragon,
 }
 
 /** Cała treść, także ukryta: do wyglądu serwisów i rozpoznawania znanych adresów. */
@@ -132,7 +166,13 @@ export const imageUrl = (pageUrl: string, file: string) => `${hostOf(pageUrl)}/o
  * ale 'www.kamieniec.gov.pl' → 'kamieniec.gov.pl' (polskie domeny funkcjonalne mają trzy człony).
  */
 export function registrableDomain(input: string): string {
-  const host = hostOf(input.trim().toLowerCase().replace(/^https?:\/\//, ''))
+  let host = hostOf(input.trim().toLowerCase().replace(/^https?:\/\//, ''))
+  try {
+    // nazwa z literami spoza łacinki ma w rejestrach postać xn--…
+    host = new URL(`https://${host}`).hostname
+  } catch {
+    // niepełna nazwa: szukamy tego, co wpisano
+  }
   const parts = host.split('.').filter(Boolean)
   const functional = parts.length >= 3 && parts.at(-1) === 'pl' && ['gov', 'com', 'org', 'net', 'edu', 'info'].includes(parts.at(-2)!)
   return parts.slice(functional ? -3 : -2).join('.')
@@ -184,6 +224,11 @@ export function registryWords(q: string): string[] {
   return fold(s)
     .split(/[^\p{L}\p{N}]+/u)
     .filter((w) => w.length >= 2)
+}
+
+const registryMatch = (q: string, keys: string[]) => {
+  const words = registryWords(q)
+  return words.length > 0 && words.every((w) => keys.some((k) => w.startsWith(k)))
 }
 
 /** „Procent” wykrywacza AI dla zwykłych obrazów: stały dla obrazu, ale bez związku z prawdą, bo automat zgaduje. */
@@ -327,12 +372,16 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
     searchDatasets: (q) => (q.trim() ? rank(q, datasets) : datasets),
     allPlaces: () => places,
     absenceFor: (tool, q) =>
-      absences.find((a) => a.tool === tool && ('url' in a ? bare(a.url) === bare(q) : 'keywords' in a && queryMatches(q, a.keywords)))?.anchor,
+      absences.find((a) => a.tool === tool && ('url' in a
+            ? bare(a.url) === bare(q)
+            : 'keywords' in a &&
+              // rejestry dopasowują każde słowo zapytania, a wyszukiwarki działają jak Google
+              (a.tool === 'google' || a.tool === 'dane' ? queryMatches(q, a.keywords) : registryMatch(q, a.keywords))))?.anchor,
     imageAbsence: (art) => absences.find((a) => a.tool === 'tineye' && 'art' in a && a.art === art)?.anchor,
     recordsFor(registry, q) {
       const words = registryWords(q)
       if (!words.length) return []
-      return records.filter((r) => r.registry === registry && words.every((w) => r.keys.some((k) => w.startsWith(k))))
+      return records.filter((r) => r.registry === registry && registryMatch(q, r.keys))
     },
     mails,
     threads,

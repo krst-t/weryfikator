@@ -29,6 +29,7 @@ export type ToolId =
   | 'suncalc'
   | 'qr'
   | 'ai-detector'
+  | 'observation' // to, co widać na samym zgłoszeniu albo w oknie przeglądarki
 
 export type Evidence = {
   /** unikalne w całej puli, np. 'powodz-lens' */
@@ -88,6 +89,40 @@ export type ArtId = 'flood' | 'cat-tram' | 'rynkowa' | 'rynek' | 'zrzut-dziennik
   | 'grafika-matura'
   | 'bolid'
   | 'kamien'
+  | 'parkometr'
+  | 'parkometr-2025'
+  | 'corka'
+  | 'rekruterka'
+  | 'torebka'
+  | 'pracownia'
+  | 'smartfon'
+  | 'widzet-opinie'
+  | 'sklep-rowery'
+  | 'prezenter'
+  | 'prezenter-gest'
+  | 'prezenter-kuchnia'
+  | 'sluchawki'
+  | 'paragon-dol'
+  | 'paragon-pelny'
+  | 'glikostop'
+  | 'doktor'
+  | 'pasy-grafika'
+  | 'lek-pudelko'
+  | 'zorza'
+  | 'kamera-miejska'
+  | 'sesja-przyciete'
+  | 'sesja-pelne'
+  | 'wykres-bezrobocie'
+  | 'pociag-czolgi'
+  | 'stacja'
+  | 'nalot'
+  | 'wydruk-glosowanie'
+  | 'posel-strazacy'
+  | 'kon-z-chleba'
+  | 'dym'
+  | 'dym-oryginal'
+  | 'fabryka'
+  | 'niebo'
 
 /** Metadane zdjęcia (EXIF), widoczne we Właściwościach pliku na karcie Szczegóły. */
 export type ImageMeta = {

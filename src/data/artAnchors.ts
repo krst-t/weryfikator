@@ -9,6 +9,11 @@ export type ArtBox = [number, number, number, number]
  * (zgłoszenie w Komunikatorze, strona, Zdjęcia, Lens), a nie w przyciętym podglądzie wycinka.
  */
 export const ART_ANCHORS: Partial<Record<ArtId, { anchor: string; box: ArtBox }[]>> = {
+  'paragon-dol': [{ anchor: 'obraz:paragon-dol:zagiecie', box: [104, 62, 192, 40] }],
+  parkometr: [
+    { anchor: 'obraz:parkometr:herb', box: [148, 66, 108, 24] },
+    { anchor: 'obraz:parkometr:naklejka', box: [146, 92, 114, 76] },
+  ],
   flood: [{ anchor: 'obraz:flood:samochod', box: [136, 172, 108, 28] }],
   // całe zdjęcie: nie ma na nim nic do porównania wielkości
   puma: [{ anchor: 'obraz:puma:zdjecie', box: [0, 0, 400, 250] }],
