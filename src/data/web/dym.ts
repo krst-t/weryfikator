@@ -20,12 +20,12 @@ export const dym: WebContent = {
   ],
   lens: {
     dym: [
-      { url: ORYGINAL, site: 'Kamieniec24', title: 'Chłodnia „Wierna” ma 20 lat (to samo ujęcie, jasny obłok)', date: '10 cze 2022', anchor: 'lens:kamieniec24.pl/2022/chlodnia' },
+      { url: ORYGINAL, site: 'Kamieniec24', title: 'Chłodnia „Wierna” ma 20 lat (to samo ujęcie, jasny obłok)', date: '10 cze 2022', art: 'dym-oryginal', anchor: 'lens:kamieniec24.pl/2022/chlodnia' },
       { url: POST, site: 'Facebook', title: 'Zawierzbie Razem', date: '3 godz. temu' },
     ],
   },
   datasets: [
     { id: 'powietrze-kamieniec', title: 'Jakość powietrza – stacja Kamieniec, ul. Parkowa', publisher: 'Główny Inspektorat Ochrony Środowiska', updated: '17.12.2026', description: 'Pył PM10 co godzinę. Stacja stoi po drugiej stronie miasta niż strefa przemysłowa.', keywords: ['powietrz', 'smog', 'pm10', 'jakosc', 'kamien', 'pomiar', 'dym'], columns: ['Godzina', 'PM10 [µg/m³]', 'Ocena'], rows: [['7:00', '24', 'dobra'], ['8:00', '26', 'dobra'], ['9:00', '25', 'dobra']], anchors: { 1: 'dane:powietrze-kamieniec:8' } },
   ],
-  places: [{ id: 'chlodnia', name: 'Chłodnia „Wierna”', kind: 'Zakład przemysłowy', address: 'ul. Hutnicza 20, Kamieniec Nadrzeczny', x: 90, y: 74, keywords: ['chlodni', 'wierna', 'fabryk', 'zaklad', 'hutnicz'], street: { art: 'fabryka', date: 'maj 2025', anchor: 'streetview:chlodnia:zdjecie' } }],
+  places: [{ id: 'chlodnia', name: 'Chłodnia „Wierna”', kind: 'Zakład przemysłowy', address: 'ul. Hutnicza 20, Kamieniec Nadrzeczny', x: 80, y: 74, keywords: ['chlodni', 'wierna', 'fabryk', 'zaklad', 'hutnicz'], street: { art: 'fabryka', date: 'maj 2025', anchor: 'streetview:chlodnia:zdjecie' } }],
 }

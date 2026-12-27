@@ -60,7 +60,7 @@ function preview(m: ChatMessage, s: GameState): string {
 /** Rozgrywka jednej zmiany: sprawy, dowody, werdykty, punkty i zegar wirusowości. */
 export function GameProvider({ paused, chatVisible, resume, onNewShift, children }: Props) {
   const [state, dispatch] = useReducer(gameReducer, null, () => (resume && loadShift()?.state) || newGame(loadCareer().seen))
-  const { notify } = useSystem()
+  const { notify, hideToast } = useSystem()
 
   useEffect(() => {
     if (paused) return
@@ -84,6 +84,11 @@ export function GameProvider({ paused, chatVisible, resume, onNewShift, children
       notify({ app: 'messenger', appName: 'Komunikator redakcji', title: `${BOSS.name} (${BOSS.role})`, body: preview(m, state) })
     }
   }, [state, chatVisible, notify])
+
+  // otwarcie komunikatora zamyka dymek, który zasłaniałby przycisk „Wyślij werdykt”
+  useEffect(() => {
+    if (chatVisible) hideToast()
+  }, [chatVisible, hideToast])
 
   // zapis: po każdej wiadomości i zmianie w teczce od razu, a sam upływ czasu co kilka sekund i przy zamykaniu karty
   const latest = useRef(state)

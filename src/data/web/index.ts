@@ -376,7 +376,14 @@ export function buildWeb(caseIds: string[], content: WebContent[]): Web {
 
   return {
     caseIds,
-    search: (q) => rank(q, results),
+    search(q) {
+      const found = rank(q, results)
+      if (found.length) return found
+      // wklejony tytuł strony: większość jego słów nie musi być słowami kluczowymi
+      const words = queryWords(q)
+      const inTitle = (r: SearchResult) => new Set(queryWords(r.title))
+      return words.length < 4 ? [] : results.filter((r) => words.filter((w) => inTitle(r).has(w)).length >= words.length * 0.75)
+    },
     fillerFor(q) {
       const words = queryWords(q)
       return fillerResults

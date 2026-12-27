@@ -1,3 +1,4 @@
+import { LinkedText } from './LinkedText'
 import { useWeb } from '../../game/web'
 import { Anchor } from '../../game/Anchor'
 
@@ -54,7 +55,9 @@ export function ProfilePage({ url }: { url: string }) {
               <span className="pf-post-head">
                 <b>{p.name}</b> · {post.when}
               </span>
-              <p>{post.text}</p>
+              <p>
+                <LinkedText text={post.text} />
+              </p>
               {post.stats && <span className="pf-post-stats">{post.stats}</span>}
             </Anchor>
           ))}

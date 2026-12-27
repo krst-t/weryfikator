@@ -27,7 +27,8 @@ W trybie deweloperskim można od razu otworzyć wybrany ekran:
 src/
   App.tsx              przepływ ekranów: menu gry → rozruch → blokada/logowanie → pulpit
   screens/             ekrany pełnoekranowe
-    StartScreen        menu gry (Rozpocznij zmianę, Jak grać, O grze)
+    StartScreen        menu gry (Rozpocznij zmianę, Kontynuuj, Jak grać, O grze)
+    Computer           wszystko poza menu; wczytuje się osobno (lazy)
     BootScreen         rozruch Windows (logo + kropki ładowania)
     LockScreen         ekran blokady → logowanie → „Witamy”
   os/                  symulowany Windows 11
@@ -50,20 +51,24 @@ src/
   apps/                zawartość okien (AppContent)
     messenger/         Komunikator redakcji: rozmowy, zgłoszony materiał, panel sprawy z dowodami i werdyktem
     edge/              Microsoft Edge: karty, pasek adresu i ulubionych, Google, Google Lens, TinEye, WHOIS, Wayback Machine,
-                       Mapy Google, dane.gov.pl, profile (Facebook, X), strony serwisów, strony błędów; trasy adresów w url.ts
+                       Mapy Google, dane.gov.pl, rejestry (RegistryPage), dekoder QR, wykrywacz AI, SunCalc, nagrania, profile (Facebook, X), strony serwisów, strony błędów; trasy adresów w url.ts
     explorer/          Eksplorator plików i okno Właściwości pliku (karta Szczegóły = metadane)
     filedialog/        okno „Otwórz” / „Zapisz jako” (FileDialog); „Zapisywanie jako” otwiera się z menu obrazu w Edge
     photos/, notepad/  Zdjęcia (podgląd obrazu) i Notatnik
+    mail/, phone/      Poczta (nagłówki, załączniki) i Łącze z telefonem (SMS-y i czaty czytelników)
+    calculator/, system/  Kalkulator, Ustawienia i Menedżer zadań
   game/                logika gry: typy spraw, konfiguracja, stan zmiany i punkty (state.ts, GameProvider), losowanie zmiany (pickShift),
                        Anchor (niewidoczna kotwica dowodu w treści), ClipCard (wycinek w teczce i w odpowiedzi szefowej),
-                       web.ts (useWeb: internet widoczny w tej chwili)
+                       web.ts (useWeb: internet widoczny w tej chwili), clock.ts (zegar gry: 17.12.2026),
+                       save.ts (zapis zmiany i dorobku w localStorage)
   data/cases/          pula spraw, każda w osobnym pliku (dane, nie kod); dowód ma poziom (trafny, słaby, błędny),
                        uzasadnienie i kotwice `narzędzie:obiekt:pole`
   data/web/            symulowany internet z trzech warstw (index.ts): tło miasta (common.ts, city.ts) widoczne zawsze,
                        treść sprawy w toku i spraw z jej `related` (pliki spraw, CASE_WEB), wyniki-wypełniacze (filler.ts)
                        bez kotwic i stron; ukryta strona sprawy zachowuje się jak nieistniejąca (404 w wyglądzie serwisu)
   data/art.tsx         ilustracje do zgłoszeń (SVG); artAnchors.ts = kotwice obszarów na ilustracjach
-  tests/               testy Vitest (`npm test`): kotwice, sprawy, wypełniacze, warstwy, punkty, losowanie, samouczek
+  tests/               testy Vitest (`npm test`): kotwice, sprawy, wypełniacze, warstwy, punkty, losowanie, samouczek,
+                       osiągalność dowodów (crawl.ts klika i szuka jak gracz), martwe linki, Kalkulator i SunCalc
   styles/global.css
 ```
 

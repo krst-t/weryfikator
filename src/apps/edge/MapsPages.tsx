@@ -159,7 +159,7 @@ function StreetView({ place }: { place: Place }) {
         </Link>
         <div>
           <b>{place.name}</b>
-          <span>Kamieniec Nadrzeczny</span>
+          <span>{place.outside ? place.address.split(', ').at(-1) : 'Kamieniec Nadrzeczny'}</span>
           <span>Zdjęcie: {place.street!.date}</span>
         </div>
       </div>

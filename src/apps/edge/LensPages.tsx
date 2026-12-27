@@ -105,7 +105,7 @@ export function LensResults({ file }: { file: string }) {
               <Anchor key={m.url} anchor={m.anchor} className="lens-match">
                 {image && (
                   <span className="lens-thumb">
-                    <Art id={image.art} alt="" />
+                    <Art id={m.art ?? image.art} alt="" />
                   </span>
                 )}
                 <div>

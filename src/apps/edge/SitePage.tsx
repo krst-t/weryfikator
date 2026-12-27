@@ -7,6 +7,7 @@ import type { ArtId } from '../../game/types'
 import { Anchor } from '../../game/Anchor'
 import { useGame } from '../../game/state'
 import { Link } from './Link'
+import { LinkedText } from './LinkedText'
 import { useEdgeNav } from './nav'
 import { Chart, Rating, Stars } from './Figures'
 import { VideoPlayer } from './VideoPlayer'
@@ -19,6 +20,8 @@ export function SitePage({ page }: { page: WebPage }) {
     </SiteFrame>
   )
 }
+
+const isSocial = (url: string) => /^(www\.facebook\.com|x\.com)(\/|$)/.test(url)
 
 /** Bloki treści, każdy w swojej (niewidocznej) kotwicy; także w Poczcie i rejestrach. */
 export function Blocks({ blocks, pageUrl }: { blocks: WebBlock[]; pageUrl: string }) {
@@ -74,7 +77,7 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
     case 'lead':
     case 'meta':
     case 'note':
-      return <p>{b.text}</p>
+      return <p>{isSocial(pageUrl) ? <LinkedText text={b.text} /> : b.text}</p>
     case 'img':
       return <PageImage art={b.art} file={b.file} caption={b.caption} pageUrl={pageUrl} />
     case 'author':
@@ -93,7 +96,7 @@ function Block({ b, pageUrl }: { b: WebBlock; pageUrl: string }) {
           <span className="site-avatar" data-snip-ignore>{b.author[0]}</span>
           <div>
             <b>{b.url ? <Link url={b.url}>{b.author}</Link> : b.author}</b> <span className="site-when">{b.when}</span>
-            <p>{b.text}</p>
+            <p>{isSocial(pageUrl) ? <LinkedText text={b.text} /> : b.text}</p>
           </div>
         </div>
       )

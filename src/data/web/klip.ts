@@ -51,7 +51,7 @@ export const klip: WebContent = {
     'sesja-przyciete': [
       { url: PIERWSZY, site: 'X', title: 'Wiktor Sowa: „Mieszkańcy powinni to zobaczyć przed wyborami”', date: '15 gru 2026 (najstarszy wynik)', anchor: 'lens:x.com/wiktor_sowa:pierwszy' },
       { url: KLIP, site: 'Facebook', title: 'Kamieniec bez cenzury', date: '16 gru 2026' },
-      { url: SESJA, site: 'BIP Kamieniec Nadrzeczny', title: 'XIX sesja Rady Miasta: nagranie', date: '28 maj 2026' },
+      { url: SESJA, site: 'BIP Kamieniec Nadrzeczny', title: 'XIX sesja Rady Miasta: nagranie', date: '28 maj 2026', art: 'sesja-pelne' },
     ],
   },
   profiles: [

@@ -85,6 +85,8 @@ export type LensMatch = {
   title: string
   /** data publikacji strony */
   date?: string
+  /** miniatura, gdy na tej stronie jest inna wersja obrazu (np. przed przeróbką) */
+  art?: ArtId
   anchor?: string
 }
 

@@ -268,7 +268,9 @@ function Feedback({ caseId, time }: { caseId: string; time: number }) {
                 .filter((e) => r.missed.includes(e.id))
                 .map((e) => (
                   <li key={e.id}>
-                    {e.label} <i>({TOOL_NAMES[e.tool]})</i>
+                    {e.label}
+                    {/* opis często sam zaczyna się od nazwy narzędzia, np. „TinEye: …” */}
+                    {!e.label.startsWith(TOOL_NAMES[e.tool]) && <i> ({TOOL_NAMES[e.tool]})</i>}
                   </li>
                 ))}
             </ul>

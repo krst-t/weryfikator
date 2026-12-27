@@ -1,6 +1,6 @@
 # Weryfikator: plan spraw i dowodów
 
-52 nowe sprawy do akceptacji (1–50 z pierwszej wersji oraz 51–52 dopisane przy przeglądzie). Razem z 4 obecnymi daje to 56. Narzędzie Wycinanie i mechanika etapu 1 są już w grze (sekcja 1, „Jak gracz zbiera dowody”), samych spraw jeszcze nie ma.
+52 nowe sprawy do akceptacji (1–50 z pierwszej wersji oraz 51–52 dopisane przy przeglądzie). Razem z 4 obecnymi daje to 56. **Stan: wszystkie 56 spraw jest w grze** (sekcja 5). Tekst poniżej zostaje jako opis zasad i źródło treści.
 
 **Jak oceniać:** przy każdej sprawie wystarczy dopisać `TAK`, `NIE` albo uwagę. Numery się nie zmienią, nawet jeśli coś odpadnie.
 
@@ -51,9 +51,9 @@ Rodzaje kotwic:
 |---|---|---|---|
 | **Zwykła** | akapit, wynik wyszukiwania, wiersz rejestru, pole WHOIS albo metadanych | jest | większość |
 | **Obszar obrazu** | prostokąt na ilustracji, np. dłoń z sześcioma palcami | jest (`ART_ANCHORS` w `src/data/artAnchors.ts`) | 6, 32, 33, 40, 43, 46 |
-| **Warunkowa** | istnieje tylko w danym stanie narzędzia | do zrobienia | 2 (pasek z `xn--`), 8 (rozwinięte nagłówki), 14/29/32/33 (zatrzymana klatka), 19/22/31 (wynik kalkulatora), 12 (opinie posortowane po dacie), Street View i Wayback z wybraną datą |
+| **Warunkowa** | istnieje tylko w danym stanie narzędzia | jest (bez sortowania opinii) | 2 (pasek z `xn--`), 8 (rozwinięte nagłówki), 14/29/32/33 (zatrzymana klatka), 19/22/31 (wynik kalkulatora), 12 (opinie posortowane po dacie), Street View i Wayback z wybraną datą |
 | **Brak** | widoczny komunikat „Brak wyników dla: …” z zapisanym zapytaniem albo cała treść wiadomości („nie ma linku”) | jest w Google i dane.gov.pl (`absences`); w innych narzędziach razem z ich sprawami | 4, 9, 10, 21, 37, 43, powódź |
-| **Para** | dwa wycinki złączone w teczce, zajmują jedno miejsce | do zrobienia | 3 (nadawca kontra stara faktura), 25 (seria z posta kontra decyzja), 46 (cień kontra SunCalc) |
+| **Para** | dwa wycinki złączone w teczce, zajmują jedno miejsce | odrzucona (sekcja 5) | 3 (nadawca kontra stara faktura), 25 (seria z posta kontra decyzja), 46 (cień kontra SunCalc) |
 
 Zasady kotwic:
 - Kotwica obejmuje najwyżej jeden akapit, wiersz albo wynik. Dowód trafny i błędny nie mogą leżeć w jednym akapicie, bo gracz nie zdoła wyciąć jednego bez drugiego.
@@ -710,9 +710,15 @@ Czego uczy: zjawisko jest prawdziwe, ale wniosek jeszcze nie. Różnica między 
 0. **Zrobione:** Narzędzie Wycinanie, teczka sprawy, niewidoczne kotwice, ocena każdego wycinka w odpowiedzi szefowej.
 1. **Zrobione (gałąź `etap-1-mechanika`): Mechanika:** uzasadnienia, trzy poziomy, punkty z sekcji 1, werdykt „Oszustwo”, teza sprawy, zasady losowania zmiany, trzy warstwy internetu (tło, sprawa w toku z nawiązującymi, wyniki-wypełniacze z 404), kotwice „brak” i „obszar obrazu”, test sprawdzający, czy każdy dowód da się znaleźć. Poprawa 4 obecnych spraw. **Rozpisane krok po kroku w [PLAN_MECHANIKI.md](PLAN_MECHANIKI.md)**, do wykonania przed dodawaniem nowych spraw.
 2. **Zrobione (gałąź `etap-1-mechanika`): Sprawy bez nowych narzędzi** (wszystkie 21 spraw są w grze; razem z 4 obecnymi pula ma 25 spraw): 16, 17, 20, 26, 27, 34, 36–42, 44, 45, 47–52.
-3. **Poczta, telefon, CERT i VirusTotal** oraz sprawy 1, 2, 4–6, 8–10 (z dekoderem QR i bazą wycieków). Tu dochodzi kotwica warunkowa (pasek adresu, nagłówki).
-4. **Sklepy i pieniądze:** Trustpilot, rejestry firm, wykaz VAT, historia cen, biblioteka reklam, sprawy 3, 7, 11–13, 15, 18, 19. Tu dochodzi para wycinków (sprawa 3).
-5. **Zdrowie, liczby i wideo:** pozostałe narzędzia i sprawy 14, 21–25, 28–33, 35, 43, 46.
+3. **Zrobione: Poczta, telefon, CERT i VirusTotal** oraz sprawy 1–10 (z dekoderem QR, bazą wycieków i kotwicami warunkowymi: pasek adresu, kłódka, nagłówki, zatrzymana klatka, wynik Kalkulatora i SunCalc).
+4. **Zrobione: Sklepy i pieniądze:** Trustpilot, rejestry firm, wykaz VAT, historia cen, biblioteka reklam, KNF, sprawy 11–15, 18, 19.
+5. **Zrobione: Zdrowie, liczby i wideo:** rejestry zdrowotne, Google Scholar, wykrywacz AI, SunCalc, odtwarzacz wideo, sprawy 21–25, 28–33, 35, 43, 46.
+
+W grze jest całe 56 spraw. Świadome odstępstwa od planu:
+- **Pary wycinków nie ma.** W sprawach 3, 25 i 46 wystarcza jeden wycinek, a porównanie opisuje uzasadnienie. Osobny mechanizm byłby trudny do wyjaśnienia i potrzebny tylko w trzech sprawach.
+- **Tematy w zmianie:** doszła zasada „najwyżej 2 sprawy o tym samym temacie” (drugi i dalsze `tags`).
+- **Sejm** to zwykłe strony w Edge, a nie osobne narzędzie. ISAP nie był potrzebny.
+- **Wiadomość szefowej nie podpowiada dowodu:** może wskazać narzędzie, ale nie to, co w nim widać.
 
 Po każdym etapie gra działa i da się w nią grać.
 

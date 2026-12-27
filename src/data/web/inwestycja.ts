@@ -43,8 +43,8 @@ export const inwestycja: WebContent = {
     },
   ],
   lens: {
-    prezenter: [{ url: ORYGINAL, site: 'Smakowisko TV', title: 'Odc. 112: Borys Zawada o pierogach babci', date: '14 maj 2023', anchor: 'lens:smakowisko.tv/112' }],
-    'prezenter-gest': [{ url: ORYGINAL, site: 'Smakowisko TV', title: 'Odc. 112: Borys Zawada o pierogach babci', date: '14 maj 2023', anchor: 'lens:smakowisko.tv/112' }],
+    prezenter: [{ url: ORYGINAL, site: 'Smakowisko TV', title: 'Odc. 112: Borys Zawada o pierogach babci', date: '14 maj 2023', art: 'prezenter-kuchnia', anchor: 'lens:smakowisko.tv/112' }],
+    'prezenter-gest': [{ url: ORYGINAL, site: 'Smakowisko TV', title: 'Odc. 112: Borys Zawada o pierogach babci', date: '14 maj 2023', art: 'prezenter-kuchnia', anchor: 'lens:smakowisko.tv/112' }],
   },
   ai: { prezenter: { score: 52, anchor: 'ai:prezenter' }, 'prezenter-gest': { score: 52, anchor: 'ai:prezenter' } },
   profiles: [
