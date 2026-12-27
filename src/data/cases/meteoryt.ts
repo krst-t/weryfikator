@@ -44,7 +44,7 @@ export const meteorytPodKamiencem: Case = {
     },
     {
       id: 'meteoryt-godzina',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Godzina na nagraniu (01:42:13) zgadza się z godziną bolidu',
       grade: 'trafny',
       reason: 'Nagranie jest prawdziwe, ale pokazuje błysk na niebie, a nie miejsce spadku.',

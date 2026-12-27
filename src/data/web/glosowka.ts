@@ -15,6 +15,22 @@ export const glosowka: WebContent = {
     { host: 'psse-kamieniec.gov.pl', name: 'Powiatowa Stacja Sanitarno-Epidemiologiczna w Kamieńcu Nadrzecznym', tagline: 'Sanepid', color: '#1565c0', font: 'sans' },
     { host: 'nowiny-podlasia.pl', name: 'Nowiny Podlasia', color: '#5d4037', font: 'serif' },
   ],
+  threads: [
+    {
+      id: 'glosowka',
+      app: 'WhatsApp',
+      name: 'Czytelniczka Iwona',
+      number: '+48 100 000 385',
+      owner: 'telefon redakcji',
+      messages: [
+        { from: 'date', text: 'dzisiaj' },
+        { from: 'them', text: 'Dzień dobry, wysyłam Państwu to nagranie. Czy to prawda??', when: '9:12' },
+        { from: 'them', text: '🎤 Wiadomość głosowa · 1:12', when: '9:12', tag: 'Przekazana wiele razy', anchor: 'strona:facebook.com/groups/kamieniec/posts/glosowka-szpital:przekazana' },
+        { from: 'me', text: 'Dzień dobry! Kto to nagrał?', when: '9:20' },
+        { from: 'them', text: 'Nie wiem, dostałam od znajomej, a ona od kogoś z pracy', when: '9:24', anchor: 'strona:facebook.com/groups/kamieniec/posts/glosowka-szpital:od-znajomej' },
+      ],
+    },
+  ],
   results: [
     {
       url: SZPITAL,

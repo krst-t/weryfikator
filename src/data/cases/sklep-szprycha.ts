@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const sklepSzprycha: Case = {
   id: 'sklep-szprycha',
   title: 'Brzydki sklep z częściami do rowerów',
-  brief: 'Czytelnik znalazł tanią oponę, ale strona wygląda jak z 2008 roku, jest pełna błędów i ma ocenę 3,6. Pyta, czy to nie przekręt. Nie oceniamy, czy sklep jest ładny.',
+  brief: 'Czytelnik znalazł tanią oponę, ale strona wygląda jak z 2008 roku, jest pełna błędów i ma ocenę 3,6. Pyta, czy to nie przekręt.',
   claim: 'Sprawdź, czy Szprycha to prawdziwy sklep, który wysyła zamówiony towar.',
   material: { kind: 'article', site: 'szprycha-rowery.pl', url: 'szprycha-rowery.pl', headline: '!!! WITAMY NA STRONIE SKLEPU SZPRYCHA !!!', lead: 'Czesci do rowerow, opony, dentki, łancuchy. Zapraszamy do zakópów.' },
   difficulty: 2,

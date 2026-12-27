@@ -60,7 +60,7 @@ export const zakazGrillowania: Case = {
     },
     {
       id: 'grill-herb',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Na zrzucie jest herb miasta i nazwa urzędu',
       grade: 'bledny',
       reason: 'To pozory oficjalności: parodia używa herbu i nazwy celowo.',

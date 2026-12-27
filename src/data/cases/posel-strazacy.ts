@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const poselStrazacy: Case = {
   id: 'posel-strazacy',
   title: 'Poseł i dodatki dla strażaków',
-  brief: 'Portal pisze jedno, poseł drugie i jeszcze pokazuje wydruk z sejmowego systemu. Ktoś tu mija się z prawdą. Znajdź głosowanie i sprawdź numery.',
+  brief: 'Portal pisze jedno, poseł drugie i jeszcze pokazuje wydruk z sejmowego systemu. Ktoś tu mija się z prawdą. Sprawdź, jak było.',
   claim: 'Sprawdź, czy poseł Marek Dolny zagłosował przeciw ustawie o dodatkach dla strażaków.',
   material: { kind: 'article', site: 'Sejmowy Podgląd', url: 'sejmowy-podglad.pl/dolny-przeciw-dodatkom', headline: 'Poseł Dolny zagłosował przeciw dodatkom dla strażaków', lead: 'Ustawa o dodatkach dla strażaków ochotników przeszła, ale bez głosu posła Marka Dolnego. Poseł odpowiada: „Kłamstwo, głosowałem ZA!”' },
   difficulty: 3,

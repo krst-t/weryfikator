@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const sluchawkiMinus70: Case = {
   id: 'sluchawki-minus-70',
   title: 'Słuchawki przecenione o 70%',
-  brief: 'Profil z okazjami poleca słuchawki: z 899 zł na 269 zł, tylko dziś. Sklep jest prawdziwy i wysyła towar, więc nie o to pytam. Sprawdź samą promocję.',
+  brief: 'Profil z okazjami poleca słuchawki: z 899 zł na 269 zł, tylko dziś. Czytelnicy pytają, czy warto się spieszyć. Sprawdź tę promocję.',
   claim: 'Sprawdź, czy te słuchawki naprawdę potaniały o 70%.',
   material: {
     kind: 'post',

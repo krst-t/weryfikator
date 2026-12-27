@@ -52,7 +52,7 @@ export const maturaMatematyka: Case = {
     },
     {
       id: 'matura-bez-numeru',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Grafika nie podaje numeru ani daty żadnego przepisu',
       grade: 'slaby',
       reason: 'Brak źródła budzi wątpliwości, ale sam nie dowodzi, że to nieprawda.',

@@ -37,6 +37,9 @@ export const zbiorka: WebContent = {
     },
   ],
   pages: [
+    { url: 'zbiorki.gov.pl/zbiorka/2026-1182', title: 'Zbiórka 2026/1182', blocks: [{ t: 'meta', text: '10.12.2026' }, { t: 'h1', text: 'Kwesta na rzecz schroniska dla zwierząt' }, { t: 'p', text: 'Miejsce: rynek w Kamieńcu Nadrzecznym. Sposób: puszki kwestarskie.' }] },
+    { url: 'zbiorki.gov.pl/zbiorka/2026-1167', title: 'Zbiórka 2026/1167', blocks: [{ t: 'meta', text: '02.12.2026' }, { t: 'h1', text: 'Zbiórka darów dla Domu Samotnej Matki' }, { t: 'p', text: 'Miejsce: sklepy w powiecie kamienieckim. Sposób: kosze na dary.' }] },
+    { url: 'zbiorki.gov.pl/zbiorka/2026-1093', title: 'Zbiórka 2026/1093', blocks: [{ t: 'meta', text: '28.10.2026' }, { t: 'h1', text: 'Kwesta na odnowienie pomnika' }, { t: 'p', text: 'Miejsce: cmentarz parafialny. Sposób: puszki kwestarskie.' }] },
     {
       url: POST,
       title: 'Marta Kowalczyk – Facebook',

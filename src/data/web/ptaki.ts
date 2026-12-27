@@ -43,6 +43,9 @@ export const ptaki: WebContent = {
     },
   ],
   pages: [
+    { url: 'mapanadajnikow.uke.gov.pl/stacja/kamieniec-dluga-2', title: 'Stacja: ul. Długa 2', blocks: [{ t: 'h1', text: 'ul. Długa 2 (dach budynku)' }, { t: 'p', text: 'Technologie: LTE. W użyciu od 2016 roku.' }] },
+    { url: 'mapanadajnikow.uke.gov.pl/stacja/kamieniec-torowa-12', title: 'Stacja: ul. Torowa 12', blocks: [{ t: 'h1', text: 'ul. Torowa 12' }, { t: 'p', text: 'Technologie: LTE. W użyciu od 2021 roku.' }] },
+    { url: 'www.facebook.com/stop5gkamieniec', title: 'Stop 5G Kamieniec | Facebook', blocks: [{ t: 'h1', text: 'Stop 5G Kamieniec' }, { t: 'p', text: 'Strona mieszkańców przeciwnych nowym masztom. 1 240 obserwujących.' }, { t: 'links', title: 'Posty', items: [{ label: 'Martwe ptaki pod masztem', url: 'www.facebook.com/stop5gkamieniec/posts/880', date: '8 godz.' }] }] },
     {
       url: POST,
       title: 'Stop 5G Kamieniec – Facebook',

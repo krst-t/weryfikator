@@ -1,14 +1,12 @@
-import { useCallback, useReducer, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useReducer, useState } from 'react'
 import { APPS, type AppId } from './os/apps'
-import { Desktop } from './os/Desktop'
-import { SystemProvider } from './os/system/SystemProvider'
 import { SHIFT_START, setGameNow } from './game/clock'
 import { loadShift } from './game/save'
-import { GameProvider } from './game/GameProvider'
 import { NO_WINDOWS, windowsReducer, workArea, type WindowsState } from './os/windows/state'
-import { BootScreen } from './screens/BootScreen'
-import { LockScreen } from './screens/LockScreen'
 import { StartScreen } from './screens/StartScreen'
+
+const loadComputer = () => import('./screens/Computer')
+const Computer = lazy(loadComputer)
 
 /** Przepływ ekranów: menu gry → rozruch systemu → blokada/logowanie → pulpit. */
 type Screen = 'menu' | 'boot' | 'lock' | 'desktop'
@@ -64,31 +62,28 @@ export default function App() {
   }, [])
   const toDesktop = useCallback(() => setScreen('desktop'), [])
 
+  // reszta gry wczytuje się w tle już w menu, żeby start był natychmiastowy
+  useEffect(() => {
+    void loadComputer()
+  }, [])
+
   if (screen === 'menu') return <StartScreen onNewGame={newShift} onContinue={() => start(true)} />
 
-  // stan systemu (sieć, jasność, powiadomienia) żyje od uruchomienia do zamknięcia „komputera”
   return (
-    <SystemProvider>
-      <GameProvider
-        key={session.id}
-        resume={session.resume}
+    <Suspense fallback={<div className="app-loading" role="status" aria-label="Wczytywanie" />}>
+      <Computer
+        screen={screen}
+        session={session}
+        chatActive={activeApp === 'messenger'}
+        windows={windows}
+        dispatchWindows={dispatchWindows}
         onNewShift={newShift}
-        paused={screen !== 'desktop'}
-        chatVisible={screen === 'desktop' && activeApp === 'messenger'}
-      >
-        {screen === 'boot' && <BootScreen onDone={toLock} />}
-        {screen === 'lock' && <LockScreen onLoggedIn={toDesktop} onShutdown={toMenu} />}
-        {screen === 'desktop' && (
-          <Desktop
-            windows={windows}
-            dispatchWindows={dispatchWindows}
-            onLock={toLock}
-            onSignOut={signOut}
-            onRestart={restart}
-            onShutdown={toMenu}
-          />
-        )}
-      </GameProvider>
-    </SystemProvider>
+        onDesktop={toDesktop}
+        onMenu={toMenu}
+        onLock={toLock}
+        onSignOut={signOut}
+        onRestart={restart}
+      />
+    </Suspense>
   )
 }

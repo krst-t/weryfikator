@@ -1,4 +1,4 @@
-import type { SearchResult, WebContent } from './types'
+import type { SearchResult, WebContent, WebPage } from './types'
 
 /** Sprawa „Biały bus porywa dzieci”: łańcuszek krążący od 2017 roku, zmienia się tylko nazwa miasta. */
 
@@ -17,6 +17,24 @@ const inneMiasto = (miasto: string, url: string, date: string, slug: string): Se
   anchor: `google:${slug}`,
 })
 
+const watekZMiasta = (miasto: string, url: string, date: string, slug: string): WebPage => ({
+  url,
+  title: `Biały bus pod szkołami w mieście ${miasto}? – forum`,
+  blocks: [
+    { t: 'meta', text: `Wątek · ${date}` },
+    { t: 'h1', text: `Biały bus pod szkołami w mieście ${miasto}?` },
+    { t: 'p', text: `Przyszło na grupę klasową: „UWAGA RODZICE! Biały bus bez tablic kręci się pod szkołami w mieście ${miasto}, próbowali wciągnąć dziewczynkę! Prześlij dalej wszystkim rodzicom!”`, anchor: `strona:${slug}` },
+    { t: 'comment', author: 'moderator', when: date, text: 'Czy ktoś to widział na własne oczy? Jeśli nie, zamykam wątek.' },
+  ],
+})
+
+const MIASTA: [string, string, string][] = [
+  ['Radom', 'forum.radomskie24.pl/watek/bialy-bus', '3 lut 2024'],
+  ['Elbląg', 'elblag-info.pl/forum/bialy-bus-pod-szkola', '14 wrz 2022'],
+  ['Chełm', 'chelmskie.net/forum/uwaga-bus', '22 maj 2021'],
+  ['Gniezno', 'gniezno-forum.pl/t/bialy-bus', '9 paź 2019'],
+]
+
 export const bus: WebContent = {
   sites: [
     { host: 'forum.mamyirodzice.pl', name: 'Forum Mamy i Rodzice', tagline: 'Forum dla rodziców', color: '#ad1457', font: 'sans' },
@@ -30,10 +48,7 @@ export const bus: WebContent = {
       keywords: ['bialy', 'bus', 'porwan', 'porywa', 'dziec', 'szkol', 'polic', 'kamien', 'zglosz', 'lancuszek'],
       anchor: 'google:kamieniec-nadrzeczny.policja.gov.pl/komunikaty/bialy-bus',
     },
-    inneMiasto('Radom', 'forum.radomskie24.pl/watek/bialy-bus', '3 lut 2024', 'forum.radomskie24.pl/watek/bialy-bus'),
-    inneMiasto('Elbląg', 'elblag-info.pl/forum/bialy-bus-pod-szkola', '14 wrz 2022', 'elblag-info.pl/forum/bialy-bus-pod-szkola'),
-    inneMiasto('Chełm', 'chelmskie.net/forum/uwaga-bus', '22 maj 2021', 'chelmskie.net/forum/uwaga-bus'),
-    inneMiasto('Gniezno', 'gniezno-forum.pl/t/bialy-bus', '9 paź 2019', 'gniezno-forum.pl/t/bialy-bus'),
+    ...MIASTA.map(([m, u, d]) => inneMiasto(m, u, d, u)),
     {
       url: NAJSTARSZY,
       title: 'Biały bus porywa dzieci?? – Forum Mamy i Rodzice',
@@ -49,6 +64,7 @@ export const bus: WebContent = {
     },
   ],
   pages: [
+    ...MIASTA.map(([m, u, d]) => watekZMiasta(m, u, d, u)),
     {
       url: POST,
       title: 'Rodzice SP2 Kamieniec | Facebook',

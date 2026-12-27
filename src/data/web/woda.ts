@@ -47,7 +47,7 @@ export const woda: WebContent = {
       name: 'Grzegorz Wolny',
       bio: 'Mówię, jak jest. Nie dam się uciszyć!',
       facts: ['Mieszka w: Kamieniec Nadrzeczny', 'Dołączył: listopad 2026'],
-      stats: [{ label: 'znajomych', value: '23' }],
+      stats: [{ label: 'znajomych', value: '23' }, { label: 'obserwujących', value: '312' }],
       about: [{ text: 'Profil utworzono 21 listopada 2026 r.' }],
       posts: [
         { text: 'Woda z kranu to trucizna!!! Media milczą!!!', when: '4 godz.', stats: '210 reakcji', anchor: 'profil:facebook.com/grzegorz.wolny.kamieniec:woda' },

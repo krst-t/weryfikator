@@ -86,7 +86,7 @@ export const powodzKamieniec: Case = {
     },
     {
       id: 'powodz-samochod',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Zalany samochód na zdjęciu z posta',
       grade: 'bledny',
       reason: 'Woda na zdjęciu pokazuje powódź, ale nie mówi, kiedy ją sfotografowano.',

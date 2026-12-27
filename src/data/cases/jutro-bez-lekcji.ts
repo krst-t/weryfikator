@@ -52,7 +52,7 @@ export const jutroBezLekcji: Case = {
     },
     {
       id: 'lekcje-zrzut',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Zrzut wygląda jak prawdziwy dziennik elektroniczny',
       grade: 'slaby',
       reason: 'Zrzut ekranu łatwo przerobić, więc jego wygląd niczego nie dowodzi.',

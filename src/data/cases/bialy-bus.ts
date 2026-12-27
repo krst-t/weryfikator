@@ -40,7 +40,7 @@ export const bialyBus: Case = {
       label: 'Ten sam tekst krążył w innych miastach, zmieniała się tylko nazwa',
       grade: 'trafny',
       reason: 'Identyczna wiadomość z Radomia, Elbląga, Chełma i Gniezna to łańcuszek, a nie relacja świadka.',
-      anchors: ['google:forum.radomskie24.pl/watek/bialy-bus', 'google:elblag-info.pl/forum/bialy-bus-pod-szkola', 'google:chelmskie.net/forum/uwaga-bus', 'google:gniezno-forum.pl/t/bialy-bus'],
+      anchors: ['google:forum.radomskie24.pl/watek/bialy-bus', 'google:elblag-info.pl/forum/bialy-bus-pod-szkola', 'google:chelmskie.net/forum/uwaga-bus', 'google:gniezno-forum.pl/t/bialy-bus', 'strona:forum.radomskie24.pl/watek/bialy-bus', 'strona:elblag-info.pl/forum/bialy-bus-pod-szkola', 'strona:chelmskie.net/forum/uwaga-bus', 'strona:gniezno-forum.pl/t/bialy-bus'],
     },
     {
       id: 'bus-2017',
@@ -60,7 +60,7 @@ export const bialyBus: Case = {
     },
     {
       id: 'bus-zdjecie',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Zdjęcie białego busa pod szkołą',
       grade: 'bledny',
       reason: 'To dostawca stołówki: ma logo na drzwiach i stoi tam codziennie.',

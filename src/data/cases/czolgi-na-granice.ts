@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const czolgiNaGranice: Case = {
   id: 'czolgi-na-granice',
   title: 'Czołgi jadą na granicę',
-  brief: 'To nagranie wywołało panikę, ludzie robią zapasy. Czołgi są prawdziwe, stacja też. Zatrzymaj klatkę, przyjrzyj się jej i sprawdź, kiedy to nakręcono. Mamy grudzień, pamiętaj.',
+  brief: 'To nagranie wywołało panikę, ludzie robią zapasy. Obejrzyj je uważnie i ustal, co właściwie pokazuje.',
   claim: 'Sprawdź, czy nagranie pokazuje czołgi jadące dziś rano na granicę.',
   material: {
     kind: 'post',
@@ -14,7 +14,7 @@ export const czolgiNaGranice: Case = {
     posted: '4 godz.',
     url: 'x.com/alarm_24_pl/status/1868401922710018',
     text: 'Dziś rano! Czołgi jadą na granicę, zaczyna się, a media nic nie mówią!',
-    image: { file: 'czolgi_miniatura.jpg', art: 'pociag-czolgi', alt: 'Pociąg z czołgami na stacji Brzozów Gł., za nim zielone drzewa', meta: { width: 1280, height: 800, bytes: 204_000 } },
+    image: { file: 'czolgi_miniatura.jpg', art: 'pociag-czolgi', alt: 'Pociąg z czołgami na stacji Brzozów Gł.', meta: { width: 1280, height: 800, bytes: 204_000 } },
     video: true,
     reactions: 9100,
     comments: 2600,

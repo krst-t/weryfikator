@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const paragonGrozy: Case = {
   id: 'paragon-grozy',
   title: 'Paragon grozy: 486 zł za rybę',
-  brief: 'Internet kocha „paragony grozy”, a ten bije rekordy. Smażalnia dostaje groźby. Przyjrzyj się zdjęciu i sprawdź, co naprawdę było na rachunku. Przyda Ci się kalkulator.',
+  brief: 'Internet kocha „paragony grozy”, a ten bije rekordy. Smażalnia dostaje groźby. Ustal, za co naprawdę zapłacił autor posta. W razie potrzeby masz kalkulator.',
   claim: 'Sprawdź, czy 486 zł zapłacono za jedną porcję ryby z frytkami.',
   material: {
     kind: 'post',
@@ -13,7 +13,7 @@ export const paragonGrozy: Case = {
     posted: '1 dzień',
     url: 'www.facebook.com/robert.turysta/posts/9004',
     text: '486 zł za JEDNĄ rybę z frytkami!!! Smażalnia „Mewa” w Jastrzębinie, omijajcie z daleka!',
-    image: { file: 'paragon_mewa.jpg', art: 'paragon-dol', alt: 'Dół paragonu: dorsz z frytkami, suma 486,00 zł. Góra kartki jest zagięta', meta: { width: 1200, height: 750, bytes: 133_700 } },
+    image: { file: 'paragon_mewa.jpg', art: 'paragon-dol', alt: 'Dół paragonu: dorsz z frytkami, suma 486,00 zł', meta: { width: 1200, height: 750, bytes: 133_700 } },
     reactions: 8800,
     comments: 2300,
   },

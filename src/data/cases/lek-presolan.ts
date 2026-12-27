@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const lekPresolan: Case = {
   id: 'lek-presolan',
   title: 'Wycofano lek na nadciśnienie',
-  brief: 'Pani Lucyna wrzuciła zdjęcie swojego pudełka i ostrzega innych seniorów. Tymczasem apteki internetowe dalej sprzedają ten lek. Sprawdź to dokładnie, z numerem serii włącznie.',
+  brief: 'Pani Lucyna wrzuciła zdjęcie swojego pudełka i ostrzega innych seniorów. Tymczasem apteki internetowe dalej sprzedają ten lek. Tu pomyłka w którąkolwiek stronę może komuś zaszkodzić, więc sprawdź dokładnie.',
   claim: 'Sprawdź, czy opakowanie ze zdjęcia, seria KD2614A, naprawdę wycofano.',
   material: {
     kind: 'post',

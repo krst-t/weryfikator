@@ -57,6 +57,8 @@ export const lawka: WebContent = {
     },
   ],
   pages: [
+    { url: 'kurierbzdurny.pl/2026/12/12/snieg', title: 'Śnieg będzie biały – Kurier Bzdurny', blocks: [{ t: 'meta', text: '12.12.2026' }, { t: 'h1', text: 'Naukowcy: śnieg w tym roku będzie biały' }, { t: 'p', text: 'Po trzech latach badań zespół ekspertów wykluczył kolor zielony. „Byliśmy zaskoczeni” – mówi kierownik projektu.' }] },
+    { url: 'kurierbzdurny.pl/2026/12/08/golebie', title: 'Związek gołębi – Kurier Bzdurny', blocks: [{ t: 'meta', text: '8.12.2026' }, { t: 'h1', text: 'Gołębie z rynku założyły związek zawodowy' }, { t: 'p', text: 'Domagają się ośmiogodzinnego dnia gruchania i bułki zamiast chleba.' }] },
     {
       url: WIESCI,
       title: 'Opłata za siedzenie na ławce – Wieści z Powiatu',

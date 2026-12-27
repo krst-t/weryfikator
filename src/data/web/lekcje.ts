@@ -55,6 +55,9 @@ export const lekcje: WebContent = {
     },
   ],
   pages: [
+    { url: 'zst.kamieniec.pl/aktualnosci/dzien-otwarty', title: 'Dzień otwarty – ZST', blocks: [{ t: 'meta', text: '14.10.2026' }, { t: 'h1', text: 'Dzień otwarty szkoły dla ósmoklasistów' }, { t: 'p', text: 'Zapraszamy 7 listopada od 10:00. Pokażemy pracownie i warsztaty.' }] },
+    { url: 'zst.kamieniec.pl/aktualnosci/slubowanie', title: 'Ślubowanie – ZST', blocks: [{ t: 'meta', text: '30.09.2026' }, { t: 'h1', text: 'Ślubowanie klas pierwszych' }, { t: 'p', text: 'W tym roku ślubowało 112 uczniów. Gratulujemy!' }] },
+    { url: 'zst.kamieniec.pl/aktualnosci/rozpoczecie-roku', title: 'Rozpoczęcie roku – ZST', blocks: [{ t: 'meta', text: '1.09.2026' }, { t: 'h1', text: 'Rozpoczęcie roku szkolnego 2026/2027' }, { t: 'p', text: 'Uroczystość odbyła się w sali gimnastycznej. Plan lekcji jest w dzienniku elektronicznym.' }] },
     {
       url: 'www.facebook.com/groups/rodzice-zst/posts/2271',
       title: 'Rodzice ZST Kamieniec | Facebook',

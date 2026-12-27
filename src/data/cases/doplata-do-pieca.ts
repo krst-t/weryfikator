@@ -54,7 +54,7 @@ export const doplataDoPieca: Case = {
     },
     {
       id: 'piec-adres',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Adres na ulotce prowadzi do kamieniec.gov.pl',
       grade: 'slaby',
       reason: 'To dobry znak, ale ulotkę może wydrukować każdy, więc trzeba sprawdzić samą stronę.',

@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const nalotZTelefonu: Case = {
   id: 'nalot-z-telefonu',
   title: 'Nalot nagrany telefonem',
-  brief: 'Kilka redakcji już pokazało to nagranie. Alarm w Nowohradzie naprawdę był, ale ten film jest jakiś dziwny. Obejrzyj klatkę bardzo dokładnie, także w rogach.',
+  brief: 'Kilka redakcji już pokazało to nagranie. Autor podpisuje je jako film mieszkańca. Zanim my też je pokażemy, sprawdź, skąd pochodzi.',
   claim: 'Sprawdź, czy film pokazuje nocny nalot na Nowohrad.',
   material: {
     kind: 'post',

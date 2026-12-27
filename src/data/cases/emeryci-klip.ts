@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const emeryciKlip: Case = {
   id: 'emeryci-klip',
   title: '„Emeryci mnie nie obchodzą”',
-  brief: 'Sześć sekund nagrania i burza w całym mieście. Burmistrz faktycznie wypowiada te słowa, widać to i słychać. Znajdź całe nagranie i posłuchaj, co było przed nimi.',
+  brief: 'Sześć sekund nagrania i burza w całym mieście. Burmistrza widać i słychać, a kontekstu nie ma żadnego. Sprawdź to, zanim zrobi to za nas konkurencja.',
   claim: 'Sprawdź, czy burmistrz powiedział, że emeryci go nie obchodzą.',
   material: {
     kind: 'post',

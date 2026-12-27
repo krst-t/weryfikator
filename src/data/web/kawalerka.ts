@@ -28,6 +28,10 @@ export const kawalerka: WebContent = {
     },
   ],
   pages: [
+    { url: 'ogloszenia-kamieniec.pl/mieszkania/kawalerka-kolejowa', title: 'Kawalerka, ul. Kolejowa 4', blocks: [{ t: 'h1', text: 'Kawalerka 27 m², ul. Kolejowa 4' }, { t: 'p', text: '2000 zł/mies. + czynsz. Oglądanie w weekendy, kaucja przy podpisaniu umowy.' }] },
+    { url: 'ogloszenia-kamieniec.pl/mieszkania/kawalerka-fabryczna-6', title: 'Kawalerka, ul. Fabryczna 6', blocks: [{ t: 'h1', text: 'Kawalerka 30 m², ul. Fabryczna 6' }, { t: 'p', text: '2150 zł/mies. + czynsz. Po remoncie, dostępna od lutego.' }] },
+    { url: 'ogloszenia-kamieniec.pl/mieszkania/kawalerka-hutnicza', title: 'Kawalerka, ul. Hutnicza 2', blocks: [{ t: 'h1', text: 'Kawalerka 25 m², ul. Hutnicza 2' }, { t: 'p', text: '2050 zł/mies. + czynsz. Blisko przystanku, zapraszam do oglądania.' }] },
+    { url: 'ogloszenia-kamieniec.pl/mieszkania/kawalerka-fabryczna-22', title: 'Kawalerka, ul. Fabryczna 22', blocks: [{ t: 'h1', text: 'Kawalerka 32 m², ul. Fabryczna 22' }, { t: 'p', text: '2300 zł/mies. + czynsz. Balkon i miejsce parkingowe.' }] },
     {
       url: POST,
       title: 'Mieszkania Kamieniec – wynajem | Facebook',

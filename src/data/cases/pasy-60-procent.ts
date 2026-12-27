@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const pasy60Procent: Case = {
   id: 'pasy-60-procent',
   title: '60% zabitych kierowców miało zapięte pasy',
-  brief: 'Ta grafika podaje prawdziwą liczbę z raportu policji i przekonuje ludzi, żeby nie zapinali pasów. Coś tu nie gra w rozumowaniu. Znajdź raport i przelicz to na spokojnie.',
+  brief: 'Ta grafika powołuje się na raport policji i przekonuje ludzi, żeby nie zapinali pasów. Znajdź raport, przeczytaj go w całości i policz to na spokojnie.',
   claim: 'Sprawdź, czy ta liczba dowodzi, że pasy nie ratują życia.',
   material: {
     kind: 'post',

@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const osrodek300Procent: Case = {
   id: 'osrodek-300-procent',
   title: '„Przestępczość wzrosła o 300%”',
-  brief: 'Ten wpis nakręca niechęć do mieszkańców ośrodka na Zawierzbiu. Autor powołuje się na dane policji i nawet pokazuje obliczenia. Zajrzyj do tych danych: ile to jest naprawdę i kiedy się zdarzyło.',
+  brief: 'Ten wpis nakręca niechęć do mieszkańców ośrodka na Zawierzbiu. Autor powołuje się na dane policji i nawet pokazuje obliczenia. Zajrzyj do tych danych.',
   claim: 'Sprawdź, czy po otwarciu ośrodka przestępczość na Zawierzbiu wzrosła o 300%.',
   material: { kind: 'post', platform: 'Facebook', author: 'Bezpieczny Kamieniec', posted: '8 godz.', url: 'www.facebook.com/bezpieczny.kamieniec/posts/1520', text: 'Przestępczość na Zawierzbiu wzrosła o 300% po otwarciu ośrodka dla cudzoziemców! Oficjalne dane policji. Kto za to odpowie?', reactions: 3800, comments: 1700 },
   difficulty: 3,

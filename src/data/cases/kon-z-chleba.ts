@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const konZChleba: Case = {
   id: 'kon-z-chleba',
   title: 'Nikt nie pochwalił jego konia z chleba',
-  brief: 'Moja ciocia popłakała się nad tym zdjęciem i chce wysłać panu Stanisławowi kartkę. 50 tysięcy osób już mu pogratulowało. Zanim znajdziemy jego adres, przyjrzyj się zdjęciu z bliska.',
+  brief: 'Moja ciocia popłakała się nad tym zdjęciem i chce wysłać panu Stanisławowi kartkę. 50 tysięcy osób już mu pogratulowało. Zanim zaczniemy szukać jego adresu, sprawdź to.',
   claim: 'Sprawdź, czy ten 90-letni piekarz i jego koń z chleba istnieją naprawdę.',
   material: {
     kind: 'post',

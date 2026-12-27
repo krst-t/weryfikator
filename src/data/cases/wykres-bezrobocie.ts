@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const wykresBezrobocie: Case = {
   id: 'wykres-bezrobocie',
   title: 'Wykres, na którym bezrobocie „wystrzeliło”',
-  brief: 'Słupek na tym wykresie jest pięć razy wyższy niż rok temu i robi wrażenie. Przyjrzyj się osi, a potem znajdź dane, z których powstał.',
+  brief: 'Ten wykres robi wrażenie i ludzie już pytają, czy szykują się zwolnienia. Zanim o tym napiszemy, sprawdź, co naprawdę mówią dane.',
   claim: 'Sprawdź, czy bezrobocie w Kamieńcu gwałtownie wzrosło, tak jak pokazuje wykres.',
   material: {
     kind: 'post',
@@ -14,7 +14,7 @@ export const wykresBezrobocie: Case = {
     posted: '10 godz.',
     url: 'x.com/prawdziwa_gospodarka/status/1868390011827455',
     text: 'Bezrobocie w Kamieńcu WYSTRZELIŁO! Zobaczcie sami, słupek mówi wszystko 👇',
-    image: { file: 'wykres_bezrobocie.jpg', art: 'wykres-bezrobocie', alt: 'Wykres: bezrobocie 5,1% w 2025 i 5,5% w 2026, oś zaczyna się od 5,0%', meta: { width: 1200, height: 750, bytes: 61_000 } },
+    image: { file: 'wykres_bezrobocie.jpg', art: 'wykres-bezrobocie', alt: 'Wykres słupkowy: bezrobocie w 2025 i 2026 roku', meta: { width: 1200, height: 750, bytes: 61_000 } },
     reactions: 2100,
     comments: 330,
   },

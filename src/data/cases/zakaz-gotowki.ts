@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const zakazGotowki: Case = {
   id: 'zakaz-gotowki',
   title: '„Unia zakazuje gotówki od 2027 roku”',
-  brief: 'Po tym wpisie ludzie wypłacają oszczędności i trzymają je w domu. Coś w tym jest, bo o 2027 roku słyszałam już wcześniej. Znajdź przepis i przeczytaj, co naprawdę mówi.',
+  brief: 'Po tym wpisie ludzie wypłacają oszczędności i trzymają je w domu. O 2027 roku słyszałam już wcześniej, ale nie wiem, co się wtedy zmieni. Znajdź przepis.',
   claim: 'Sprawdź, czy od 2027 roku Unia Europejska zakazuje płacenia gotówką.',
   material: { kind: 'post', platform: 'Facebook', author: 'Wolna Gotówka', posted: '9 godz.', url: 'www.facebook.com/wolnagotowka/posts/2207', authorUrl: 'www.facebook.com/wolnagotowka', text: 'UNIA ZAKAZUJE GOTÓWKI OD 2027 ROKU! Wypłać oszczędności, póki możesz, potem wszystko będzie pod kontrolą!', reactions: 6300, comments: 1900 },
   difficulty: 2,

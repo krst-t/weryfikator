@@ -69,7 +69,7 @@ export const bonyKoszyk: Case = {
     },
     {
       id: 'koszyk-znaczek',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Niebieski znaczek weryfikacji przy nazwie',
       grade: 'bledny',
       reason: 'Znaczek jest namalowany na grafice i wpisany w nazwę, a nie nadany przez serwis.',

@@ -41,6 +41,8 @@ export const wybory: WebContent = {
     },
   ],
   pages: [
+    { url: 'pkw.gov.pl/komunikaty/spis-wyborcow', title: 'Spis wyborców – PKW', blocks: [{ t: 'meta', text: '09.12.2026' }, { t: 'h1', text: 'Wyjaśnienia w sprawie aktualizacji spisu wyborców' }, { t: 'p', text: 'Swoje dane w spisie sprawdzisz w urzędzie gminy albo w aplikacji mObywatel.' }] },
+    { url: 'pkw.gov.pl/komunikaty/szkolenia-2027', title: 'Szkolenia – PKW', blocks: [{ t: 'meta', text: '01.12.2026' }, { t: 'h1', text: 'Szkolenia członków komisji: harmonogram na 2027 rok' }, { t: 'p', text: 'Terminy szkoleń ustalają urzędnicy wyborczy w gminach.' }] },
     {
       url: POST,
       title: 'Prawdziwe Info na X: „Uwaga wyborcy Wspólnego Kierunku!”',

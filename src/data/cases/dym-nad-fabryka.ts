@@ -4,7 +4,7 @@ import { ev } from './evidence'
 export const dymNadFabryka: Case = {
   id: 'dym-nad-fabryka',
   title: 'Trujący dym nad fabryką',
-  brief: 'Mieszkańcy Zawierzbia chcą blokować bramę chłodni. Zdjęcie podobno zrobiono dziś o 8 rano. Fabryka jest prawdziwa, ale coś mi nie pasuje w świetle. W folderze „Dane i obraz” masz SunCalc.',
+  brief: 'Mieszkańcy Zawierzbia chcą blokować bramę chłodni. Zdjęcie podobno zrobiono dziś o 8 rano. Sprawdź, czy to się zgadza. Gdyby przydało Ci się położenie Słońca, w folderze „Dane i obraz” masz SunCalc.',
   claim: 'Sprawdź, czy zdjęcie pokazuje trujący dym nad chłodnią dziś o 8 rano.',
   material: {
     kind: 'post',
@@ -13,7 +13,7 @@ export const dymNadFabryka: Case = {
     posted: '3 godz.',
     url: 'www.facebook.com/groups/zawierzbie-razem/posts/640',
     text: 'Dziś o 8 rano! Chłodnia truje nas, kiedy śpimy! Czarny dym nad całą dzielnicą!',
-    image: { file: 'dym_dzis_rano.jpg', art: 'dym', alt: 'Chłodnia „Wierna” z czarnym obłokiem nad kominem; latarnia rzuca wyraźny cień', meta: { width: 1600, height: 1000, bytes: 187_000 } },
+    image: { file: 'dym_dzis_rano.jpg', art: 'dym', alt: 'Chłodnia „Wierna” z czarnym obłokiem nad kominem', meta: { width: 1600, height: 1000, bytes: 187_000 } },
     reactions: 1800,
     comments: 460,
   },

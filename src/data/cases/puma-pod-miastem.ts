@@ -70,7 +70,7 @@ export const pumaPodMiastem: Case = {
     },
     {
       id: 'puma-skala',
-      tool: 'google-lens',
+      tool: 'observation',
       label: 'Na zdjęciu nie ma nic, z czym można porównać wielkość zwierzęcia',
       grade: 'slaby',
       reason: 'To trafna obserwacja, ale Twoja, a nie źródło.',

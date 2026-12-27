@@ -145,10 +145,10 @@ const WELCOME =
 
 /**
  * Zasady zestawu spraw na jedną zmianę (PLAN_SPRAWY.md, sekcja 1), od najważniejszej.
- * Gdy w małej puli nie da się spełnić wszystkich, ustępują od końca listy: najpierw haczyki,
+ * Gdy w małej puli nie da się spełnić wszystkich, ustępują od końca listy: najpierw tematy i haczyki,
  * na końcu limit Oszustw.
  */
-export const SHIFT_RULES = ['oszustwa', 'inny-werdykt', 'wykluczenia', 'latwa', 'haczyki'] as const
+export const SHIFT_RULES = ['oszustwa', 'inny-werdykt', 'wykluczenia', 'latwa', 'haczyki', 'tematy'] as const
 export type ShiftRule = (typeof SHIFT_RULES)[number]
 
 /** najwyżej tyle Oszustw na zmianę */
@@ -156,6 +156,9 @@ export const MAX_SCAMS = 2
 /** werdykty spoza par Prawda/Oszustwo; co najmniej jeden na zmianę, jeśli są w puli */
 const OTHER_VERDICTS: Verdict[] = ['satyra', 'niepotwierdzone', 'falsz']
 const mainHook = (c: Case) => c.tags[0]
+/** najwyżej tyle spraw o tym samym temacie (drugi i dalsze `tags`, np. zdrowie, liczby, sklep) */
+export const MAX_THEME = 2
+const sameTheme = (c: Case, t: string) => c.tags.slice(1).includes(t)
 
 /** Czy dodanie sprawy do zestawu łamie którąś z zasad parowych (limit Oszustw, wykluczenia, haczyki). */
 function clashes(c: Case, picked: Case[], rules: readonly ShiftRule[]): boolean {
@@ -163,6 +166,7 @@ function clashes(c: Case, picked: Case[], rules: readonly ShiftRule[]): boolean 
     return true
   if (rules.includes('wykluczenia') && picked.some((p) => p.excludeWith?.includes(c.id) || c.excludeWith?.includes(p.id))) return true
   if (rules.includes('haczyki') && mainHook(c) && picked.some((p) => mainHook(p) === mainHook(c))) return true
+  if (rules.includes('tematy') && c.tags.slice(1).some((t) => picked.filter((p) => sameTheme(p, t)).length >= MAX_THEME)) return true
   return false
 }
 
@@ -177,6 +181,7 @@ export function shiftProblems(shift: Case[], pool: Case[]): ShiftRule[] {
   if (shift.some((c, i) => shift.slice(i + 1).some((d) => c.excludeWith?.includes(d.id) || d.excludeWith?.includes(c.id)))) out.push('wykluczenia')
   if (pool.some((c) => c.difficulty === 1) && shift[0]?.difficulty !== 1) out.push('latwa')
   if (new Set(shift.map(mainHook)).size < shift.length) out.push('haczyki')
+  if (shift.some((c) => c.tags.slice(1).some((t) => shift.filter((d) => sameTheme(d, t)).length > MAX_THEME))) out.push('tematy')
   return out
 }
 

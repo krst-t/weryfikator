@@ -37,21 +37,30 @@ export const windowsPath = (f: FsFile) => `${windowsDir(f.folder)}\\${f.name}`
 
 const NOTES = `Szkolenie dla stażystów – notatki
 
-Narzędzia są na pasku ulubionych w Edge.
+Narzędzia są na pasku ulubionych w Edge. Rejestry leżą tam w czterech folderach.
+Poczta i Łącze z telefonem są w menu Start: tam trafiają maile i SMS-y od czytelników.
 
-1. Zdjęcie: w Edge kliknij je prawym przyciskiem → „Zapisz obraz jako…”, potem
-   sprawdź w Google Lens albo TinEye, gdzie i kiedy pojawiło się w sieci wcześniej.
-   TinEye sortuje wyniki od najstarszego – to często prowadzi do źródła.
-2. Metadane pliku: prawy przycisk na pliku → Właściwości → karta Szczegóły.
-   Data wykonania zdjęcia to NIE to samo co data pobrania pliku!
-3. Miejsce: porównaj zdjęcie z widokiem ulicy w Mapach Google (Street View).
-4. Strona: kto ją prowadzi? Zakładka „O nas”, wiek domeny (WHOIS),
-   dawne wersje strony (Wayback Machine). Świeża domena bez historii = czerwona flaga.
-5. Autor wpisu: kliknij jego nazwę i obejrzyj profil. Od kiedy ma konto? Co publikuje?
-6. Szukaj źródła: komunikat urzędu, uchwała, oficjalny cennik, dane publiczne
-   (dane.gov.pl: np. stany wód IMGW, dane GUS).
-7. Komentarze pod artykułem i wpisy na forach to nie dowód.
-8. Nie każda zaskakująca informacja jest fałszywa.
+1. ZDJĘCIE. Kliknij je prawym przyciskiem → „Zapisz obraz jako…”, potem sprawdź w Google
+   Lens albo TinEye, gdzie i kiedy było w sieci wcześniej. TinEye zaczyna od najstarszego.
+   Metadane: prawy przycisk na pliku → Właściwości → Szczegóły. Data wykonania to NIE to
+   samo co data pobrania. Obejrzyj też samo zdjęcie: napisy, dłonie, cienie, porę roku.
+2. NAGRANIE. Zatrzymaj je, zapisz klatkę i sprawdź ją jak zdjęcie. Szukaj całej wersji.
+3. MIEJSCE. Porównaj zdjęcie ze Street View w Mapach Google. Spójrz na datę widoku.
+4. STRONA. Kto ją prowadzi („O nas”)? Ile ma lat (WHOIS)? Jak wyglądała dawniej (Wayback
+   Machine)? Przeczytaj adres w pasku literka po literce. Kłódka nie znaczy, że jest uczciwa.
+5. AUTOR. Kliknij jego nazwę i obejrzyj profil. Od kiedy ma konto? Co publikuje?
+6. FIRMA I SKLEP. CEIDG i KRS mówią, czy firma istnieje. Biała lista VAT: czyje to konto.
+   KNF: ostrzeżenia. Trustpilot i Ceneo: opinie i historia cen. Biblioteka reklam: kto płaci.
+7. MAIL I SMS. Nazwę nadawcy łatwo podrobić. W Poczcie rozwiń nagłówki wiadomości, a numer
+   i link sprawdź w folderze „Linki i numery”.
+8. LEKI I LEKARZE. Rejestr leków, decyzje GIF, rejestr lekarzy. Wpis w GIS to tylko
+   zgłoszenie producenta. Badanie: ile osób, z czym je porównano, kto zapłacił.
+9. LICZBY. Znajdź dane, z których powstały (dane.gov.pl), i policz sam: kalkulator jest
+   w menu Start. Procent bez „z ilu” nic nie mówi.
+10. WYKRYWACZ AI zgaduje. Jego procent to wskazówka, nigdy dowód.
+11. ŹRÓDŁO. Komunikat, uchwała, cennik, dane. Dziesięć portali z tym samym zdaniem to wciąż
+    jedno źródło, a komentarz to nie dowód.
+12. Nie każda zaskakująca informacja jest fałszywa, a czasem jeszcze nic nie wiadomo.
 `
 
 const STATIC: FsFile[] = [

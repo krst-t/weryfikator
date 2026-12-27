@@ -49,6 +49,9 @@ export const kino: WebContent = {
     },
   ],
   pages: [
+    { url: 'bip.kamieniec.gov.pl/pozwolenia-2026/112', title: 'Pozwolenie 112/2026 – BIP', blocks: [{ t: 'meta', text: '10.12.2026' }, { t: 'h1', text: 'Pozwolenie nr 112/2026' }, { t: 'p', text: 'Rozbiórka budynku gospodarczego, ul. Leśna 7. Inwestor: osoba prywatna.' }] },
+    { url: 'bip.kamieniec.gov.pl/pozwolenia-2026/111', title: 'Pozwolenie 111/2026 – BIP', blocks: [{ t: 'meta', text: '02.12.2026' }, { t: 'h1', text: 'Pozwolenie nr 111/2026' }, { t: 'p', text: 'Budowa domu jednorodzinnego, ul. Słoneczna 3. Inwestor: osoba prywatna.' }] },
+    { url: 'bip.kamieniec.gov.pl/pozwolenia-2026/110', title: 'Pozwolenie 110/2026 – BIP', blocks: [{ t: 'meta', text: '20.11.2026' }, { t: 'h1', text: 'Pozwolenie nr 110/2026' }, { t: 'p', text: 'Rozbudowa szkoły, ul. Polna 4. Inwestor: Gmina Kamieniec Nadrzeczny.' }] },
     {
       url: POST,
       title: 'Kamieniec Retro – Facebook',
