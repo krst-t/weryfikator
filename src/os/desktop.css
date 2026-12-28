@@ -213,6 +213,15 @@
 }
 .tb-show-desktop:hover { background: rgba(0, 0, 0, 0.08); }
 
+/* wąski ekran (np. tablet): ikony nie mogą nachodzić na zasobnik */
+@media (max-width: 1000px) {
+  .tb-search { width: 40px; padding: 0 11px; font-size: 0; overflow: hidden; }
+  .tb-search svg { flex: none; }
+}
+@media (max-width: 860px) {
+  .tb-center { left: 4px; transform: none; }
+}
+
 /* ---------- menu Start ---------- */
 .start-menu-win {
   position: absolute;

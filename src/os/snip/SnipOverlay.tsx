@@ -21,7 +21,7 @@ const toBox = (d: Drag): Box => ({
  * Narzędzie Wycinanie (jak Win+Shift+S w Windows 11): przyciemniony ekran, gracz zaznacza prostokąt,
  * a wycinek trafia do teczki sprawy w toku. Nic na ekranie nie podpowiada, co warto wyciąć.
  */
-export function SnipOverlay({ onClose }: { onClose: () => void }) {
+export function SnipOverlay({ messengerOnTop, onClose }: { messengerOnTop: boolean; onClose: () => void }) {
   const game = useGame()
   const { notify } = useSystem()
   const ref = useRef<HTMLDivElement>(null)
@@ -50,6 +50,8 @@ export function SnipOverlay({ onClose }: { onClose: () => void }) {
     const live = liveCase(game)
     if (live) {
       game.addClip(clip)
+      // gdy Komunikator jest na wierzchu, nowy wycinek widać w teczce, a dymek by ją zasłonił
+      if (messengerOnTop) return
       notify({
         app: 'messenger',
         appName: 'Narzędzie Wycinanie',

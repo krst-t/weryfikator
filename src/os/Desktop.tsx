@@ -206,7 +206,7 @@ export function Desktop({ windows, dispatchWindows, onLock, onSignOut, onRestart
         badges={{ messenger: unread }}
       />
 
-      {snipping && <SnipOverlay onClose={stopSnip} />}
+      {snipping && <SnipOverlay messengerOnTop={windows.wins.some((w) => w.id === windows.active && w.app === 'messenger')} onClose={stopSnip} />}
     </div>
   )
 }
